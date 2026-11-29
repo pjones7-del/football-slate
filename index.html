@@ -2576,21 +2576,22 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   const GRP = /^\s*(?:sgpx?\s*)?\d+\s*pick\s*(?:parlay|sgp)\b/i;   /* a ticket's header, or a group's inside one ("3 Pick SGP | +108": legs that share a game) */
   const SGPHEAD = /^\W*(?:[A-Za-z]{1,4}\W*\s+)?(?:\d+\s*legs?\s+)?same\s*game\s*parlay/i;   /* "Same Game Parlay™", "3 Leg Same Game Parlay +500" (11/7) */
   function slipBlocks(lines){
-    const out = []; let grp = 0;
-    let lead = null;   /* a group's game named before its legs (FanDuel's same game parlays, 11/7) */
+    const out = []; let grp = 0, gN = 0, gIn = 0;   /* a group's pick count ("2 Pick Parlay") and its legs so far (11/29) */
+    let lead = null;   /* a group's game named before its legs (FanDuel's same game parlays, 11/7; DraftKings' Bet Placed receipt, 11/29) */
     const fresh = head => ({ head, mkt: "", kind: null, more: [], mu: null, grp, lead });
+    const gotOne = () => { if (grp && lead && gN && ++gIn >= gN){ grp = 0; lead = null; } };   /* a group whose game came first ends with its last leg: what follows is the ticket's own (11/29) */
     let cur = fresh([]), state = 0, lastMkt = -9;
     for (let i = 0; i < lines.length; i++){
-      if ((GRP.test(lines[i]) || SGPHEAD.test(lines[i])) && !/,/.test(lines[i])){ if (state === 1) out.push(cur); grp++; lead = null; cur = fresh([]); state = 0; continue; }   /* a group (an SGP inside a parlay, 11/2): its legs share the game line at its end */
+      if ((GRP.test(lines[i]) || SGPHEAD.test(lines[i])) && !/,/.test(lines[i])){ if (state === 1) out.push(cur); grp++; lead = null; gN = parseInt((lines[i].match(/(\d+)\s*(?:pick|legs?)\b/i) || [])[1] || "0", 10); gIn = 0; cur = fresh([]); state = 0; continue; }   /* a group (an SGP inside a parlay, 11/2): its legs share the game line at its end */
       const mu = gameLine(lines, i) || matchupAt(lines, i);
       if (mu && state === 0 && !cur.head.some(l => headPick({ head: [l] }))){ lead = cur.lead = mu; i = mu.end; continue; }   /* a game before its legs: theirs */
       if (mu){ cur.mu = mu; out.push(cur);
-        if (cur.grp) for (let k = out.length - 2; k >= 0 && out[k].grp === cur.grp && !out[k].mu; k--) out[k].mu = mu;
+        if (cur.grp && !cur.lead) for (let k = out.length - 2; k >= 0 && out[k].grp === cur.grp && !out[k].mu; k--) out[k].mu = mu;   /* a group whose game came first keeps it: this line is this leg's alone (11/29) */
         grp = 0; cur = fresh([]); state = 0; i = mu.end; continue; }
       const k = mktOf(lines[i]);
       if (k){
         if (state === 1 && i === lastMkt + 1){ cur.mkt += " " + lines[i]; lastMkt = i; continue; }
-        if (state === 1){ const left = cur.more; cur.more = []; out.push(cur); cur = fresh(left); }
+        if (state === 1){ const left = cur.more; cur.more = []; out.push(cur); gotOne(); cur = fresh(left); }
         if (!cur.head.some(l => headPick({ head: [l] }))){ const sp = mktPick(lines[i]); if (sp) cur.head.push(sp); }   /* the pick on its market line (BetMGM) */
         cur.mkt = lines[i]; cur.kind = k; state = 1; lastMkt = i;
         const pg = pipeGame(lines[i], lines[i + 1]); if (pg) cur.mu = pg;   /* the game on the market line (Caesars) */
