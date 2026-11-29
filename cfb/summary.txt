@@ -1,4 +1,4 @@
-College Football Week 13 (79 games, pulled Sat 11/28, 1:47 PM ET, lines DraftKings via ESPN)
+College Football Week 13 (79 games, pulled Sat 11/28, 7:25 PM ET, lines DraftKings via ESPN)
   weekly file written to cfb-slate-week13.html
   cfb/ forwards to the one page
   Tue 11/24: 1 on TV, 1 not
@@ -23,9 +23,9 @@ College Football Week 13 (79 games, pulled Sat 11/28, 1:47 PM ET, lines DraftKin
     Sat 16:15 ET  #17 Oklahoma at #23 Missouri  [SECN]  OU -1.5, o/u 42.5
     Sat 19:00 ET  #5 Tennessee at Vanderbilt  [ESPN]  TENN -13.5, o/u 42.5
     Sat 19:00 ET  Purdue at #14 Indiana  [FS1]  IU -23.5, o/u 52.5
-    Sat 19:30 ET  Auburn at #6 Alabama  [ABC]  ALA -14.0, o/u 51.5
+    Sat 19:30 ET  Auburn at #6 Alabama  [ABC]  ALA -12.5, o/u 53.5
     Sat 19:30 ET  #24 Washington at #12 Oregon  [NBC]  ORE -13.5, o/u 51.5
-    Sat 21:00 ET  Arizona State at #16 Arizona  [FOX]  ARIZ -9.5, o/u 53.5
+    Sat 21:00 ET  Arizona State at #16 Arizona  [FOX]  ARIZ -9.5, o/u 52.5
     Sat 21:30 ET  Baylor at #18 Houston  [ESPN2]  HOU -3.5, o/u 56.5
   TV games without a line: 0
   time TBD: 0
