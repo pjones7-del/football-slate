@@ -1216,6 +1216,56 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   /* the visitor counter's events (GoatCounter; nothing personal, no cookies): what gets used, not who */
   const tally = (path, title) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "ev/" + path, title: title || path, event: true }); } catch (e) {} };
   const openNew = url => { const w = window.open(url, "_blank"); if (w) w.opener = null; else location.href = url; };
+  /* ---- motion (Phil, 11/28: "how jerky and rough it is when expanding/collapsing menus and opening/closing game cards") ----
+     A short eased change of height and opacity: grow() for what opens, ghost() for what closes (the old element shown in place, not
+     tappable, while it shrinks). With Reduce Motion on, a dissolve; in the background, nothing. */
+  const MOTION = { quick: { kind: "move", open: 240, close: 190, ease: "cubic-bezier(.2,.8,.2,1)", easeClose: "cubic-bezier(.4,0,.2,1)" },
+    fade: { kind: "fade", open: 180, close: 0, ease: "ease-out", easeClose: "linear" } };
+  const RMOTION = matchMedia("(prefers-reduced-motion: reduce)");
+  const MO = () => RMOTION.matches ? MOTION.fade : MOTION.quick;   /* Phil's pick, 1 of three (11/28) */
+  const motionOn = () => !document.hidden && typeof Element.prototype.animate === "function";
+  const notGhost = x => !x.closest(".mghost");   /* lookups skip a copy that is still shrinking away */
+  const boxOf = e => { const c = getComputedStyle(e), p = e.parentNode && e.parentNode.nodeType === 1 ? parseFloat(getComputedStyle(e.parentNode).rowGap) : 0, gap = isNaN(p) ? 0 : p;
+    const shown = x => !!x && x.nodeType === 1 && x.offsetParent !== null, before = shown(e.previousElementSibling), after = !before && shown(e.nextElementSibling);   /* a flex or grid gap closes with it */
+    return { pt: c.paddingTop, pb: c.paddingBottom, mt: c.marginTop, mb: c.marginBottom, bt: c.borderTopWidth, bb: c.borderBottomWidth, mt0: before ? -gap + "px" : "0px", mb0: after ? -gap + "px" : "0px" }; };
+  const SHUT = b => ({ height: "0px", paddingTop: "0px", paddingBottom: "0px", marginTop: b.mt0, marginBottom: b.mb0, borderTopWidth: "0px", borderBottomWidth: "0px", opacity: 0 });
+  const OPEN = (b, h) => ({ height: h + "px", paddingTop: b.pt, paddingBottom: b.pb, marginTop: b.mt, marginBottom: b.mb, borderTopWidth: b.bt, borderBottomWidth: b.bb, opacity: 1 });
+  function grow(e, from){   /* e has just appeared (or changed height from `from`): open it out */
+    if (!motionOn() || !e || !e.isConnected) return; const m = MO(), h = e.offsetHeight; if (!h || (from && Math.abs(from - h) < 2)) return;
+    try {
+      if (m.kind === "fade"){ e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: m.open, easing: m.ease }); return; }
+      const b = boxOf(e); e.style.overflow = "hidden";
+      const a = e.animate(from ? [{ height: from + "px" }, { height: h + "px" }] : [SHUT(b), OPEN(b, h)], { duration: m.open, easing: m.ease });
+      const done = () => { e.style.overflow = ""; if (!e.getAttribute("style")) e.removeAttribute("style"); }; a.onfinish = done; a.oncancel = done;
+      if (from) e.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: Math.round(m.open * 0.7), easing: "ease-out" });
+    } catch (x) { e.style.overflow = ""; if (!e.getAttribute("style")) e.removeAttribute("style"); }
+  }
+  function ghost(old, parent, before){   /* the old look of what just closed, in place while it shrinks away */
+    if (!old) return; const m = MO(); if (!motionOn() || !parent || m.kind === "fade" || !m.close){ return; }
+    try {
+      old.removeAttribute("id"); old.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); old.hidden = false;
+      old.setAttribute("aria-hidden", "true"); old.inert = true; old.style.pointerEvents = "none"; old.classList.add("mghost");
+      parent.insertBefore(old, before && before.parentNode === parent ? before : null);
+      const h = old.offsetHeight; if (!h){ old.remove(); return; }
+      const b = boxOf(old); old.style.overflow = "hidden";
+      const a = old.animate([OPEN(b, h), SHUT(b)], { duration: m.close, easing: m.easeClose, fill: "forwards" });
+      const done = () => old.remove(); a.onfinish = done; a.oncancel = done;
+    } catch (x) { if (old.parentNode) old.remove(); }
+  }
+  /* the board's scroll eased to a spot on the card's own timing; a finger on the board stops it */
+  let glideRaf = 0;
+  function glide(sc, left, top){
+    cancelAnimationFrame(glideRaf); const m = MO(), x0 = sc.scrollLeft, y0 = sc.scrollTop, dx = left - x0, dy = top - y0;
+    if (!motionOn() || m.kind === "fade" || (Math.abs(dx) < 2 && Math.abs(dy) < 2)){ sc.scrollLeft = left; sc.scrollTop = top; return; }
+    const t0 = performance.now(), D = Math.min(m.open, 320), ease = t => 1 - Math.pow(1 - t, 3);
+    const stop = () => { cancelAnimationFrame(glideRaf); ["pointerdown", "wheel", "touchstart"].forEach(k => sc.removeEventListener(k, stop)); };
+    ["pointerdown", "wheel", "touchstart"].forEach(k => sc.addEventListener(k, stop, { passive: true }));
+    const step = now => { const p = Math.min(1, Math.max(0, (now - t0) / D)), e = ease(p); sc.scrollLeft = x0 + dx * e; sc.scrollTop = y0 + dy * e; if (p < 1) glideRaf = requestAnimationFrame(step); else stop(); };
+    glideRaf = requestAnimationFrame(step);
+  }
+  /* a toggled element: its look before, then grown or shrunk once it has changed */
+  const flip = (e, change) => { const was = !e.hidden && e.offsetParent !== null, snap = was && motionOn() ? e.cloneNode(true) : null; change(); const now = !e.hidden && e.offsetParent !== null;
+    if (now && !was) grow(e); else if (was && !now && snap) ghost(snap, e.parentNode, e.nextSibling); };
   /* ---- a leg in another sport (Phil, 11/27: an NBA prop on a football parlay; "Don't need an NBA board but it would be cool if it was
      smart enough to track that leg's progress on the slip") ----
      XS: the leagues a slip's leg can be in without a board. Such a leg carries its league (lg) and its game's day, teams and start (d,
@@ -1657,7 +1707,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     const grid = el("div", "cards");
     if (games.length) games.forEach(g => grid.appendChild(card(g))); else grid.appendChild(el("div", "empty", opts.emptyText || "Nothing here."));
     grid.hidden = !open;
-    if (opts.fold) h.addEventListener("click", () => { const o = grid.hidden; grid.hidden = !o; S.fold[id] = o; h.setAttribute("aria-expanded", String(o)); });
+    if (opts.fold) h.addEventListener("click", () => flip(grid, () => { const o = grid.hidden; grid.hidden = !o; S.fold[id] = o; h.setAttribute("aria-expanded", String(o)); }));
     sec.appendChild(grid);
     into.appendChild(sec);
   }
@@ -1846,7 +1896,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     finally { gcBusy = false; }
   }
   let gcDrag = false;   /* a finger on the win-probability line: hold the redraw until it lifts */
-  function redrawGc(g){ if (gcDrag) return; const old = document.querySelector(".xrow .g-cast"); if (!old) return; const n = gcBlock(g); if (n) old.replaceWith(n); }
+  function redrawGc(g){ if (gcDrag) return; const old = document.querySelector(".xrow:not(.mghost) .g-cast");   /* not a closing card's (11/28) */ if (!old) return; const n = gcBlock(g); if (n) old.replaceWith(n); }
   /* the meter (Phil's picks, 10/18): the possessing team's logo, the down and the spot, the drive; a thin track with the end zones hatched in
      the team colors (home on the left), the drive so far in the possessing team's color, the line to gain in gold and a football at the
      ball; the last real play beneath (the bug's tag already says TIMEOUT) */
@@ -2015,7 +2065,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     Object.keys(byNet).sort((a, b) => chanRank(a) - chanRank(b) || a.localeCompare(b)).forEach(net => {
       const gs = byNet[net].sort((a, b) => a._start - b._start || (b.loc - a.loc) || (b.fav - a.fav));   /* your station's game takes the top lane */
       const lanes = pack(gs, isTV(net), end, nowMin);
-      const row = el("div", "trow");
+      const row = el("div", "trow"); row.dataset.net = net;   /* the row a card closes in (11/28) */
       row.appendChild(netLabel(net, lanes.length > 1 ? gs.filter(g => !g.ghost).length : 0));
       const track = el("div", "track"); track.style.width = cols * COL + "px"; track.style.height = lanes.length * LANE + "px";
       /* the current-time line goes in first, so the bars paint over it; each bar it crosses gets its own segment under the bug */
@@ -3164,8 +3214,11 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       const gm = el("span", "sgm"); if (g){ gm.appendChild(document.createTextNode(scoreTxt(g))); gm.appendChild(el("br")); gm.appendChild(document.createTextNode(whenTxt(g))); } r.appendChild(gm);
       r.appendChild(propFill(el("span", "sst " + st[k][0], st[k][1]), g, l)); list.appendChild(r);
       const pb = propBar(g, l); if (pb){ r.classList.add("hasbar"); list.appendChild(pb); }   /* a prop's progress (11/8) */
-      if (g){ const xk = (s.created || i) + ":" + k, xo = XOPEN.has(xk), tog = () => { if (XOPEN.has(xk)) XOPEN.delete(xk); else { XOPEN.add(xk); xboxGet(ll, g); } drawSlips(); };   /* a tap: its numbers under it (11/15) */
-        r.classList.add("tap"); r.setAttribute("aria-expanded", String(xo)); r.addEventListener("click", tog); if (pb) pb.addEventListener("click", tog); if (xo) list.appendChild(legBox(l, g, ll)); } });
+      if (g){ const xk = (s.created || i) + ":" + k, xo = XOPEN.has(xk), tog = () => { const open = !XOPEN.has(xk), olds = open ? [] : [...document.querySelectorAll(".lx")].filter(x => x.dataset.k === xk && notGhost(x)); if (!open) XOPEN.delete(xk); else { XOPEN.add(xk); xboxGet(ll, g); } drawSlips();
+          if (open) document.querySelectorAll(".lx").forEach(x => { if (x.dataset.k === xk && notGhost(x)) grow(x); });   /* the numbers grow open and shrink away (11/28) */
+          else document.querySelectorAll(".sleg").forEach(rw => { if (rw.dataset.k !== xk || !notGhost(rw)) return; const o = olds.shift(); if (!o) return; let at = rw.nextSibling; if (at && at.classList && at.classList.contains("spbar")) at = at.nextSibling; ghost(o, rw.parentNode, at); }); };
+        r.dataset.k = xk;   /* a tap: its numbers under it (11/15) */
+        r.classList.add("tap"); r.setAttribute("aria-expanded", String(xo)); r.addEventListener("click", tog); if (pb) pb.addEventListener("click", tog); if (xo){ const lb = legBox(l, g, ll); lb.dataset.k = xk; list.appendChild(lb); } } });
     c.appendChild(list);
     const btns = el("div", "sbtns"), on = el("button", null, "Only these games"); on.type = "button"; on.setAttribute("aria-pressed", String(s.on)); on.title = "Keep just this slip's games on the board";
     on.addEventListener("click", () => { s.on = !s.on; slipRedraw(); }); btns.appendChild(on);
@@ -3267,7 +3320,8 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       body.type = "button"; body.setAttribute("aria-expanded", String(stripOpen === i)); body.title = "Open the slip";
       legOrder(s.legs).forEach(k => { const l = s.legs[k], g = legGame(l); pills.appendChild(propFill(el("span", "spill " + (g ? legStatus(g, l) : "pending"), pillTxt(l, g)), g, l)); });   /* by start time, each leg's game from its own league (11/26) */
       body.appendChild(pills); body.appendChild(el("span", "scar", "▾"));
-      body.addEventListener("click", () => { stripOpen = stripOpen === i ? -1 : i; drawStrip(); if (stripOpen === i) tally("slip-card", "Slip card opened"); });
+      body.addEventListener("click", () => { const was = stripOpen, old = box.querySelector(":scope > .scard:not(.mghost)"); stripOpen = stripOpen === i ? -1 : i; drawStrip(); if (stripOpen === i) tally("slip-card", "Slip card opened");
+        const nw = box.querySelector(":scope > .scard:not(.mghost)"); if (nw) grow(nw); if (old && was >= 0){ const ln = box.querySelectorAll(":scope > .sline")[was]; if (ln) ghost(old, box, ln.nextSibling); } });   /* opens and closes by growing and shrinking (11/28) */
       line.appendChild(nm); line.appendChild(body);
       box.appendChild(line); if (stripOpen === i) box.appendChild(slipCard(s, i)); });
   }
@@ -3635,7 +3689,15 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   /* one panel open at a time */
   const setpanel = document.getElementById("setpanel"), setBtn = document.getElementById("setBtn");
   document.getElementById("pkgslot").appendChild(panel); document.getElementById("mktslot").appendChild(mpanel); document.getElementById("vslot").appendChild(vpanel);   /* the three live under their Settings rows (11/2) */
-  function showPanel(which){
+  let panelQuiet = false;   /* folding the bar takes its panels with it (11/28) */
+  function showPanel(which){   /* the panels open and close by growing and shrinking (11/28) */
+    const ps = [cpanel, tpanel, wpanel, spanel, setpanel, panel, mpanel, vpanel], was = ps.map(p => !p.hidden), on = motionOn() && !panelQuiet, snap = ps.map((p, i) => on && was[i] ? p.cloneNode(true) : null);
+    showPanel0(which);
+    if (!on) return;
+    ps.forEach((p, i) => { const now = !p.hidden; if (now && !was[i]) grow(p);
+      else if (!now && was[i]){ const host = p.parentNode && p.parentNode.closest(".panel"); if (host && ps.includes(host) && host.hidden) return; ghost(snap[i], p.parentNode, p.nextSibling); } });   /* a panel inside one that closed goes with it */
+  }
+  function showPanel0(which){
     const subs = [panel, mpanel, vpanel], tops = [cpanel, tpanel, wpanel, spanel, setpanel];
     if (which === setpanel){ const open = setpanel.hidden; tops.forEach(p => { p.hidden = true; }); subs.forEach(p => { p.hidden = true; }); setpanel.hidden = !open; }
     else if (subs.includes(which)){ const open = which.hidden; tops.forEach(p => { p.hidden = p !== setpanel; }); subs.forEach(p => { p.hidden = p !== which || !open; }); }
@@ -3714,6 +3776,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     syncWeek();
     refreshNow(); settleWx(); syncMl(); dtvBtn.setAttribute("aria-pressed", String(S.dtv));
     const keepX = wrap.scrollLeft, keepY = wrap.scrollTop, sameView = wrap.dataset.view === S.view + S.day + S.league + (mx ? "+" : "");
+    const oldX = wrap.querySelector(".xrow:not(.mghost)"), oldNet = oldX && oldX.parentNode ? oldX.parentNode.dataset.net || "" : "", oldH = oldX ? oldX.offsetHeight : 0;   /* the card open before: it shrinks away (11/28) */
     wrap.innerHTML = "";
     wrap.classList.toggle("mode-tl", S.view === "timeline");
     if (!sameView) wrap._scrolled = false;
@@ -3731,7 +3794,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     if (days.length && no.length) section(wrap, "no", "Not in your package", [...byKickoff(no).values()].flat(), { fold: true, dim: true });
     if (days.length && tba.length) section(wrap, "tba", "Channel not announced", [...byKickoff(tba).values()].flat(), { fold: true });   /* a kickoff with no network yet (next week, the late rounds) rather than "Not in your package" (11/2) */
     if (sameView){ wrap.scrollLeft = keepX; wrap.scrollTop = keepY; }
-    const xr = wrap.querySelector(".xrow");
+    const xr = wrap.querySelector(".xrow:not(.mghost)"), mv = motionOn() && sameView && S.open !== wrap.dataset.open;   /* a card opening, closing or swapping (11/28) */
     if (xr){
       const LABEL = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--label")) || 0, xin = xr.querySelector(".xin");
       /* the card under its bar's start (within the row); when it opens, the board scrolls just enough to show it whole (Phil, 10/23), and
@@ -3739,9 +3802,15 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       const M = Math.max(0, Math.min(LABEL + (+xr.dataset.left) - 10, xr.clientWidth - 20 - xin.offsetWidth));
       xin.style.marginLeft = M + "px";
       if (S.open !== wrap.dataset.open){ const XG = parseFloat(getComputedStyle(xin).getPropertyValue("--xgap")) || 16, sx = 10 + M - wrap.scrollLeft, W = xin.offsetWidth, vis = wrap.clientWidth;
-        if (sx + W + XG > vis) wrap.scrollLeft += sx + W + XG - vis; else if (sx < XG) wrap.scrollLeft -= XG - sx; }
-      if (S.open !== wrap.dataset.open) xr.scrollIntoView({ block: "nearest" });
+        let left = wrap.scrollLeft; if (sx + W + XG > vis) left += sx + W + XG - vis; else if (sx < XG) left -= XG - sx;
+        if (mv){ const r = xr.getBoundingClientRect(), wr = wrap.getBoundingClientRect(); let top = wrap.scrollTop;   /* the board glides to show it whole (11/28) */
+          if (r.bottom > wr.bottom) top += Math.min(r.bottom - wr.bottom, r.top - wr.top); else if (r.top < wr.top) top -= wr.top - r.top;
+          glide(wrap, left, top); }
+        else { wrap.scrollLeft = left; xr.scrollIntoView({ block: "nearest" }); } }
     }
+    if (mv){ const same = !!xr && !!oldX && oldNet === (xr.parentNode.dataset.net || "");   /* in the same row the card changes height in place */
+      if (xr) grow(xr, same ? oldH : 0);
+      if (oldX && !same){ const row = [...wrap.querySelectorAll(".trow")].find(t => t.dataset.net === oldNet); if (row) ghost(oldX, row, null); } }
     if (S.view === "cards" && S.open && S.open !== wrap.dataset.open){ const c = wrap.querySelector('.bug[data-id="' + S.open + '"]'); if (c){ c.classList.add("open"); c.scrollIntoView({ block: "center" }); } }
     wrap.dataset.open = S.open;
     if (wrap._trim) wrap._trim();
@@ -4069,7 +4138,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     finally { wkBusy = false; }
   }
   function openWeeks(){ drawWeeks(); if (!WEEKS.cal[S.league]) loadCal(S.league).then(() => { if (!wkrow.hidden && wkSeg.dataset.lg === S.league) drawWeeks(); }); }
-  wkBtn.addEventListener("click", () => { const open = wkrow.hidden; wkrow.hidden = !open; if (open) openWeeks(); syncWeek(); });
+  wkBtn.addEventListener("click", () => flip(wkrow, () => { const open = wkrow.hidden; wkrow.hidden = !open; if (open) openWeeks(); syncWeek(); }));   /* grows and shrinks (11/28) */
   function syncWeek(){
     const away = awayWeek(); wkBtn.classList.toggle("away", away); wkBtn.setAttribute("aria-expanded", String(!wkrow.hidden));
     wkBtn.textContent = wkShort(L().week) || "Week"; wkBtn.appendChild(el("b", null, wkrow.hidden ? "▾" : "▴"));
@@ -4105,8 +4174,17 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   }
   const barEl = document.querySelector(".bar"), bshow = document.getElementById("bshow");
   document.getElementById("tzslot").appendChild(document.getElementById("tzSeg"));   /* the zone chip lives under More now (set once, 10/24) */
-  bshow.addEventListener("click", () => { S.bar = S.bar === "off" ? "on" : "off"; if (S.bar === "off") showPanel(null); remember(); footer(); });
-  fmore.addEventListener("click", () => { fnotes.hidden = !fnotes.hidden; fmore.setAttribute("aria-pressed", String(!fnotes.hidden)); });
+  bshow.addEventListener("click", () => {   /* the bar unfolds and folds (11/28) */
+    const h0 = barEl.offsetHeight, vis = [...barEl.children].filter(c => c.offsetParent !== null && !c.classList.contains("top")), snap = motionOn() && S.bar !== "off" ? vis.map(c => c.cloneNode(true)) : null;
+    S.bar = S.bar === "off" ? "on" : "off"; panelQuiet = true; try { if (S.bar === "off") showPanel(null); } finally { panelQuiet = false; } remember(); footer();
+    if (!motionOn()) return;
+    if (snap){ const gone = vis.map((c, i) => c.offsetParent === null ? snap[i] : null).filter(Boolean); if (!gone.length) return;
+      const g = el("div", "mgbar"); g.style.display = "block"; gone.forEach(c => g.appendChild(c)); const top = barEl.querySelector(":scope > .top"); ghost(g, barEl, top ? top.nextSibling : null); }
+    else { const h1 = barEl.offsetHeight; if (h1 <= h0) return; const m = MO();
+      try { if (m.kind !== "fade") barEl.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: m.open, easing: m.ease });
+        [...barEl.children].forEach(c => { if (c.offsetParent !== null && !c.classList.contains("top") && !vis.includes(c)) c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: m.open, easing: "ease-out" }); }); } catch (x) {} }
+  });
+  fmore.addEventListener("click", () => flip(fnotes, () => { fnotes.hidden = !fnotes.hidden; fmore.setAttribute("aria-pressed", String(!fnotes.hidden)); }));
   document.getElementById("fhide").addEventListener("click", () => { S.foot = "off"; remember(); footer(); });
   document.getElementById("fshow").addEventListener("click", () => { S.foot = "on"; remember(); footer(); });
   render();
