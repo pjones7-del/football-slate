@@ -1,23 +1,23 @@
-NFL Week 13 (14 games, pulled Tue 12/1, 5:38 AM ET, lines DraftKings via ESPN)
+NFL Week 13 (14 games, pulled Wed 12/2, 3:43 AM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week13.html
   nfl/ forwards to the one page
   Thu 12/3: 0 on TV, 1 not
   Sun 12/6: 12 on TV, 0 not
   Mon 12/7: 1 on TV, 0 not
   every game with its line:
-    Thu 20:15 ET  Kansas City Chiefs at Los Angeles Rams  [Prime Video]  KC -2.5, o/u 43.5
-    Sun 13:00 ET  Detroit Lions at Atlanta Falcons  [CBS]  DET -5.5, o/u 52.5
-    Sun 13:00 ET  Cincinnati Bengals at Cleveland Browns  [CBS]  CIN -7.0, o/u 43.5
+    Thu 20:15 ET  Kansas City Chiefs at Los Angeles Rams  [Prime Video]  KC -2.5, o/u 42.5
+    Sun 13:00 ET  Detroit Lions at Atlanta Falcons  [CBS]  DET -5.5, o/u 54.5
+    Sun 13:00 ET  Cincinnati Bengals at Cleveland Browns  [CBS]  CIN -6.5, o/u 42.5
     Sun 13:00 ET  Los Angeles Chargers at Tampa Bay Buccaneers  [CBS]  TB -7.0, o/u 40.5
-    Sun 13:00 ET  Washington Commanders at Tennessee Titans  [CBS]  WSH -5.5, o/u 48.5
-    Sun 13:00 ET  Jacksonville Jaguars at Chicago Bears  [FOX]  CHI -3.5, o/u 47.5
-    Sun 13:00 ET  Green Bay Packers at New Orleans Saints  [FOX]  GB -7.0, o/u 44.5
-    Sun 13:00 ET  San Francisco 49ers at New York Giants  [FOX]  SF -6.0, o/u 45.5
+    Sun 13:00 ET  Washington Commanders at Tennessee Titans  [CBS]  WSH -4.5, o/u 45.5
+    Sun 13:00 ET  Jacksonville Jaguars at Chicago Bears  [FOX]  CHI -3.5, o/u 46.5
+    Sun 13:00 ET  Green Bay Packers at New Orleans Saints  [FOX]  GB -6.5, o/u 43.5
+    Sun 13:00 ET  San Francisco 49ers at New York Giants  [FOX]  SF -6.5, o/u 45.5
     Sun 16:05 ET  Philadelphia Eagles at Arizona Cardinals  [FOX]  PHI -4.5, o/u 38.5
-    Sun 16:05 ET  Miami Dolphins at Denver Broncos  [FOX]  DEN -14.5, o/u 35.5
+    Sun 16:05 ET  Miami Dolphins at Denver Broncos  [FOX]  DEN -16.5, o/u 36.5
     Sun 16:25 ET  Carolina Panthers at Minnesota Vikings  [CBS]  MIN -6.5, o/u 43.5
     Sun 16:25 ET  Buffalo Bills at New England Patriots  [CBS]  BUF -9.5, o/u 42.5
-    Sun 20:20 ET  Houston Texans at Pittsburgh Steelers  [NBC]  HOU -2.5, o/u 40.5
+    Sun 20:20 ET  Houston Texans at Pittsburgh Steelers  [NBC]  HOU -2.5, o/u 39.5
     Mon 20:15 ET  Dallas Cowboys at Seattle Seahawks  [ESPN]  SEA -6.5, o/u 51.5
   TV games without a line: 0
   time TBD: 0
