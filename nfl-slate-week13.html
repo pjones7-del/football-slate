@@ -2082,13 +2082,58 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       return { el: b, left: b.offsetLeft, width: b.offsetWidth, right: b.offsetLeft + b.offsetWidth, tiers, clw: cl ? cl.offsetWidth : 0, seg, segX: seg ? +seg.dataset.x : 0 }; });
     tl.classList.remove("measure");
     const TIERCLS = ["tight", "nosp", "nowx", "noln", "nolm", "nonm", "nosc", "noarrow", "gone"];
+    /* ---- the pieces come and go with the finger (Phil's pick, 1 of two, 12/6) ----
+       Going down a tier takes pieces away and lets the ones behind them close up. Tied to the scroll, the same both ways: a piece
+       dissolves over the last FADE px the bar's end travels before its step, and after a step the pieces behind it ride the end in.
+       At rest nothing is dimmed (wrap._still), so a bar that is short to begin with stands as it always has. */
+    const FADE = 30, DPR = window.devicePixelRatio || 1, ORDER = [["nm", ".pl .nm"], ["sc", ".pl .sc"], ["p", ".pl .p"], ["st", ".st"], ["ln", ".ln"], ["lcm", ".ln .lcm"], ["wx", ".wx"], ["wt", ".wt"], ["arrow", ".arrow"]];
+    const HIDES = { tight: ["st", "wt"], nosp: ["sc"], nowx: ["wx"], noln: ["ln", "lcm"], nolm: ["lcm"], nonm: ["nm"], nosc: ["sc", "p"], noarrow: ["arrow"] };
+    const KC = wrap._kc || (wrap._kc = new Map()); if (KC.size > 400) KC.clear();   /* how far the pieces behind a step really move, by the bug's shape (kept across redraws) */
+    const steps = b => {   /* per tier a scroll can reach: its width, what goes at the step below it, what rides in after that */
+      if (b.steps) return b.steps;
+      const tb = b.el.querySelector(".tb"), els = {}, keys = ORDER.map(o => o[0]); ORDER.forEach(([k, q]) => { els[k] = [...tb.querySelectorAll(q)]; });
+      const gone = cls => { const s = new Set(); cls.split(" ").forEach(c => (HIDES[c] || []).forEach(k => s.add(k))); return s; };
+      const reach = []; b.tiers.forEach(t => { if (!reach.length || t[0] < reach[reach.length - 1][0]) reach.push(t); });   /* a tier no wider than the one before it is never picked */
+      const sig = reach.map(t => t[0] + ":" + t[1]).join(",");
+      b.steps = reach.map((t, j) => { const nx = reach[j + 1]; if (!nx) return { w: t[0], cls: t[1], out: [tb], after: [] };
+        const h0 = gone(t[1]), h1 = gone(nx[1]), outK = keys.filter(k => h1.has(k) && !h0.has(k) && els[k].length), last = Math.max(-1, ...outK.map(k => keys.indexOf(k)));
+        const all = outK.flatMap(k => els[k]), out = all.filter(e => !all.some(o => o !== e && o.contains(e)));
+        return { w: t[0], cls: t[1], sig: j + "|" + sig, out, after: keys.filter((k, i) => i > last && !h1.has(k)).flatMap(k => els[k]).filter(e => !out.some(o => o.contains(e))) }; });
+      return b.steps; };
+    const unstyle = e => { e.style.opacity = ""; e.style.transform = ""; if (!e.getAttribute("style")) e.removeAttribute("style"); };
+    const scrub = (b, a, a0, R) => {   /* a: the room the bug has now; a0: all it ever has; R: from the bug's pin to the bar's end. Returns how far the pieces behind a step are riding */
+      let fx = null, ride = 0;
+      if (b.tier && (a < a0 || R - b.tier[0] < FADE)){ const st = steps(b), n = st.length, still = wrap._still == null ? 1 : wrap._still; let c = 0, s = 0; while (c < n && a < st[c].w) c++; while (s < n && a0 < st[s].w) s++;   /* still: 1 at rest, everything that fits at full strength */
+        if (c < n){ fx = new Map();
+          if (still < 1) for (let j = c; j < n; j++){ const room = R - st[j].w; if (room >= FADE) break;   /* how far the bar's end still has to come before this step */
+            const o0 = Math.max(0, room / FADE), o = o0 + (1 - o0) * still; if (o < 0.999) st[j].out.forEach(e => fx.set(e, [o, 0])); }
+          if (c > s && st[c - 1].after.length){ ride = a - st[c].w; const r = Math.round(ride * (st[c - 1].k || 1) * DPR) / DPR;
+            if (ride >= 0.5 && r > 0) st[c - 1].after.forEach(e => { const v = fx.get(e); fx.set(e, [v ? v[0] : 1, r]); }); else ride = 0; } } }
+      const old = b.fx;
+      if (old) old.forEach((v, e) => { if (!fx || !fx.has(e)) unstyle(e); });
+      if (fx) fx.forEach((v, e) => { const w = old && old.get(e); if (w && w[0] === v[0] && w[1] === v[1]) return;
+        if (v[0] < 1){ if (e._op == null){ e.style.opacity = ""; e._op = parseFloat(getComputedStyle(e).opacity); if (!(e._op >= 0)) e._op = 1; } e.style.opacity = String(Math.round(e._op * v[0] * 1000) / 1000); } else e.style.opacity = "";
+        e.style.transform = v[1] ? "translateX(" + v[1] + "px)" : "";
+        if (!e.getAttribute("style")) e.removeAttribute("style"); });
+      b.fx = fx && fx.size ? fx : null;
+      return ride; };
     wrap._trim = () => {
-      const sl = wrap.scrollLeft, vis = Math.max(120, wrap.clientWidth - LABEL);
+      const sl = wrap.scrollLeft, vis = Math.max(120, wrap.clientWidth - LABEL), turn = [];
       bars.forEach(b => {
-        const avail = Math.min(b.right - sl, b.width - 6, vis - 2), tier = b.tiers.find(t => avail >= t[0]), cls = tier ? tier[1].split(" ") : ["gone"];   /* the bug is pinned left, so what would stick out past the screen is unreachable */
-        TIERCLS.forEach(c => b.el.classList.toggle(c, cls.includes(c)));
+        const a0 = Math.min(b.width - 6, vis - 2), avail = Math.min(b.right - sl, a0), tier = b.tiers.find(t => avail >= t[0]), key = tier ? tier[1] : "gone";   /* the bug is pinned left, so what would stick out past the screen is unreachable */
+        b.a0 = a0; b.avail = avail; b.tier = tier; b.R = b.right - sl;
+        if (b.key === key) return;
+        /* a step that hasn't been measured yet: where the first piece behind it stands before (read here) and after (below) */
+        let m = null;
+        if (b.key != null) try { const st = steps(b), i0 = st.findIndex(t => t.cls === b.key), i1 = st.findIndex(t => t.cls === key), j = Math.min(i0, i1);
+          if (j >= 0 && Math.abs(i0 - i1) === 1 && st[j].after.length && st[j].k == null){ const k = KC.get(st[j].sig); if (k != null) st[j].k = k; else m = { s: st[j], f: st[j].after[0], w: st[j].w - st[j + 1].w, x0: st[j].after[0].offsetLeft }; } } catch (e) {}
+        turn.push([b, key, m]); });
+      turn.forEach(([b, key]) => { const cls = key.split(" "); TIERCLS.forEach(c => b.el.classList.toggle(c, cls.includes(c))); b.key = key; });
+      turn.forEach(([b, key, m]) => { if (!m) return; const d = Math.abs(m.f.offsetLeft - m.x0); m.s.k = m.w > 0 && d > 0 ? Math.min(3, d / m.w) : 1; KC.set(m.s.sig, m.s.k); });   /* one layout for all of them */
+      bars.forEach(b => {
+        const tier = b.tier; let ride = 0; try { ride = scrub(b, b.avail, b.a0, b.R); } catch (e) {}
         /* where the bug sits right now: at the bar's kickoff edge, or pinned to the left of the screen once that has scrolled off */
-        const bugL = Math.max(b.left, sl), bugR = bugL + (tier ? tier[0] : 0);
+        const bugL = Math.max(b.left, sl), bugR = bugL + (tier ? tier[0] : 0) + ride;
         /* the closing line sits at the bar's end, or pinned to the right of the screen when the end is off it; it shows only with clear room after the bug */
         if (b.clw) b.el.classList.toggle("short", Math.min(b.right, sl + vis) - 10 - b.clw < bugR + 14);
         /* the bar's piece of the current-time line hides while the bug is over it, so the line runs up to the bug and picks up after it */
@@ -3751,7 +3796,15 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     if (NFL()) pollListings();
   }
   let trimTick = false;
-  wrap.addEventListener("scroll", () => { if (S.view !== "timeline" || !wrap._trim || trimTick) return; trimTick = true; requestAnimationFrame(() => { trimTick = false; wrap._trim(); }); }, { passive: true });
+  /* a piece near its bar's end dims only while the board is moving; at rest everything that fits stands at full strength, so a
+     faded number always means what it meant (a pulled line). wrap._still: 0 moving, 1 at rest, eased between (12/6) */
+  let stillT = 0, stillRaf = 0, stillGoal = 1; wrap._still = 1;
+  const stillTo = (to, ms) => { if (stillGoal === to) return; stillGoal = to; cancelAnimationFrame(stillRaf); const from = wrap._still, t0 = performance.now();
+    const step = now => { const p = Math.min(1, Math.max(0, (now - t0) / ms)); wrap._still = from + (to - from) * p; if (wrap._trim && S.view === "timeline") wrap._trim(); if (p < 1) stillRaf = requestAnimationFrame(step); };
+    stillRaf = requestAnimationFrame(step); };
+  wrap.addEventListener("scroll", () => { if (S.view !== "timeline" || !wrap._trim) return;
+    stillTo(0, 90); clearTimeout(stillT); stillT = setTimeout(() => stillTo(1, 170), 140);
+    if (trimTick) return; trimTick = true; requestAnimationFrame(() => { trimTick = false; if (wrap._trim) wrap._trim(); }); }, { passive: true });
   document.querySelectorAll("#leagueSeg button[data-key=league]").forEach(b => b.addEventListener("click", () => { const v = b.dataset.v, mx = bothOn(); if (!has(v) || (S.league === v && !mx)) return;
     if (mx){ S.mix = false; stripOpen = -1; }   /* out of Both, onto that league's own board (11/26) */
     if (S.league !== v){ S.league = v; S.day = ""; } S.open = ""; showPanel(null); tally("league-" + S.league, "League: " + S.league); remember(); render(); poll(true); pollX(true); }));
