@@ -598,9 +598,9 @@
   .xsb .xb{width:16px;height:16px;display:flex;align-items:center;visibility:hidden}.xsb .xt.has .xb{visibility:visible}.xsb .xb svg{width:16px;height:16px;display:block}
   .xt.flash .xs{animation:flash 1s ease-out;border-radius:4px}
   @media (prefers-reduced-motion: reduce){.xt.flash .xs{animation:none}}
-  /* a final: graphite rows, the winner's in its muted color, the faint stripes and the arrow, as on the bar */
+  /* a final: graphite rows, the winner's in its muted color, the faint stripes and the arrow, as on the bar. The rows are dark in both
+     themes, so the stripes are the dark lines in both: the light theme's white lines sat over the text (Phil, 12/6) */
   .xsb.final .xt::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(0,0,0,.16) 0 2px,transparent 2px 8px)}
-  .lightpref .xsb.final .xt::after{background:repeating-linear-gradient(135deg,rgba(255,255,255,.38) 0 2px,transparent 2px 8px)}
   .xsb.final .xt.win .xb{visibility:visible}.xsb.final .xt.win .xb svg{display:none}
   .xsb.final .xt.win .xb::before{content:"";width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:7px solid currentColor;margin-left:2px}
   .xst{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;padding:7px 10px 8px;font-size:14px;font-weight:600;border-top:1px solid var(--line)}
