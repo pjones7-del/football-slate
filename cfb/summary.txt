@@ -1,12 +1,8 @@
-College Football Week 14 (19 games, pulled Mon 12/7, 11:12 PM ET, lines DraftKings via ESPN)
-  weekly file written to cfb-slate-week14.html
+College Football Week 15 (6 games, pulled Tue 12/8, 11:30 AM ET, lines DraftKings via ESPN)
+  weekly file written to cfb-slate-week15.html
   cfb/ forwards to the one page
-  Fri 12/4: 5 on TV, 0 not
-  Sat 12/5: 7 on TV, 7 not
+  Fri 12/11: 1 on TV, 0 not
+  Sat 12/12: 4 on TV, 1 not
   ranked matchups:
-    Fri 20:00 ET  #9 Texas Tech vs #2 Utah  [ABC]  UTAH -1.5, o/u 63.5
-    Sat 12:00 ET  #7 Wake Forest vs #6 Miami (FL)  [ABC]  MIA -3.0, o/u 58.5
-    Sat 16:00 ET  #3 Texas vs #1 Georgia  [ABC]  UGA -7.5, o/u 43.5
-    Sat 20:00 ET  #14 UCLA vs #11 Indiana  [FOX]  IU -14.0, o/u 40.5
-  TV games without a line: 0
+  TV games without a line: 4
   time TBD: 0
