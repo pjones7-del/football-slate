@@ -1,4 +1,4 @@
-NFL Week 14 (15 games, pulled Wed 12/9, 11:20 AM ET, lines DraftKings via ESPN)
+NFL Week 14 (15 games, pulled Thu 12/10, 1:43 AM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week14.html
   nfl/ forwards to the one page
   Thu 12/10: 0 on TV, 1 not
@@ -7,18 +7,18 @@ NFL Week 14 (15 games, pulled Wed 12/9, 11:20 AM ET, lines DraftKings via ESPN)
   every game with its line:
     Thu 20:15 ET  Minnesota Vikings at New England Patriots  [Prime Video]  MIN -4.5, o/u 39.5
     Sun 13:00 ET  New Orleans Saints at Carolina Panthers  [CBS]  CAR -5.5, o/u 45.5
-    Sun 13:00 ET  Atlanta Falcons at Cleveland Browns  [CBS]  CLE -3.5, o/u 35.5
-    Sun 13:00 ET  Chicago Bears at Miami Dolphins  [CBS]  CHI -16.5, o/u 41.5
+    Sun 13:00 ET  Atlanta Falcons at Cleveland Browns  [CBS]  CLE -3.0, o/u 35.5
+    Sun 13:00 ET  Chicago Bears at Miami Dolphins  [CBS]  CHI -15.5, o/u 40.5
     Sun 13:00 ET  Denver Broncos at New York Jets  [CBS]  DEN -3.0, o/u 42.5
     Sun 13:00 ET  Houston Texans at Washington Commanders  [CBS]  HOU -3.0, o/u 44.5
     Sun 13:00 ET  Tampa Bay Buccaneers at Baltimore Ravens  [FOX]  BAL -2.5, o/u 43.5
     Sun 13:00 ET  Kansas City Chiefs at Cincinnati Bengals  [FOX]  KC -2.5, o/u 46.5
-    Sun 13:00 ET  Tennessee Titans at Detroit Lions  [FOX]  DET -7.5, o/u 54.5
-    Sun 13:00 ET  Indianapolis Colts at Philadelphia Eagles  [FOX]  PHI -2.5, o/u 41.5
+    Sun 13:00 ET  Tennessee Titans at Detroit Lions  [FOX]  DET -9.5, o/u 54.5
+    Sun 13:00 ET  Indianapolis Colts at Philadelphia Eagles  [FOX]  PHI -2.5, o/u 42.5
     Sun 16:05 ET  Los Angeles Chargers at Las Vegas Raiders  [CBS]  LV -3.0, o/u 43.5
     Sun 16:25 ET  Los Angeles Rams at San Francisco 49ers  [FOX]  SF -5.5, o/u 46.5
-    Sun 16:25 ET  New York Giants at Seattle Seahawks  [FOX]  SEA -7.0, o/u 40.5
+    Sun 16:25 ET  New York Giants at Seattle Seahawks  [FOX]  SEA -7.5, o/u 40.5
     Sun 20:20 ET  Buffalo Bills at Green Bay Packers  [NBC]  BUF -2.5, o/u 49.5
-    Mon 20:15 ET  Pittsburgh Steelers at Jacksonville Jaguars  [ESPN]  JAX -6.5, o/u 39.5
+    Mon 20:15 ET  Pittsburgh Steelers at Jacksonville Jaguars  [ESPN]  JAX -6.5, o/u 38.5
   TV games without a line: 0
   time TBD: 0
