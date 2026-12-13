@@ -1,4 +1,4 @@
-NFL Week 14 (15 games, pulled Sat 12/12, 6:56 PM ET, lines DraftKings via ESPN)
+NFL Week 14 (15 games, pulled Sun 12/13, 8:06 AM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week14.html
   nfl/ forwards to the one page
   Thu 12/10: 0 on TV, 1 not
@@ -7,8 +7,8 @@ NFL Week 14 (15 games, pulled Sat 12/12, 6:56 PM ET, lines DraftKings via ESPN)
   every game with its line:
     Thu 20:15 ET  Minnesota Vikings at New England Patriots  [Prime Video]  MIN -4.5, o/u 39.5
     Sun 13:00 ET  New Orleans Saints at Carolina Panthers  [CBS]  CAR -5.5, o/u 45.5
-    Sun 13:00 ET  Atlanta Falcons at Cleveland Browns  [CBS]  CLE -3.0, o/u 35.5
-    Sun 13:00 ET  Chicago Bears at Miami Dolphins  [CBS]  CHI -17.5, o/u 40.5
+    Sun 13:00 ET  Atlanta Falcons at Cleveland Browns  [CBS]  CLE -3.0, o/u 36.5
+    Sun 13:00 ET  Chicago Bears at Miami Dolphins  [CBS]  CHI -16.5, o/u 39.5
     Sun 13:00 ET  Denver Broncos at New York Jets  [CBS]  DEN -3.0, o/u 43.5
     Sun 13:00 ET  Houston Texans at Washington Commanders  [CBS]  HOU -3.0, o/u 45.5
     Sun 13:00 ET  Tampa Bay Buccaneers at Baltimore Ravens  [FOX]  BAL -2.5, o/u 43.5

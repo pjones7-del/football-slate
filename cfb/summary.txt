@@ -1,8 +1,7 @@
-College Football Week 15 (6 games, pulled Sat 12/12, 6:56 PM ET, lines DraftKings via ESPN)
-  weekly file written to cfb-slate-week15.html
+College Football Week 1 (1 games, pulled Sun 12/13, 8:06 AM ET, lines DraftKings via ESPN)
+  weekly file written to cfb-slate-week1.html
   cfb/ forwards to the one page
-  Fri 12/11: 1 on TV, 0 not
-  Sat 12/12: 4 on TV, 1 not
+  Sat 12/12: 1 on TV, 0 not
   ranked matchups:
   TV games without a line: 0
   time TBD: 0
