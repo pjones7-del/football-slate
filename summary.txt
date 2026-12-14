@@ -1,4 +1,4 @@
-College Football Week 1 (1 games, pulled Sun 12/13, 8:06 AM ET, lines DraftKings via ESPN)
+College Football Week 1 (1 games, pulled Sun 12/13, 11:20 PM ET, lines DraftKings via ESPN)
   weekly file written to cfb-slate-week1.html
   cfb/ forwards to the one page
   Sat 12/12: 1 on TV, 0 not
@@ -6,7 +6,7 @@ College Football Week 1 (1 games, pulled Sun 12/13, 8:06 AM ET, lines DraftKings
   TV games without a line: 0
   time TBD: 0
 
-NFL Week 14 (15 games, pulled Sun 12/13, 8:06 AM ET, lines DraftKings via ESPN)
+NFL Week 14 (15 games, pulled Sun 12/13, 11:20 PM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week14.html
   nfl/ forwards to the one page
   Thu 12/10: 0 on TV, 1 not

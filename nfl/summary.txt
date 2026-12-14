@@ -1,4 +1,4 @@
-NFL Week 14 (15 games, pulled Sun 12/13, 8:06 AM ET, lines DraftKings via ESPN)
+NFL Week 14 (15 games, pulled Sun 12/13, 11:20 PM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week14.html
   nfl/ forwards to the one page
   Thu 12/10: 0 on TV, 1 not
