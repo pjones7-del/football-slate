@@ -1,12 +1,13 @@
-College Football Week 1 (1 games, pulled Sun 12/13, 11:20 PM ET, lines DraftKings via ESPN)
-  weekly file written to cfb-slate-week1.html
+College Football Week 15 (6 games, pulled Mon 12/14, 5:15 PM ET, lines DraftKings via ESPN)
+  weekly file written to cfb-slate-week15.html
   cfb/ forwards to the one page
-  Sat 12/12: 1 on TV, 0 not
+  Fri 12/11: 1 on TV, 0 not
+  Sat 12/12: 4 on TV, 1 not
   ranked matchups:
-  TV games without a line: 0
+  TV games without a line: 4
   time TBD: 0
 
-NFL Week 14 (15 games, pulled Sun 12/13, 11:20 PM ET, lines DraftKings via ESPN)
+NFL Week 14 (15 games, pulled Mon 12/14, 5:15 PM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week14.html
   nfl/ forwards to the one page
   Thu 12/10: 0 on TV, 1 not
@@ -27,7 +28,7 @@ NFL Week 14 (15 games, pulled Sun 12/13, 11:20 PM ET, lines DraftKings via ESPN)
     Sun 16:25 ET  Los Angeles Rams at San Francisco 49ers  [FOX]  SF -5.5, o/u 46.5
     Sun 16:25 ET  New York Giants at Seattle Seahawks  [FOX]  SEA -9.5, o/u 39.5
     Sun 20:20 ET  Buffalo Bills at Green Bay Packers  [NBC]  BUF -2.5, o/u 50.5
-    Mon 20:15 ET  Pittsburgh Steelers at Jacksonville Jaguars  [ESPN]  JAX -6.5, o/u 37.5
+    Mon 20:15 ET  Pittsburgh Steelers at Jacksonville Jaguars  [ESPN]  JAX -5.5, o/u 37.5
   TV games without a line: 0
   time TBD: 0
 
