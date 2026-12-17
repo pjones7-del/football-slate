@@ -1,4 +1,4 @@
-College Football Week 1 (13 games, pulled Wed 12/16, 1:49 PM ET, lines DraftKings via ESPN)
+College Football Week 1 (13 games, pulled Wed 12/16, 7:51 PM ET, lines DraftKings via ESPN)
   weekly file written to cfb-slate-week1.html
   cfb/ forwards to the one page
   Tue 12/15: 2 on TV, 0 not
@@ -11,6 +11,6 @@ College Football Week 1 (13 games, pulled Wed 12/16, 1:49 PM ET, lines DraftKing
     Fri 20:00 ET  #9 Indiana at #8 BYU  [ESPN]  IU -1.5, o/u 43.5
     Sat 12:00 ET  #11 Iowa at #6 Tennessee  [ABC]  TENN -4.5, o/u 36.5
     Sat 15:30 ET  #12 Boise State at #5 Texas  [TNT]  TEX -18.5, o/u 51.5
-    Sat 19:30 ET  #10 Texas Tech at #7 Miami (FL)  [TNT]  MIA -7.5, o/u 62.5
+    Sat 19:30 ET  #10 Texas Tech at #7 Miami (FL)  [TNT]  MIA -8.5, o/u 62.5
   TV games without a line: 0
   time TBD: 0
