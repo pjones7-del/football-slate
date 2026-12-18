@@ -1,4 +1,4 @@
-NFL Week 15 (16 games, pulled Thu 12/17, 6:29 PM ET, lines DraftKings via ESPN)
+NFL Week 15 (16 games, pulled Thu 12/17, 11:59 PM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week15.html
   nfl/ forwards to the one page
   Thu 12/17: 0 on TV, 1 not
