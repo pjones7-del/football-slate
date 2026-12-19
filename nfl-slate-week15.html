@@ -2469,7 +2469,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     let label = ""; const lm = t.match(/^([^:()]{2,40}):\s*/); if (lm){ label = lm[1].trim(); t = t.slice(lm[0].length); }   /* a label before the pick ("Tailgate Special: Ole Miss +7.5") */
     t = t.replace(/^(over|under|o|u)\s*\(\s*(\d+(?:\.\d)?)\s*\)/i, "$1 $2").replace(/\(\s*([+-]\s?\d{1,2}(?:\.\d)?)\s*\)/, "$1");   /* FanDuel's placed receipt puts the number in brackets: "Over (20.5)", "Seahawks (-3.5)"; not a game hint (12/7) */
     if ((m = t.match(/\((?:@|vs\.?|at)?\s*([^)]+)\)/i))){ hint = m[1].trim(); t = t.replace(m[0], "").trim(); }
-    t = t.replace(ODDSTAIL, "").replace(/\bto win\b/i, "").replace(/\s+ml$/i, "").trim();
+    t = t.replace(ODDSTAIL, "").replace(/((?:[+-]\s?|^(?:over|under|o|u)\s*)\d{1,3}(?:\.\d)?)\s+(?:goals?|runs?|points?|pts)\b\W*$/i, "$1").replace(/\bto win\b/i, "").replace(/\s+ml$/i, "").trim();   /* a pick with its unit ("Barcelona -1.5 Goals", "Over 2.5 Goals", 12/19) */
     if ((m = t.match(/^(over|under|o|u)\s*(\d+(?:\.\d)?)$/i))){ let n = +m[2]; if (n >= 100 && !/\./.test(m[2]) && /5$/.test(m[2])) n = n / 10;   /* "Over415": the screenshot lost the point */
       return { team: hint, kind: "total", side: /^o/i.test(m[1]) ? "over" : "under", num: n, text: s.trim(), label }; }
     if ((m = t.match(/^(\d+)\s*\+(?:\s*[^A-Za-z0-9\s]+)*$/))) return { team: "", kind: "prop", num: null, short: m[1] + "+", text: s.trim(), label };   /* a player prop's pick ("1+"); its market line says the rest */
@@ -2484,6 +2484,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     const t = s.toLowerCase(); if (/^if\b/.test(t)) return null;   /* the book's fine print under a prop */
     if (/wager|payout|\bstake\b|\bodds\b|\bto\s+pay\b|\$\s?\d/.test(t)) return null;   /* the stake ("Total Cash Wagered", "Max Payout", "To win $46.69", "Total odds +480") */
     if (/[a-z]{2},\s*[a-z]/.test(t)) return null;   /* a summary of picks ("Falcons to Win, Bijan Robinson Anytime Touchdown Scorer,") */
+    if (/^\W*\S.*?\s[+-]\s?\d{1,2}(?:\.\d)?\s+(?:goals?|runs?|points?|pts)(?:\s+(?:[+-]\s?\d{3,5}|ev(?:en)?))?\W*$/.test(t) && !/spread|handicap|\bline\b|totals?\b|\bway\b|alternate|\bover\b|\bunder\b/.test(t)) return null;   /* a pick with its unit, not a market (FanDuel's soccer spread, 12/19: "Barcelona -1.5 Goals" over "2 WAY SPREAD HOME TEAM -1.5 GOALS") */
     if (/team\s*total/.test(t)) return "tt";
     /* soccer's and hockey's markets (11/28): both teams to score; double chance, draw no bet and the puck line read as spreads; corners and cards aren't tracked */
     if (/both\s*teams?\s*(?:to\s*)?score|\bbtts\b/.test(t)) return "btts";
@@ -2763,7 +2764,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   const legKey = l => [l.id, l.side, l.kind, l.num, l.ou || "", l.per || "", l.kind === "prop" ? (l.who || "") + "/" + (l.short || "") : ""].join(":"), slipKey = legs => legs.map(legKey).sort().join("|");
   function slipName(sec, legs){
     const ls = sec.split(/\n/), head = ls.find(l => LEGHEAD.test(l) && !/,/.test(l)) || ls.find(l => /^\W*(?:sgpx?\s*)?\d+\s*pick\s*parlay\b/i.test(l) && !/,/.test(l)) || ls[0] || "", odds = (head.match(/[+-]\d{3,5}/g) || []).pop() || (sec.match(/\btotal\s+odds\W{0,3}([+-]\d{3,5})/i) || [])[1] || (sec.match(/\bcash\s?out\b[^\n\d+-]{0,8}([+-]\d{3,5})\s*$/im) || [])[1] || (legs.length === 1 && (sec.match(/(?:^|\s)([+-]\d{3,5})\s*$/m) || [])[1]) || "", n = head.match(/(\d+)\s*[- ]?(pick|leg)/i), label = legs.find(l => l.label) ? legs.find(l => l.label).label : "";
-    return ((n ? n[1] + "-" + n[2].toLowerCase() : /same\s*game|\bsgp\b/i.test(head) ? "SGP" : (label || "Slip")) + (odds ? " " + odds : "")).slice(0, 24);   /* "7-pick +968", "8-leg +1150", "SGP +549" */
+    return ((n ? n[1] + "-" + n[2].toLowerCase() : /same\s*game|\bsgp\b/i.test(head) ? "SGP" : /\bparlay\b/i.test(head) && legs.length > 1 && !label ? legs.length + "-leg" : (label || "Slip")) + (odds ? " " + odds : "")).slice(0, 24);   /* "7-pick +968", "8-leg +1150", "SGP +549" */
   }
   /* each leg to a game on the board: a block's game first (a total's only source), then the team's name; one copy of each leg */
   /* how well a placed leg names its game: both teams of its block's game line, or its team's name (11/23) */
