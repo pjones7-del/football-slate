@@ -1,4 +1,4 @@
-NFL Week 15 (16 games, pulled Sat 12/19, 11:53 AM ET, lines DraftKings via ESPN)
+NFL Week 15 (16 games, pulled Sat 12/19, 2:54 PM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week15.html
   nfl/ forwards to the one page
   Thu 12/17: 0 on TV, 1 not
@@ -9,15 +9,15 @@ NFL Week 15 (16 games, pulled Sat 12/19, 11:53 AM ET, lines DraftKings via ESPN)
     Thu 20:15 ET  San Francisco 49ers at Los Angeles Chargers  [Prime Video]  SF -10.0, o/u 50.5
     Sat 17:00 ET  Seattle Seahawks at Philadelphia Eagles  [FOX]  SEA -11.5, o/u 39.5
     Sat 20:20 ET  Chicago Bears at Buffalo Bills  [CBS]  BUF -3.0, o/u 56.5
-    Sun 13:00 ET  Jacksonville Jaguars at Houston Texans  [CBS]  HOU -3.5, o/u 39.5
+    Sun 13:00 ET  Jacksonville Jaguars at Houston Texans  [CBS]  HOU -4.5, o/u 39.5
     Sun 13:00 ET  Cleveland Browns at New York Giants  [CBS]  NYG -3.0, o/u 41.5
     Sun 13:00 ET  Baltimore Ravens at Pittsburgh Steelers  [CBS]  PIT -2.5, o/u 39.5
     Sun 13:00 ET  Indianapolis Colts at Tennessee Titans  [CBS]  IND -1.5, o/u 48.5
     Sun 13:00 ET  Cincinnati Bengals at Carolina Panthers  [FOX]  CIN -3.5, o/u 55.5
-    Sun 13:00 ET  Miami Dolphins at Green Bay Packers  [FOX]  GB -14.0, o/u 42.5
+    Sun 13:00 ET  Miami Dolphins at Green Bay Packers  [FOX]  GB -13.5, o/u 42.5
     Sun 13:00 ET  New Orleans Saints at Tampa Bay Buccaneers  [FOX]  TB -6.5, o/u 42.5
     Sun 13:00 ET  Atlanta Falcons at Washington Commanders  [FOX]  WSH -5.5, o/u 41.5
-    Sun 16:05 ET  New York Jets at Arizona Cardinals  [FOX]  NYJ -5.5, o/u 43.5
+    Sun 16:05 ET  New York Jets at Arizona Cardinals  [FOX]  NYJ -4.5, o/u 43.5
     Sun 16:25 ET  Denver Broncos at Las Vegas Raiders  [CBS]  DEN -7.0, o/u 45.5
     Sun 16:25 ET  Dallas Cowboys at Los Angeles Rams  [CBS]  LAR -3.5, o/u 51.5
     Sun 20:20 ET  Detroit Lions at Minnesota Vikings  [NBC]  MIN -4.5, o/u 44.5
