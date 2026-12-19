@@ -1,4 +1,4 @@
-College Football Week 1 (13 games, pulled Sat 12/19, 3:10 PM ET, lines DraftKings via ESPN)
+College Football Week 1 (13 games, pulled Sat 12/19, 6:48 PM ET, lines DraftKings via ESPN)
   weekly file written to cfb-slate-week1.html
   cfb/ forwards to the one page
   Tue 12/15: 2 on TV, 0 not
@@ -11,12 +11,12 @@ College Football Week 1 (13 games, pulled Sat 12/19, 3:10 PM ET, lines DraftKing
     Fri 20:00 ET  #9 Indiana at #8 BYU  [ESPN]  BYU -1.5, o/u 42.5
     Sat 12:00 ET  #11 Iowa at #6 Tennessee  [ABC]  TENN -3.5, o/u 37.5
     Sat 15:30 ET  #12 Boise State at #5 Texas  [TNT]  TEX -18.5, o/u 51.5
-    Sat 19:30 ET  #10 Texas Tech at #7 Miami (FL)  [TNT]  MIA -7.5, o/u 61.5
+    Sat 19:30 ET  #10 Texas Tech at #7 Miami (FL)  [TNT]  MIA -8.5, o/u 61.5
   TV games without a line: 0
   time TBD: 0
   schedule changes on game day: Fri CONN at FAU: ESPN -> ESPNU (3:27 PM ET)
 
-NFL Week 15 (16 games, pulled Sat 12/19, 3:10 PM ET, lines DraftKings via ESPN)
+NFL Week 15 (16 games, pulled Sat 12/19, 6:48 PM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week15.html
   nfl/ forwards to the one page
   Thu 12/17: 0 on TV, 1 not
@@ -28,14 +28,14 @@ NFL Week 15 (16 games, pulled Sat 12/19, 3:10 PM ET, lines DraftKings via ESPN)
     Sat 17:00 ET  Seattle Seahawks at Philadelphia Eagles  [FOX]  SEA -11.5, o/u 39.5
     Sat 20:20 ET  Chicago Bears at Buffalo Bills  [CBS]  BUF -3.0, o/u 56.5
     Sun 13:00 ET  Jacksonville Jaguars at Houston Texans  [CBS]  HOU -4.5, o/u 40.5
-    Sun 13:00 ET  Cleveland Browns at New York Giants  [CBS]  NYG -3.0, o/u 41.5
-    Sun 13:00 ET  Baltimore Ravens at Pittsburgh Steelers  [CBS]  PIT -2.5, o/u 39.5
+    Sun 13:00 ET  Cleveland Browns at New York Giants  [CBS]  NYG -2.5, o/u 41.5
+    Sun 13:00 ET  Baltimore Ravens at Pittsburgh Steelers  [CBS]  PIT -2.5, o/u 40.5
     Sun 13:00 ET  Indianapolis Colts at Tennessee Titans  [CBS]  IND -1.5, o/u 47.5
     Sun 13:00 ET  Cincinnati Bengals at Carolina Panthers  [FOX]  CIN -3.5, o/u 55.5
-    Sun 13:00 ET  Miami Dolphins at Green Bay Packers  [FOX]  GB -13.5, o/u 42.5
+    Sun 13:00 ET  Miami Dolphins at Green Bay Packers  [FOX]  GB -13.5, o/u 43.5
     Sun 13:00 ET  New Orleans Saints at Tampa Bay Buccaneers  [FOX]  TB -6.5, o/u 42.5
     Sun 13:00 ET  Atlanta Falcons at Washington Commanders  [FOX]  WSH -5.5, o/u 41.5
-    Sun 16:05 ET  New York Jets at Arizona Cardinals  [FOX]  NYJ -4.5, o/u 43.5
+    Sun 16:05 ET  New York Jets at Arizona Cardinals  [FOX]  NYJ -4.5, o/u 42.5
     Sun 16:25 ET  Denver Broncos at Las Vegas Raiders  [CBS]  DEN -7.0, o/u 45.5
     Sun 16:25 ET  Dallas Cowboys at Los Angeles Rams  [CBS]  LAR -3.5, o/u 51.5
     Sun 20:20 ET  Detroit Lions at Minnesota Vikings  [NBC]  MIN -4.5, o/u 44.5
