@@ -1,4 +1,4 @@
-College Football Week 1 (13 games, pulled Sat 12/19, 1:02 AM ET, lines DraftKings via ESPN)
+College Football Week 1 (13 games, pulled Sat 12/19, 6:50 AM ET, lines DraftKings via ESPN)
   weekly file written to cfb-slate-week1.html
   cfb/ forwards to the one page
   Tue 12/15: 2 on TV, 0 not
@@ -16,7 +16,7 @@ College Football Week 1 (13 games, pulled Sat 12/19, 1:02 AM ET, lines DraftKing
   time TBD: 0
   schedule changes on game day: Fri CONN at FAU: ESPN -> ESPNU (3:27 PM ET)
 
-NFL Week 15 (16 games, pulled Sat 12/19, 1:02 AM ET, lines DraftKings via ESPN)
+NFL Week 15 (16 games, pulled Sat 12/19, 6:50 AM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week15.html
   nfl/ forwards to the one page
   Thu 12/17: 0 on TV, 1 not
@@ -26,7 +26,7 @@ NFL Week 15 (16 games, pulled Sat 12/19, 1:02 AM ET, lines DraftKings via ESPN)
   every game with its line:
     Thu 20:15 ET  San Francisco 49ers at Los Angeles Chargers  [Prime Video]  SF -10.0, o/u 50.5
     Sat 17:00 ET  Seattle Seahawks at Philadelphia Eagles  [FOX]  SEA -11.5, o/u 39.5
-    Sat 20:20 ET  Chicago Bears at Buffalo Bills  [CBS]  BUF -3.0, o/u 56.5
+    Sat 20:20 ET  Chicago Bears at Buffalo Bills  [CBS]  BUF -3.0, o/u 55.5
     Sun 13:00 ET  Jacksonville Jaguars at Houston Texans  [CBS]  HOU -3.5, o/u 40.5
     Sun 13:00 ET  Cleveland Browns at New York Giants  [CBS]  NYG -3.0, o/u 41.5
     Sun 13:00 ET  Baltimore Ravens at Pittsburgh Steelers  [CBS]  PIT -2.5, o/u 39.5
