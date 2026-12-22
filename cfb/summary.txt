@@ -1,4 +1,4 @@
-College Football Week 1 (16 games, pulled Tue 12/22, 6:18 AM ET, lines DraftKings via ESPN)
+College Football Week 1 (16 games, pulled Tue 12/22, 2:06 PM ET, lines DraftKings via ESPN)
   weekly file written to cfb-slate-week1.html
   cfb/ forwards to the one page
   Tue 12/22: 3 on TV, 0 not
@@ -7,7 +7,7 @@ College Football Week 1 (16 games, pulled Tue 12/22, 6:18 AM ET, lines DraftKing
   Sat 12/26: 5 on TV, 0 not
   Mon 12/28: 2 on TV, 0 not
   ranked matchups:
-    Tue 20:30 ET  Arizona State vs #22 Washington  [ESPN]  WASH -9.5, o/u 49.5
+    Tue 20:30 ET  Arizona State vs #22 Washington  [ESPN]  WASH -9.5, o/u 47.5
     Mon 17:00 ET  Duke vs #16 Arizona  [CW]  ARIZ -5.5, o/u 51.5
   TV games without a line: 0
   time TBD: 0
