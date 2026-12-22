@@ -1,4 +1,4 @@
-NFL Week 16 (16 games, pulled Tue 12/22, 2:06 PM ET, lines DraftKings via ESPN)
+NFL Week 16 (16 games, pulled Tue 12/22, 6:47 PM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week16.html
   nfl/ forwards to the one page
   Thu 12/24: 0 on TV, 1 not
@@ -15,9 +15,9 @@ NFL Week 16 (16 games, pulled Tue 12/22, 2:06 PM ET, lines DraftKings via ESPN)
     Sat 20:00 ET  Washington Commanders at Minnesota Vikings  [NFL Network]  MIN -7.0, o/u 42.5
     Sun 13:00 ET  Tampa Bay Buccaneers at Atlanta Falcons  [CBS]  TB -3.0, o/u 42.5
     Sun 13:00 ET  Cleveland Browns at Baltimore Ravens  [CBS]  BAL -3.0, o/u 40.5
-    Sun 13:00 ET  New England Patriots at New York Jets  [CBS]  NYJ -2.5, o/u 40.5
+    Sun 13:00 ET  New England Patriots at New York Jets  [CBS]  NYJ -1.5, o/u 40.5
     Sun 13:00 ET  Los Angeles Chargers at Miami Dolphins  [FOX]  LAC -4.5, o/u 41.5
-    Sun 13:00 ET  Arizona Cardinals at New Orleans Saints  [FOX]  NO -6.0, o/u 44.5
+    Sun 13:00 ET  Arizona Cardinals at New Orleans Saints  [FOX]  NO -6.5, o/u 44.5
     Sun 13:00 ET  Carolina Panthers at Pittsburgh Steelers  [FOX]  CAR -3.0, o/u 42.5
     Sun 16:05 ET  Tennessee Titans at Las Vegas Raiders  [FOX]  LV -2.5, o/u 51.5
     Sun 16:25 ET  San Francisco 49ers at Kansas City Chiefs  [CBS]  SF -3.0, o/u 46.5

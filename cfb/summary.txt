@@ -1,4 +1,4 @@
-College Football Week 1 (16 games, pulled Tue 12/22, 2:06 PM ET, lines DraftKings via ESPN)
+College Football Week 1 (16 games, pulled Tue 12/22, 6:47 PM ET, lines DraftKings via ESPN)
   weekly file written to cfb-slate-week1.html
   cfb/ forwards to the one page
   Tue 12/22: 3 on TV, 0 not
