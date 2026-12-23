@@ -1,4 +1,4 @@
-College Football Week 1 (16 games, pulled Wed 12/23, 12:47 AM ET, lines DraftKings via ESPN)
+College Football Week 1 (16 games, pulled Wed 12/23, 8:32 AM ET, lines DraftKings via ESPN)
   weekly file written to cfb-slate-week1.html
   cfb/ forwards to the one page
   Tue 12/22: 3 on TV, 0 not
@@ -12,7 +12,7 @@ College Football Week 1 (16 games, pulled Wed 12/23, 12:47 AM ET, lines DraftKin
   TV games without a line: 0
   time TBD: 0
 
-NFL Week 16 (16 games, pulled Wed 12/23, 12:47 AM ET, lines DraftKings via ESPN)
+NFL Week 16 (16 games, pulled Wed 12/23, 8:32 AM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week16.html
   nfl/ forwards to the one page
   Thu 12/24: 0 on TV, 1 not
@@ -22,7 +22,7 @@ NFL Week 16 (16 games, pulled Wed 12/23, 12:47 AM ET, lines DraftKings via ESPN)
   Mon 12/28: 1 on TV, 0 not
   every game with its line:
     Thu 20:15 ET  Houston Texans at Philadelphia Eagles  [Prime Video]  HOU -7.0, o/u 36.5
-    Fri 13:00 ET  Green Bay Packers at Chicago Bears  [Netflix]  CHI -3.5, o/u 48.5
+    Fri 13:00 ET  Green Bay Packers at Chicago Bears  [Netflix]  CHI -3.5, o/u 47.5
     Fri 16:30 ET  Buffalo Bills at Denver Broncos  [Netflix]  BUF -3.0, o/u 52.5
     Fri 20:15 ET  Los Angeles Rams at Seattle Seahawks  [FOX]  SEA -3.5, o/u 40.5
     Sat 16:30 ET  Cincinnati Bengals at Indianapolis Colts  [NFL Network]  CIN -7.0, o/u 53.5
@@ -32,7 +32,7 @@ NFL Week 16 (16 games, pulled Wed 12/23, 12:47 AM ET, lines DraftKings via ESPN)
     Sun 13:00 ET  New England Patriots at New York Jets  [CBS]  NYJ -1.5, o/u 40.5
     Sun 13:00 ET  Los Angeles Chargers at Miami Dolphins  [FOX]  LAC -4.5, o/u 41.5
     Sun 13:00 ET  Arizona Cardinals at New Orleans Saints  [FOX]  NO -6.0, o/u 44.5
-    Sun 13:00 ET  Carolina Panthers at Pittsburgh Steelers  [FOX]  CAR -3.0, o/u 43.5
+    Sun 13:00 ET  Carolina Panthers at Pittsburgh Steelers  [FOX]  CAR -3.0, o/u 42.5
     Sun 16:05 ET  Tennessee Titans at Las Vegas Raiders  [FOX]  LV -2.5, o/u 51.5
     Sun 16:25 ET  San Francisco 49ers at Kansas City Chiefs  [CBS]  SF -3.0, o/u 46.5
     Sun 20:20 ET  Jacksonville Jaguars at Dallas Cowboys  [NBC]  JAX -3.5, o/u 54.5
