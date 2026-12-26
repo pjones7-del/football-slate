@@ -1,4 +1,4 @@
-NFL Week 16 (16 games, pulled Sat 12/26, 4:41 AM ET, lines DraftKings via ESPN)
+NFL Week 16 (16 games, pulled Sat 12/26, 11:12 AM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week16.html
   nfl/ forwards to the one page
   Thu 12/24: 0 on TV, 1 not
@@ -11,14 +11,14 @@ NFL Week 16 (16 games, pulled Sat 12/26, 4:41 AM ET, lines DraftKings via ESPN)
     Fri 13:00 ET  Green Bay Packers at Chicago Bears  [Netflix]  CHI -3.5, o/u 47.5
     Fri 16:30 ET  Buffalo Bills at Denver Broncos  [Netflix]  BUF -3.0, o/u 53.5
     Fri 20:15 ET  Los Angeles Rams at Seattle Seahawks  [FOX]  SEA -4.5, o/u 38.5
-    Sat 16:30 ET  Cincinnati Bengals at Indianapolis Colts  [NFL Network]  CIN -8.5, o/u 53.5
+    Sat 16:30 ET  Cincinnati Bengals at Indianapolis Colts  [NFL Network]  CIN -9.5, o/u 54.5
     Sat 20:00 ET  Washington Commanders at Minnesota Vikings  [NFL Network]  MIN -7.0, o/u 42.5
     Sun 13:00 ET  Tampa Bay Buccaneers at Atlanta Falcons  [CBS]  TB -3.0, o/u 41.5
     Sun 13:00 ET  Cleveland Browns at Baltimore Ravens  [CBS]  BAL -3.0, o/u 41.5
-    Sun 13:00 ET  New England Patriots at New York Jets  [CBS]  NYJ -3.0, o/u 41.5
+    Sun 13:00 ET  New England Patriots at New York Jets  [CBS]  NYJ -2.5, o/u 40.5
     Sun 13:00 ET  Los Angeles Chargers at Miami Dolphins  [FOX]  LAC -4.5, o/u 42.5
     Sun 13:00 ET  Arizona Cardinals at New Orleans Saints  [FOX]  NO -6.5, o/u 45.5
-    Sun 13:00 ET  Carolina Panthers at Pittsburgh Steelers  [FOX]  CAR -2.5, o/u 42.5
+    Sun 13:00 ET  Carolina Panthers at Pittsburgh Steelers  [FOX]  CAR -3.0, o/u 42.5
     Sun 16:05 ET  Tennessee Titans at Las Vegas Raiders  [FOX]  LV -3.0, o/u 51.5
     Sun 16:25 ET  San Francisco 49ers at Kansas City Chiefs  [CBS]  SF -2.5, o/u 46.5
     Sun 20:20 ET  Jacksonville Jaguars at Dallas Cowboys  [NBC]  JAX -3.5, o/u 55.5
