@@ -1,4 +1,4 @@
-NFL Week 16 (16 games, pulled Sat 12/26, 3:44 PM ET, lines DraftKings via ESPN)
+NFL Week 16 (16 games, pulled Sat 12/26, 7:32 PM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week16.html
   nfl/ forwards to the one page
   Thu 12/24: 0 on TV, 1 not
