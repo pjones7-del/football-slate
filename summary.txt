@@ -1,4 +1,4 @@
-College Football Week 1 (16 games, pulled Sun 12/27, 9:22 AM ET, lines DraftKings via ESPN)
+College Football Week 1 (16 games, pulled Sun 12/27, 2:34 PM ET, lines DraftKings via ESPN)
   weekly file written to cfb-slate-week1.html
   cfb/ forwards to the one page
   Tue 12/22: 3 on TV, 0 not
@@ -8,11 +8,11 @@ College Football Week 1 (16 games, pulled Sun 12/27, 9:22 AM ET, lines DraftKing
   Mon 12/28: 2 on TV, 0 not
   ranked matchups:
     Tue 20:40 ET  Arizona State vs #22 Washington  [ESPN]  WASH -9.5, o/u 47.5
-    Mon 17:00 ET  Duke vs #16 Arizona  [CW]  ARIZ -7.0, o/u 51.5
+    Mon 17:00 ET  Duke vs #16 Arizona  [CW]  ARIZ -9.5, o/u 51.5
   TV games without a line: 0
   time TBD: 0
 
-NFL Week 16 (16 games, pulled Sun 12/27, 9:22 AM ET, lines DraftKings via ESPN)
+NFL Week 16 (16 games, pulled Sun 12/27, 2:34 PM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week16.html
   nfl/ forwards to the one page
   Thu 12/24: 0 on TV, 1 not
@@ -33,9 +33,9 @@ NFL Week 16 (16 games, pulled Sun 12/27, 9:22 AM ET, lines DraftKings via ESPN)
     Sun 13:00 ET  Los Angeles Chargers at Miami Dolphins  [FOX]  LAC -4.5, o/u 42.5
     Sun 13:00 ET  Arizona Cardinals at New Orleans Saints  [FOX]  NO -7.0, o/u 44.5
     Sun 13:00 ET  Carolina Panthers at Pittsburgh Steelers  [FOX]  CAR -3.0, o/u 42.5
-    Sun 16:05 ET  Tennessee Titans at Las Vegas Raiders  [FOX]  LV -3.0, o/u 51.5
+    Sun 16:05 ET  Tennessee Titans at Las Vegas Raiders  [FOX]  LV -3.0, o/u 52.5
     Sun 16:25 ET  San Francisco 49ers at Kansas City Chiefs  [CBS]  SF -2.5, o/u 47.5
-    Sun 20:20 ET  Jacksonville Jaguars at Dallas Cowboys  [NBC]  JAX -3.0, o/u 55.5
+    Sun 20:20 ET  Jacksonville Jaguars at Dallas Cowboys  [NBC]  JAX -3.0, o/u 56.5
     Mon 20:15 ET  New York Giants at Detroit Lions  [ESPN]  DET -6.0, o/u 50.5
   TV games without a line: 0
   time TBD: 0
