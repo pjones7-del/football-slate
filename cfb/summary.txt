@@ -1,4 +1,4 @@
-College Football Bowls (17 games, pulled Tue 12/29, 12:57 PM ET, lines DraftKings via ESPN)
+College Football Bowls (17 games, pulled Tue 12/29, 2:24 PM ET, lines DraftKings via ESPN)
   weekly file written to cfb-slate-week1.html
   cfb/ forwards to the one page
   Tue 12/29: 3 on TV, 0 not
@@ -9,7 +9,7 @@ College Football Bowls (17 games, pulled Tue 12/29, 12:57 PM ET, lines DraftKing
   ranked matchups:
     Tue 21:00 ET  #18 Houston vs #17 Oregon  [ESPN]  ORE -4.5, o/u 60.5
     Wed 11:30 ET  Louisville vs #23 Auburn  [ESPN]  AUB -14.0, o/u 49.5
-    Wed 15:00 ET  Penn State vs #24 Kentucky  [ESPN]  UK -5.5, o/u 44.5
+    Wed 15:00 ET  Penn State vs #24 Kentucky  [ESPN]  UK -4.0, o/u 44.5
     Wed 19:30 ET  #7 Miami (FL) vs #2 Utah  [TNT]  UTAH -1.5, o/u 61.5
     Thu 12:00 ET  #19 Florida vs Nebraska  [ESPN]  FLA -2.5, o/u 47.5
     Thu 14:00 ET  SMU vs #15 UCLA  [CBS]  UCLA -7.5, o/u 48.5

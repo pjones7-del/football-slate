@@ -1,4 +1,4 @@
-NFL Week 17 (16 games, pulled Tue 12/29, 12:57 PM ET, lines DraftKings via ESPN)
+NFL Week 17 (16 games, pulled Tue 12/29, 2:24 PM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week17.html
   nfl/ forwards to the one page
   Thu 12/31: 0 on TV, 1 not
