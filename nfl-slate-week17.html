@@ -119,11 +119,27 @@
   #wkSeg button.past{opacity:.72}
   #wknote{font-family:var(--body);font-weight:500;font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);max-width:100%;white-space:normal}
   #leagueSeg button small.away{color:var(--accent);opacity:1}
-  /* Both (Phil, 11/26): the League picker's third pick, in gold, there only on a day both leagues play */
+  /* Both (Phil, 11/26): the League picker's third pick, in gold; always there since 12/29 (first only on a day both leagues play) */
   #leagueSeg #mixBtn{color:var(--accent)}
   #leagueSeg #mixBtn small{color:var(--accent);opacity:.85}
   #leagueSeg #mixBtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
   #leagueSeg #mixBtn[aria-pressed="true"] small{color:var(--accent-ink);opacity:.78}
+  /* the pick row on a phone (Phil, 12/29: the picker beside the days was "very clunky"): the League picker folds to one button that
+     wears the pick, the week's days share the rest of the line, and a tap on the button puts the three leagues in the line's place */
+  #lgChip{display:none}
+  #lgChip b{font-weight:700;margin-left:4px;font-size:10px;vertical-align:1px}
+  #lgChip.mix{background:var(--accent);color:var(--accent-ink)}
+  #lgChip.mix small{color:var(--accent-ink);opacity:.78}
+  @media (max-width: 640px){
+    .row.pick > #days{display:flex;flex:1 1 0;min-width:min-content}
+    #days button{flex:1 1 0;min-width:34px;padding-left:0;padding-right:0}
+    #lgChip{display:block}
+    #leagueSeg:not(.open) button:not(#lgChip){display:none}
+    #leagueSeg.open #lgChip{display:none}
+    .row.pick > #leagueSeg.open{display:flex;flex:1 1 0}
+    #leagueSeg.open button{flex:1 1 0;min-width:0;padding-left:0;padding-right:0}
+    #leagueSeg.open ~ #days{display:none}
+  }
   .filters b{font-weight:700;margin-left:3px;font-size:11px}
   .filters.ico{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;line-height:0}   /* the funnel (Phil, 11/7): the filter sign in place of FILTERS, as tall as the week pill */
   .filters.ico svg{width:19px;height:19px;display:block}
@@ -793,9 +809,10 @@
     <div class="row sstrip" id="sstrip" hidden></div>
     <div class="row pick">
         <div class="seg two" role="group" aria-label="League" id="leagueSeg">
+          <button type="button" class="cur" id="lgChip" aria-expanded="false" title="League: tap to change"></button>
           <button type="button" data-key="league" data-v="cfb">College<small></small></button>
           <button type="button" data-key="league" data-v="nfl">NFL<small></small></button>
-          <button type="button" id="mixBtn" data-v="both" aria-pressed="false" title="Both leagues' games for the day on one board" hidden disabled>Both<small>Leagues</small></button>
+          <button type="button" id="mixBtn" data-v="both" aria-pressed="false" title="Both leagues on one board, every day either plays" hidden disabled>Both<small>Leagues</small></button>
         </div>
         <div class="seg two days" id="days" role="group" aria-label="Day"></div>
     </div>
@@ -2927,20 +2944,38 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   const legGame = (l, dflt) => { if (!l.id) return null; const lg = legLg(l, dflt); return weekGames(lg).find(g => g.id === l.id) || (isX(lg) ? xsStub(l) : undefined); };
   /* ---- Both: the two leagues on one board (Phil, 11/26: "for days like today where there are both NFL and college games, there should
      be a hybrid option ... that combines both boards") ----
-     A third pick in the League picker, offered on a day both leagues play. The board keeps its own league (its days, its week, its
-     filters row); with Both on, the other league's games of that day join it, each viewed and filtered as its own league (asLg: that
-     league's package, level, conferences, teams and market; this board's On now and weather over all), their scores from pollX at the
-     board's own pace, their odds and box scores from their own league. The pick is kept (mix in the saved record): on a day only one
-     league plays the board is that league's, as before, and Both is back on the next day both play. */
+     A third pick in the League picker. The board has one league's filters row and week; with Both on, the other league's games of
+     that day join it, each viewed and filtered as its own league (asLg: that league's package, level, conferences, teams and market;
+     this board's On now and weather over all), their scores from pollX at the board's own pace, their odds and box scores from
+     their own league. The pick is kept (mix in the saved record). */
   let XLG = "";   /* the board's own league while a game of the other one is being viewed or filtered as its league */
   const homeLg = () => XLG || S.league;
   const mixDay = d => { const h = homeLg(), o = otherLg(h); return !!d && !(S.wk && S.wk[h]) && has(o) && (GAMES[h] || []).some(g => g.date === d) && weekGames(o).some(g => g.date === d); };   /* a day both leagues play, this board on this week */
   const bothOn = () => !!S.mix && mixDay(S.day);
+  /* ---- Both over the whole week (Phil, 12/29: "it should show every day of the week there are games if both is an option, not have
+     it appear and disappear based on the day of the week that's picked") ----
+     The picker always has it. With Both picked (mixMode) the days are every day either league plays this week, and the board is
+     the league's that plays the day picked: on a day both play, the one with more games (college on a tie), the other's joining
+     it as before (bothOn). So a day always opens the same way, and the app opens on today when anyone plays. Another week is one
+     league's: Both waits, unpressed, and is back with This week. */
+  const lgDays = lg => ((S.wk && S.wk[lg]) ? WEEKS.base[lg].days : (LG[lg] || {}).days) || [];   /* a league's days this week, whichever week its board is on */
+  const mixCan = () => has("cfb") && has("nfl");
+  const mixMode = () => !!S.mix && mixCan() && !(S.wk && S.wk[homeLg()]);
+  const mixDates = () => [...new Set(lgDays("cfb").concat(lgDays("nfl")).map(d => d.date))].sort();
+  const boardDates = () => mixMode() ? mixDates() : (L().days || []).map(d => d.date);
+  const dayHome = d => { const n = lg => weekGames(lg).filter(g => g.date === d).length, c = n("cfb"), f = n("nfl"); return f > c ? "nfl" : c ? "cfb" : ""; };
+  let homeMoved = false;
+  function mixHome(){   /* the board to the league of the day picked; On now goes with it, and the old league's own panels close */
+    if (!mixMode()) return; const h = dayHome(S.day), was = S.league; if (!h || h === was) return;
+    weekBack(h); S.league = h; S.per[h].now = S.per[was].now; homeMoved = true;
+    [cpanel, tpanel, panel, mpanel, vpanel].forEach(p => { p.hidden = true; }); [pkgBtn, confBtn, teamBtn, mktBtn].forEach(b => b.setAttribute("aria-pressed", "false"));
+    remember();
+  }
   function asLg(lg, f){ if (lg === S.league || !LG[lg]) return f(); const kl = S.league, kh = HAVE, kx = XLG; XLG = homeLg(); S.league = lg; HAVE = haveSet(); try { return f(); } finally { S.league = kl; HAVE = kh; XLG = kx; } }
   const farGames = d => weekGames(otherLg(S.league)).filter(g => g.date === d);   /* the other league's games of a day */
   const starsOf = g => (S.per[g.league] || P()).stars;
   const haveOf = g => g.league && g.league !== S.league && LG[g.league] ? asLg(g.league, () => HAVE) : HAVE;
-  const SL = () => { const h = homeLg(), a = S.per[h].slips; return bothOn() ? a.concat(S.per[otherLg(h)].slips.filter(s => !a.includes(s))) : a; };   /* the slips on the board: both leagues' with Both on */
+  const SL = () => { if (!mixMode()) return S.per[homeLg()].slips; const a = S.per.cfb.slips; return a.concat(S.per.nfl.slips.filter(s => !a.includes(s))).sort((x, y) => (x.created || 0) - (y.created || 0)); };   /* the slips on the board: both leagues' with Both picked, oldest first whichever league's day it is (12/29) */
   /* a slip's legs by their games' start times, whichever league, wherever a slip lists them (Phil, 11/26: "it should display legs in
      chronological order, always, by start time, regardless of league"); the legs of one game in the slip's own order, a leg with no game last */
   const legOrder = (legs, dflt) => { const t = legs.map(l => { const g = legGame(l, dflt); return g ? new Date(g.kick).getTime() || 0 : Infinity; }); return legs.map((l, k) => k).sort((a, b) => t[a] - t[b] || a - b); };
@@ -3083,7 +3118,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   function openGameBox(g){   /* the game's card on the board, on Box score with the players */
     if (isX(g.league)){ openNew(gamecast(g)); return; }   /* another sport's game has no board: ESPN's page for it (11/27) */
     stripOpen = -1; if (!spanel.hidden) showPanel(spanel);
-    const sw = !!g.league && g.league !== S.league && has(g.league) && !(S.mix && mixDay(g.date)); /* with Both on, a day both play has the game on this board (11/26) */ if (sw){ S.league = g.league; S.day = ""; showPanel(null); remember(); }   /* a game on the other board (11/26) */
+    const sw = !!g.league && g.league !== S.league && has(g.league) && !mixMode(); /* with Both picked its day is on this board (11/26, 12/29) */ if (sw){ S.league = g.league; S.day = ""; showPanel(null); remember(); }   /* a game on the other board (11/26) */
     if (g.date && S.day !== g.date) S.day = g.date;
     S.open = g.id; S.openRow = ""; S.gct = "box"; render(); pollGc(true); if (sw){ poll(true); pollX(true); }
     requestAnimationFrame(() => { const b = document.querySelector(".gbar.open"); if (b) b.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" }); });
@@ -3249,10 +3284,10 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       if (sp.dup) c.appendChild(el("div", "ssdup", "You're already tracking this one"));
       const nl = x => sp.legs.filter(l => l.id && legLg(l, lg) === x).length, nc = nl("cfb"), nn = nl("nfl"), its = nn ? "nfl" : "cfb";
       if (nc && nn) c.appendChild(el("div", "ssdup", nc + " college leg" + (nc > 1 ? "s" : "") + " and " + nn + " NFL leg" + (nn > 1 ? "s" : "") + ": this slip shows on both boards"));   /* 11/26 */
-      else if ((nc || nn) && its !== S.league && !bothOn()) c.appendChild(el("div", "ssdup", "These are " + (its === "nfl" ? "NFL games, so this slip goes on the NFL board" : "college games, so this slip goes on the college board")));   /* 11/23 */
+      else if ((nc || nn) && its !== S.league && !mixMode()) c.appendChild(el("div", "ssdup", "These are " + (its === "nfl" ? "NFL games, so this slip goes on the NFL board" : "college games, so this slip goes on the college board")));   /* 11/23 */
       const list = el("div", "slegs"); legOrder(sp.legs, lg).forEach(k => list.appendChild(confirmRow(sp, sp.legs[k], k, lg))); c.appendChild(list); b.appendChild(c); });
     const live = pend.filter(sp => !sp.dup && sp.legs.some(l => l.id)), n = live.length, bl = live.reduce((a, sp) => a.concat(sp.legs.filter(l => l.id && !isX(legLg(l, lg)))), []);   /* bl: the legs on a board (another sport's have none: 11/27) */
-    const away = bl.length > 0 && !bothOn() && !bl.some(l => legLg(l, lg) === S.league), to = away ? legLg(bl[0], lg) : lg;   /* nothing of it on this board: it goes to the other */
+    const away = bl.length > 0 && !mixMode() && !bl.some(l => legLg(l, lg) === S.league), to = away ? legLg(bl[0], lg) : lg;   /* nothing of it on this board: it goes to the other */
     const go = el("button", "ssgo", away ? (n > 1 ? "Track these " + n + " on the " : "Track on the ") + (to === "nfl" ? "NFL" : "college") + " board" : n > 1 ? "Track these " + n + " slips" : "Track this slip"); go.type = "button"; go.disabled = !n || xsWait; go.addEventListener("click", trackPending); b.appendChild(go);
     sheetLinks(b, [["Rename", () => { const x = b.querySelector("input.sname"); if (x){ x.focus(); x.select(); } }], ["Paste picks instead", pasteMode], ["Cancel", sheetClose]]);
   }
@@ -3294,8 +3329,8 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       lgs.forEach(x => S.per[x].slips.push(o)); if (lgs.has(S.league)) here = true; if (lgs.size > 1) mixed = true; to = to || [...lgs][0]; });   /* legs in both leagues: the one slip in both lists (11/26) */
     if (!n) return;
     sheetClose(); stext.value = ""; snote.textContent = ""; tally(mixed ? "slip-both" : "slip", mixed ? "Slip saved, both leagues" : "Slip saved");
-    if (!here && !bothOn()){ S.league = to || lg; S.day = ""; S.open = ""; remember(); render(); poll(true); pollS(true); return; }   /* to the board the slip is on (with Both on it shows here) */
-    slipRedraw(); if (mixed || bothOn()) pollX(true); pollS(true);
+    if (!here && !mixMode()){ S.league = to || lg; S.day = ""; S.open = ""; remember(); render(); poll(true); pollS(true); return; }   /* to the board the slip is on (with Both picked it shows here) */
+    slipRedraw(); if (mixed || mixMode()) pollX(true); pollS(true);
   }
   /* the slips in the panel and under the bar, and the slip buttons beside FBS / Top 25 / All */
   let stripOpen = -1;   /* the slip whose card is open under the bar */
@@ -3602,17 +3637,17 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   }
   /* ---- on now ---- */
   const nowBtn = document.getElementById("nowBtn");
-  const liveCount = date => (GAMES[S.league] || []).filter(g => g.date === date && g.state === "in").length + (S.mix && mixDay(date) ? farGames(date).filter(g => g.state === "in").length : 0);   /* the other league's too with Both on (11/26) */
+  const liveCount = date => { const n = lg => weekGames(lg).filter(g => g.date === date && g.state === "in").length; return mixMode() ? n("cfb") + n("nfl") : (GAMES[S.league] || []).filter(g => g.date === date && g.state === "in").length; };   /* both leagues' with Both picked (11/26, 12/29) */
   nowBtn.addEventListener("click", () => {
     const p = P(), today = etNow().date;
     p.now = !p.now;
-    if (p.now && S.day !== today && (L().days || []).some(d => d.date === today)) S.day = today;
+    if (p.now && S.day !== today && boardDates().includes(today)) S.day = today;
     wrap.scrollLeft = 0; wrap.scrollTop = 0; wrap._scrolled = p.now;
     remember(); render();
     if (p.now) poll(true);
   });
   function refreshNow(){
-    const p = P(), today = etNow().date, hasToday = (L().days || []).some(d => d.date === today);
+    const p = P(), today = etNow().date, hasToday = boardDates().includes(today);   /* with Both picked: a day either league plays (12/29) */
     if (!hasToday && p.now){ p.now = false; remember(); }
     nowBtn.disabled = !hasToday;
     nowBtn.setAttribute("aria-pressed", String(p.now));
@@ -3711,8 +3746,11 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   teamBtn.addEventListener("click", () => { showPanel(tpanel); if (!tpanel.hidden && !P().stars.size && matchMedia("(min-width: 900px)").matches) tfind.focus(); });
 
   /* ============================ render ============================ */
-  const wrap = document.getElementById("wrap"), daysEl = document.getElementById("days"), mixBtn = document.getElementById("mixBtn");
-  let dayAt = "";   /* the day the picker last brought into view (Both makes it a button wider) */
+  const wrap = document.getElementById("wrap"), daysEl = document.getElementById("days"), mixBtn = document.getElementById("mixBtn"), lgSeg = document.getElementById("leagueSeg"), lgChip = document.getElementById("lgChip");
+  let dayAt = "";   /* the day, and how many days, the picker last brought into view */
+  function dayInView(){   /* a row longer than the screen (a small phone, more days than a week): the day picked stays in view */
+    const on = daysEl.querySelector('button[aria-pressed="true"]'), row = daysEl.parentNode; if (!on || !row || !row.clientWidth) return;
+    const a = on.getBoundingClientRect(), r = row.getBoundingClientRect(); if (a.right > r.right) row.scrollLeft += a.right - r.right + 8; else if (a.left < r.left) row.scrollLeft -= r.left - a.left + 8; }
   let builtFor = "";
   /* the title line as one lockup: the league and SLATE in the skin's own title type, the L plain with one thin gold line down its
      left edge, cap to baseline (Phil, 11/8: the icon's now line, nothing else). Drawn from the glyphs once the face is in; the plain
@@ -3740,33 +3778,36 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   function setBrand(){
     const app = document.documentElement.getAttribute("data-skin") === "app", word = NFL() ? "NFL" : "College";
     const mk = t => app ? (wmOk.app ? lockup(t, WM_FONT.app, true, -0.02) : "") : (wmOk.broadcast ? lockup(t.toUpperCase(), WM_FONT.broadcast, false, 0.012) : "");
-    const short = mk("Slate") || "Slate", full = bothOn() ? short : mk(word + " Slate") || word + " Slate";   /* folded, SLATE alone (11/7); with both leagues on the board too (11/26) */
+    const short = mk("Slate") || "Slate", full = mixMode() ? short : mk(word + " Slate") || word + " Slate";   /* folded, SLATE alone (11/7); with Both picked too (11/26, 12/29) */
     brandEl.innerHTML = '<span class="wfull">' + full + '</span><span class="wshort">' + short + '</span>';
   }
   Object.keys(WM_FONT).forEach(k => { try { document.fonts.load(WM_FONT[k].replace("100px", "20px")).then(fs => { if (fs.length){ wmOk[k] = true; setBrand(); } }).catch(() => {}); } catch (e) {} });
   function render(){
     ACC = (getComputedStyle(document.documentElement).getPropertyValue("--accent") || "").trim() || "#f5b82e";
-    const days = L().days || [], dates = days.map(d => d.date);
+    const dates = boardDates();   /* with Both picked: every day either league plays (12/29) */
+    if (!dates.includes(S.day)){ const today = etNow().date; S.day = awayWeek() ? (((L().days || []).slice().sort((a, b) => (b.n || 0) - (a.n || 0))[0] || {}).date || "") : (dates.find(d => d >= today) || dates[dates.length - 1] || ""); }   /* another week opens on its fullest day (11/2) */
+    mixHome();
+    const days = L().days || [], mm = mixMode();
     drawSlips();
-    if (!dates.includes(S.day)){ const today = etNow().date; S.day = awayWeek() ? ((days.slice().sort((a, b) => (b.n || 0) - (a.n || 0))[0] || {}).date || "") : (dates.find(d => d >= today) || dates[dates.length - 1] || ""); }   /* another week opens on its fullest day (11/2) */
     if (builtFor !== S.league){ buildPanels(); builtFor = S.league; }
     HAVE = haveSet();
     daysEl.innerHTML = "";
     const today = etNow().date;
     dates.forEach(d => { const l = dayLabel(d); const b = el("button", d === today ? "today" : ""); b.type = "button"; b.dataset.key = "day"; b.dataset.v = d; b.textContent = l.wd; b.appendChild(el("small", null, l.md)); b.setAttribute("aria-pressed", String(d === S.day));
       b.addEventListener("click", () => { S.day = d; S.open = ""; wrap.scrollLeft = 0; wrap.scrollTop = 0; wrap._scrolled = false; if (P().now && d !== today){ P().now = false; remember(); } render(); poll(true); if (bothOn()) pollX(true); }); daysEl.appendChild(b); });
-    const mx = bothOn();   /* Both: offered on a day both leagues play; pressed, and the league's own button not, while it's on (11/26) */
-    document.querySelectorAll("#leagueSeg button[data-key=league]").forEach(b => { b.setAttribute("aria-pressed", String(S.league === b.dataset.v && !mx)); b.disabled = !has(b.dataset.v); b.querySelector("small").textContent = (LG[b.dataset.v] || {}).week || ""; });
-    mixBtn.hidden = mixBtn.disabled = !mixDay(S.day); mixBtn.setAttribute("aria-pressed", String(mx));
-    if (!mixBtn.hidden && dayAt !== S.day){ const on = daysEl.querySelector('button[aria-pressed="true"]'), row = daysEl.parentNode;   /* the picker is a button wider on such a day: the day picked stays in view */
-      if (on && row){ const a = on.getBoundingClientRect(), r = row.getBoundingClientRect(); if (a.right > r.right) row.scrollLeft += a.right - r.right + 8; else if (a.left < r.left) row.scrollLeft -= r.left - a.left + 8; } }
-    dayAt = mixBtn.hidden ? "" : S.day;
+    const mx = bothOn();   /* Both: always offered; pressed, and the league's own button not, while it's the pick (11/26, 12/29) */
+    document.querySelectorAll("#leagueSeg button[data-key=league]").forEach(b => { b.setAttribute("aria-pressed", String(S.league === b.dataset.v && !mm)); b.disabled = !has(b.dataset.v); b.querySelector("small").textContent = ((LG[b.dataset.v] || {}).week || "").replace("Conference Championship", "Conf Champ").replace("Divisional Round", "Divisional"); });   /* a third of a phone's line holds them (12/29) */
+    mixBtn.hidden = mixBtn.disabled = !mixCan(); mixBtn.setAttribute("aria-pressed", String(mm));
+    const lgOn = mm ? mixBtn : document.querySelector('#leagueSeg button[data-key=league][aria-pressed="true"]');   /* the folded picker wears the pick (12/29) */
+    if (lgOn){ lgChip.textContent = lgOn.firstChild.textContent; lgChip.appendChild(el("b", null, "\u25BE")); lgChip.appendChild(lgOn.querySelector("small").cloneNode(true)); lgChip.classList.toggle("mix", mm); }
+    if (dayAt !== S.day + dates.length) dayInView();
+    dayAt = S.day + dates.length;
     document.querySelectorAll(".seg button[data-key=view]").forEach(b => b.setAttribute("aria-pressed", String(S.view === b.dataset.v)));
     syncTz();
     document.querySelectorAll(".seg button[data-key=show]").forEach(b => b.setAttribute("aria-pressed", String(P().show === b.dataset.v)));
     setBrand();
     document.getElementById("sub").textContent = S.day ? dayLabel(S.day).full : "";   /* the week sits under each league button now */
-    document.title = mx ? "NFL + College Slate" : (NFL() ? "NFL Slate" : "CFB Slate") + (L().week ? " - " + L().week : "");
+    document.title = mm ? "NFL + College Slate" : (NFL() ? "NFL Slate" : "CFB Slate") + (L().week ? " - " + L().week : "");
     syncWeek();
     refreshNow(); settleWx(); syncMl(); dtvBtn.setAttribute("aria-pressed", String(S.dtv));
     const keepX = wrap.scrollLeft, keepY = wrap.scrollTop, sameView = wrap.dataset.view === S.view + S.day + S.league + (mx ? "+" : "");
@@ -3812,6 +3853,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     refreshPanel(); refreshConfs(); refreshTeams(); refreshMarket(); refreshWx(); refreshViews();
     footer();
     if (NFL()) pollListings();
+    if (homeMoved){ homeMoved = false; setTimeout(() => { poll(true); pollX(true); }, 0); }   /* the board changed leagues with the day (12/29): its scores now */
   }
   let trimTick = false;
   /* a piece near its bar's end dims only while the board is moving; at rest everything that fits stands at full strength, so a
@@ -3823,10 +3865,18 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   wrap.addEventListener("scroll", () => { if (S.view !== "timeline" || !wrap._trim) return;
     stillTo(0, 90); clearTimeout(stillT); stillT = setTimeout(() => stillTo(1, 170), 140);
     if (trimTick) return; trimTick = true; requestAnimationFrame(() => { trimTick = false; if (wrap._trim) wrap._trim(); }); }, { passive: true });
-  document.querySelectorAll("#leagueSeg button[data-key=league]").forEach(b => b.addEventListener("click", () => { const v = b.dataset.v, mx = bothOn(); if (!has(v) || (S.league === v && !mx)) return;
-    if (mx){ S.mix = false; stripOpen = -1; }   /* out of Both, onto that league's own board (11/26) */
-    if (S.league !== v){ S.league = v; S.day = ""; } S.open = ""; showPanel(null); tally("league-" + S.league, "League: " + S.league); remember(); render(); poll(true); pollX(true); }));
-  mixBtn.addEventListener("click", () => { if (mixBtn.disabled || bothOn()) return; S.mix = true; S.open = ""; stripOpen = -1; xOdds = true; showPanel(null); tally("league-both", "League: both"); remember(); render(); poll(true); pollX(true); });
+  /* the picker on a phone (12/29): its button opens the three leagues in the row's place; a pick, or a tap anywhere else, folds it back */
+  const lgFold = open => { if (lgSeg.classList.contains("open") === open) return; lgSeg.classList.toggle("open", open); lgChip.setAttribute("aria-expanded", String(open));
+    if (motionOn()) try { (open ? lgSeg : daysEl).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" }); } catch (e) {} };
+  lgChip.addEventListener("click", () => lgFold(true));
+  lgSeg.addEventListener("click", e => { if (e.target.closest("button") && !e.target.closest("#lgChip")) lgFold(false); });
+  ["pointerdown", "click"].forEach(k => document.addEventListener(k, e => { if (!lgSeg.contains(e.target)) lgFold(false); }));   /* pointerdown: a phone gives no click on bare ground */
+  document.querySelectorAll("#leagueSeg button[data-key=league]").forEach(b => b.addEventListener("click", () => { const v = b.dataset.v, mm = mixMode(); if (!has(v) || (S.league === v && !mm)) return;
+    const same = mm && lgDays(v).some(d => d.date === S.day);   /* out of Both on a day that league plays: its board for that day (12/29) */
+    if (S.mix){ S.mix = false; stripOpen = -1; }   /* out of Both, onto that league's own board (11/26) */
+    if (S.league !== v){ S.league = v; if (!same) S.day = ""; } S.open = ""; showPanel(null); tally("league-" + S.league, "League: " + S.league); remember(); render(); poll(true); pollX(true); }));
+  mixBtn.addEventListener("click", () => { if (mixBtn.disabled || mixMode()) return; ["cfb", "nfl"].forEach(weekBack);   /* Both is this week's: a league on another week comes back (12/29) */
+    S.mix = true; S.open = ""; stripOpen = -1; xOdds = true; showPanel(null); tally("league-both", "League: both"); remember(); render(); poll(true); pollX(true); });
   document.querySelectorAll(".seg button[data-key=view]").forEach(b => b.addEventListener("click", () => { S.view = b.dataset.v; remember(); render(); }));
   /* time zone: the five-zone picker shows until a zone has been tapped once on this device (that first pick is needed), then folds
      to a chip with the zone on it; the chip opens the picker again. Any tap, the current zone included, counts as the pick. */
@@ -4117,6 +4167,12 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   }
   const wkBtn = document.getElementById("wkBtn"), wkrow = document.getElementById("wkrow"), wkSeg = document.getElementById("wkSeg"), wknote = document.getElementById("wknote"), wkBack = document.getElementById("wkBack"), wkscroll = wkSeg.parentNode;
   wkBack.addEventListener("click", () => pickWeek(S.league, null));
+  function weekBack(lg){   /* a league back on this week with nothing drawn: Both's own way back (12/29) */
+    if (!S.wk[lg]) return; const base = WEEKS.base[lg];
+    GAMES[lg] = base.games; LG[lg].days = base.days; LG[lg].week = base.week; S.wk[lg] = null; recount(lg); builtFor = "";
+    if (lg === S.league){ S.day = ""; if (P().now) P().now = false; wrap.scrollLeft = 0; wrap.scrollTop = 0; wrap._scrolled = false; }
+    if (!wkrow.hidden) setTimeout(drawWeeks, 0);
+  }
   const wkShort = l => (l || "").replace(/^Week /, "Wk ").replace("Conference Championship", "Conf Champ").replace("Divisional Round", "Divisional");
   const mainDay = (lg, e) => { for (let d = e.start, i = 0; i < 8 && d < e.end; d = shiftDate(d, 1), i++){ if (dayLabel(d).long === (lg === "nfl" ? "Sunday" : "Saturday")) return d; } return e.start; };
   function drawWeeks(){
@@ -4165,7 +4221,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       (NFL() ? "Sunday afternoon CBS and FOX games are regional (REG); set your Market (ZIP) and the games your own CBS and FOX stations carry are tagged LOCAL, from the TV listings, and take the top lane of their row. " : "") +
       "DirecTV under More puts each channel's DirecTV number under its logo (the locals are the Phoenix stations). " +
       "Weather: the icon over the temperature on a bar (and on a card) is ESPN's game-time forecast for the stadium, from AccuWeather, posted about a week out; DOME marks a roofed stadium. Weather opens the forecast filters (Dome, in gold, keeps just the games under a roof), and Spread / ML / Both sets what the plates show before kickoff: the line, each team's price, or both. " +
-      "Each league keeps its own package, " + (NFL() ? "divisions" : "conferences") + ", filters, teams and saved views on this device; time zone, style, theme, lines and the league you had open are shared. On a day both leagues play, Both in the League picker puts the two boards on one timeline, each league's games under its own package and filters."));
+      "Each league keeps its own package, " + (NFL() ? "divisions" : "conferences") + ", filters, teams and saved views on this device; time zone, style, theme, lines and the league you had open are shared. Both in the League picker puts the two leagues on one board for every day either plays, each league's games under its own package and filters."));
     const key = el("div", "wxkey"); key.appendChild(el("span", "lbl", "Weather"));
     WXLEGEND.forEach(([k, lab]) => { const it = el("span", "k"); it.innerHTML = WXI[k]; it.appendChild(el("span", null, lab)); key.appendChild(it); });
     fnotes.appendChild(key);
@@ -4178,7 +4234,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   document.getElementById("tzslot").appendChild(document.getElementById("tzSeg"));   /* the zone chip lives under More now (set once, 10/24) */
   bshow.addEventListener("click", () => {   /* the bar unfolds and folds (11/28) */
     const h0 = barEl.offsetHeight, vis = [...barEl.children].filter(c => c.offsetParent !== null && !c.classList.contains("top")), snap = motionOn() && S.bar !== "off" ? vis.map(c => c.cloneNode(true)) : null;
-    S.bar = S.bar === "off" ? "on" : "off"; panelQuiet = true; try { if (S.bar === "off") showPanel(null); } finally { panelQuiet = false; } remember(); footer();
+    S.bar = S.bar === "off" ? "on" : "off"; panelQuiet = true; try { if (S.bar === "off") showPanel(null); } finally { panelQuiet = false; } remember(); footer(); if (S.bar !== "off") dayInView();
     if (!motionOn()) return;
     if (snap){ const gone = vis.map((c, i) => c.offsetParent === null ? snap[i] : null).filter(Boolean); if (!gone.length) return;
       const g = el("div", "mgbar"); g.style.display = "block"; gone.forEach(c => g.appendChild(c)); const top = barEl.querySelector(":scope > .top"); ghost(g, barEl, top ? top.nextSibling : null); }
@@ -4220,7 +4276,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       const target = () => {   /* where the title's SLATE sits: the folded lockup, or the last word of the open one */
         const el = [...document.querySelectorAll("#brand svg")].find(s => s.getBoundingClientRect().width > 0); if (!el) return null;
         const r = el.getBoundingClientRect(), vb = el.viewBox.baseVal, k = r.width / vb.width;
-        let off = 0; if (el.closest(".wfull") && !bothOn()){ const t = app ? (NFL() ? "NFL" : "College") + " Slate" : (NFL() ? "NFL SLATE" : "COLLEGE SLATE"); off = pos(t)[t.lastIndexOf(" ") + 1][1]; }
+        let off = 0; if (el.closest(".wfull") && !mixMode()){ const t = app ? (NFL() ? "NFL" : "College") + " Slate" : (NFL() ? "NFL SLATE" : "COLLEGE SLATE"); off = pos(t)[t.lastIndexOf(" ") + 1][1]; }
         return { x: r.left + off * k, y: r.top - vb.y * k, k };
       };
       let t0 = 0, head = null;
