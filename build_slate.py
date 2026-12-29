@@ -566,7 +566,7 @@ def main_day_for(league, today):
 
 
 def week_label(data, main_day, nfl=False):
-    """'Week 7', or the calendar's name for an NFL postseason week ('Wild Card'), or the week of the grid day."""
+    """'Week 7', or the calendar's name for a postseason week (the NFL's 'Wild Card', college's 'Bowls'), or the week of the grid day."""
     wk = (data.get("week") or {}).get("number")
     stype = ((data.get("season") or {}).get("type"))
     if wk is not None and stype == 3 and nfl:
@@ -575,6 +575,14 @@ def week_label(data, main_day, nfl=False):
                 if str(en.get("value")) == str(wk) and "Post" in str(cal.get("label", "")):
                     return en.get("label") or f"Playoffs {wk}", f"post{wk}"
         return f"Playoffs {wk}", f"post{wk}"
+    if wk is not None and stype == 3:
+        # college's postseason is one ESPN week, the bowls and the playoff: the calendar's name for it ("Bowls"), where the board
+        # said "Week 1" and its week row took August's Week 1 for this week (Phil, 12/29). The weekly file keeps its name.
+        for cal in (data.get("leagues") or [{}])[0].get("calendar", []):
+            for en in (cal.get("entries") or []) if isinstance(cal, dict) else []:
+                if str(en.get("value")) == str(wk) and "Post" in str(cal.get("label", "")):
+                    return en.get("label") or "Bowls", f"week{wk}"
+        return "Bowls", f"week{wk}"
     if wk is not None:
         return f"Week {wk}", f"week{wk}"
     return main_day.strftime("Week of %b %-d"), main_day.strftime("%Y%m%d")
