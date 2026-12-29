@@ -1,13 +1,22 @@
-College Football Week 1 (16 games, pulled Mon 12/28, 7:55 PM ET, lines DraftKings via ESPN)
+College Football Week 1 (17 games, pulled Tue 12/29, 3:03 AM ET, lines DraftKings via ESPN)
   weekly file written to cfb-slate-week1.html
   cfb/ forwards to the one page
-  Tue 12/22: 3 on TV, 0 not
-  Wed 12/23: 4 on TV, 0 not
-  Thu 12/24: 2 on TV, 0 not
-  Sat 12/26: 5 on TV, 0 not
-  Mon 12/28: 2 on TV, 0 not
+  Tue 12/29: 3 on TV, 0 not
+  Wed 12/30: 3 on TV, 0 not
+  Thu 12/31: 4 on TV, 0 not
+  Fri 1/1: 3 on TV, 0 not
+  Sat 1/2: 4 on TV, 0 not
   ranked matchups:
-    Tue 20:40 ET  Arizona State vs #22 Washington  [ESPN]  WASH -9.5, o/u 47.5
-    Mon 17:00 ET  Duke vs #16 Arizona  [CW]  ARIZ -10.0, o/u 50.5
+    Tue 21:00 ET  #18 Houston vs #17 Oregon  [ESPN]  ORE -3.5, o/u 60.5
+    Wed 11:30 ET  Louisville vs #23 Auburn  [ESPN]  AUB -11.5, o/u 49.5
+    Wed 15:00 ET  Penn State vs #24 Kentucky  [ESPN]  UK -4.5, o/u 44.5
+    Wed 19:30 ET  #7 Miami (FL) vs #2 Utah  [TNT]  MIA -1.5, o/u 60.5
+    Thu 12:00 ET  #19 Florida vs Nebraska  [ESPN]  FLA -2.5, o/u 47.5
+    Thu 14:00 ET  SMU vs #15 UCLA  [CBS]  UCLA -7.5, o/u 48.5
+    Thu 15:45 ET  #12 USC vs #21 Ole Miss  [ESPN]  MISS -1.5, o/u 66.5
+    Fri 12:00 ET  #11 Iowa vs #3 Notre Dame  [TNT]  ND -10.0, o/u 43.5
+    Fri 16:00 ET  #8 BYU vs #1 Georgia  [ABC]  UGA -16.5, o/u 49.5
+    Fri 20:00 ET  #5 Texas vs #4 Wake Forest  [ESPN]  TEX -3.0, o/u 44.5
+    Sat 12:00 ET  #14 Oklahoma vs #25 Wisconsin  [ABC]  OU -2.5, o/u 37.5
   TV games without a line: 0
   time TBD: 0
