@@ -565,10 +565,38 @@ def main_day_for(league, today):
     return today + timedelta(days=(main_wd - wd) % 7)
 
 
+def season_type(data):
+    """ESPN's season type for a scoreboard answer: 2 the regular season, 3 the postseason. It is at the top of the answer only
+    for the postseason dates of a league that is in its postseason at the time (on 12/29/2026 college's bowl dates had it and
+    the NFL's Wild Card date did not); each game carries its own, so the first game's stands in. None when there is neither."""
+    t = (data.get("season") or {}).get("type")
+    if t is None:
+        for e in data.get("events") or []:
+            t = (e.get("season") or {}).get("type")
+            if t is not None:
+                break
+    return t
+
+
+# a College Football Playoff game's round, from ESPN's note on it ("College Football Playoff Semifinal at the Capital One Orange Bowl")
+CFP_ROUNDS = (("National Championship", "Final"), ("Semifinal", "Semis"), ("Quarterfinal", "Quarters"), ("First Round", "First Round"))
+
+
+def cfp_round(e):
+    """'Semis', 'Final', 'Quarters' or 'First Round' for a College Football Playoff game; None for any other game."""
+    for n in ((e.get("competitions") or [{}])[0].get("notes") or []):
+        h = (n or {}).get("headline") or ""
+        if "College Football Playoff" in h:
+            for key, short in CFP_ROUNDS:
+                if key in h:
+                    return short
+    return None
+
+
 def week_label(data, main_day, nfl=False):
     """'Week 7', or the calendar's name for a postseason week (the NFL's 'Wild Card', college's 'Bowls'), or the week of the grid day."""
     wk = (data.get("week") or {}).get("number")
-    stype = ((data.get("season") or {}).get("type"))
+    stype = season_type(data)
     if wk is not None and stype == 3 and nfl:
         for cal in (data.get("leagues") or [{}])[0].get("calendar", []):
             for en in (cal.get("entries") or []) if isinstance(cal, dict) else []:
@@ -598,16 +626,19 @@ def build_league(league, prev, main_day, start, end):
     today_slate, now_iso = slate_date(now_et), now_et.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     changes = []
 
-    events, week, slug, provider, week_num = {}, None, None, None, None
+    events, week, slug, provider, week_num, post, first = {}, None, None, None, None, False, set()
     for d in dates:
         for g in L["groups"]:
             data = fetch(L["api"].format(d=d.strftime("%Y%m%d"), g=g))
             if (d == main_day or week is None) and g == L["groups"][0] and (data.get("week") or {}).get("number") is not None:
                 week, slug = week_label(data, main_day, nfl)
-                week_num = data["week"]["number"] if (data.get("season") or {}).get("type", 2) == 2 else None   # regular season only: CBS's pages are numbered by it
+                post = season_type(data) == 3
+                week_num = data["week"]["number"] if (season_type(data) or 2) == 2 else None   # regular season only: CBS's pages are numbered by it
             for e in data.get("events", []):
                 if e.get("id") and e.get("competitions"):
                     events.setdefault(e["id"], e)
+                    if g == L["groups"][0]:
+                        first.add(e["id"])   # college: the FBS feed's games (it carries every game with an FBS team)
     if week is None:
         week, slug = week_label({}, main_day, nfl)
     if not events:
@@ -631,6 +662,13 @@ def build_league(league, prev, main_day, start, end):
                 if cfb_conf_code(cid) == "OTHER":
                     unknown_conf.setdefault(cid or "none", set()).add(NAME_ALIAS.get(comp["team"].get("location", ""), comp["team"].get("location", "")))
         pending.append((day, g))
+    if not nfl and post:
+        # college's playoff rounds sit among the bowls until the semifinals, so a bowl week stays "Bowls"; a week whose FBS games
+        # are all one playoff round is named for the round: "CFP Semis", "CFP Final" (Phil, 12/29: "should probably note the
+        # playoff round/level if that makes sense"). The NFL's rounds are ESPN's own weeks (week_label). The file keeps its name.
+        rounds = {cfp_round(events[g["id"]]) for d, g in pending if g["id"] in first}
+        if len(rounds) == 1 and None not in rounds:
+            week = "CFP " + rounds.pop()
     # a college game ESPN posted with no network at all: CBS Sports' schedule fills it before the lines and the change
     # tracking look at the game (else a fill from the previous build would read as a move to "no broadcast")
     fbs = {v[0] for v in FBS_CONF.values()}
