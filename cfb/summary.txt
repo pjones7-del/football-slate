@@ -1,4 +1,4 @@
-College Football Bowls (17 games, pulled Tue 12/29, 5:39 PM ET, lines DraftKings via ESPN)
+College Football Bowls (17 games, pulled Tue 12/29, 10:24 PM ET, lines DraftKings via ESPN)
   weekly file written to cfb-slate-week1.html
   cfb/ forwards to the one page
   Tue 12/29: 3 on TV, 0 not
@@ -9,15 +9,14 @@ College Football Bowls (17 games, pulled Tue 12/29, 5:39 PM ET, lines DraftKings
   ranked matchups:
     Tue 21:00 ET  #18 Houston vs #17 Oregon  [ESPN]  ORE -6.0, o/u 59.5
     Wed 11:30 ET  Louisville vs #23 Auburn  [ESPN]  AUB -14.0, o/u 50.5
-    Wed 15:00 ET  Penn State vs #24 Kentucky  [ESPN]  UK -2.5, o/u 43.5
-    Wed 19:30 ET  #7 Miami (FL) vs #2 Utah  [TNT]  UTAH -1.5, o/u 62.5
+    Wed 15:00 ET  Penn State vs #24 Kentucky  [ESPN]  UK -1.5, o/u 42.5
+    Wed 19:30 ET  #7 Miami (FL) vs #2 Utah  [TNT]  UTAH -1.5, o/u 63.5
     Thu 12:00 ET  #19 Florida vs Nebraska  [ESPN]  FLA -2.5, o/u 47.5
     Thu 14:00 ET  SMU vs #15 UCLA  [CBS]  UCLA -7.5, o/u 48.5
-    Thu 15:45 ET  #12 USC vs #21 Ole Miss  [ESPN]  MISS -3.5, o/u 66.5
+    Thu 15:45 ET  #12 USC vs #21 Ole Miss  [ESPN]  MISS -3.5, o/u 67.5
     Fri 12:00 ET  #11 Iowa vs #3 Notre Dame  [TNT]  ND -10.0, o/u 43.5
     Fri 16:00 ET  #8 BYU vs #1 Georgia  [ABC]  UGA -17.5, o/u 49.5
     Fri 20:00 ET  #5 Texas vs #4 Wake Forest  [ESPN]  TEX -3.5, o/u 43.5
     Sat 12:00 ET  #14 Oklahoma vs #25 Wisconsin  [ABC]  OU -2.5, o/u 38.5
   TV games without a line: 0
   time TBD: 0
-  schedule changes on game day: Tue OKST vs CLEM: ESPN -> ESPN2 (5:39 PM ET)
