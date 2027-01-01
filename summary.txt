@@ -1,4 +1,4 @@
-College Football Bowls (17 games, pulled Thu 12/31, 5:35 PM ET, lines DraftKings via ESPN)
+College Football Bowls (17 games, pulled Thu 12/31, 10:42 PM ET, lines DraftKings via ESPN)
   weekly file written to cfb-slate-week1.html
   cfb/ forwards to the one page
   Tue 12/29: 3 on TV, 0 not
@@ -21,7 +21,7 @@ College Football Bowls (17 games, pulled Thu 12/31, 5:35 PM ET, lines DraftKings
   TV games without a line: 0
   time TBD: 0
 
-NFL Week 17 (16 games, pulled Thu 12/31, 5:35 PM ET, lines DraftKings via ESPN)
+NFL Week 17 (16 games, pulled Thu 12/31, 10:42 PM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week17.html
   nfl/ forwards to the one page
   Thu 12/31: 0 on TV, 1 not
@@ -33,16 +33,16 @@ NFL Week 17 (16 games, pulled Thu 12/31, 5:35 PM ET, lines DraftKings via ESPN)
     Sat 16:30 ET  Washington Commanders at Jacksonville Jaguars  [NBC]  JAX -6.5, o/u 43.5
     Sat 20:00 ET  Kansas City Chiefs at Los Angeles Chargers  [Peacock]  KC -7.5, o/u 43.5
     Sun 13:00 ET  Seattle Seahawks at Carolina Panthers  [CBS]  SEA -3.5, o/u 45.5
-    Sun 13:00 ET  Buffalo Bills at Miami Dolphins  [CBS]  BUF -16.5, o/u 43.5
+    Sun 13:00 ET  Buffalo Bills at Miami Dolphins  [CBS]  BUF -16.5, o/u 44.5
     Sun 13:00 ET  Minnesota Vikings at New York Jets  [CBS]  MIN -3.5, o/u 38.5
-    Sun 13:00 ET  Pittsburgh Steelers at Tennessee Titans  [CBS]  PIT -3.0, o/u 38.5
+    Sun 13:00 ET  Pittsburgh Steelers at Tennessee Titans  [CBS]  PIT -2.5, o/u 38.5
     Sun 13:00 ET  New Orleans Saints at Atlanta Falcons  [FOX]  NO -2.5, o/u 45.5
     Sun 13:00 ET  Indianapolis Colts at Cleveland Browns  [FOX]  CLE -6.5, o/u 41.5
     Sun 13:00 ET  New York Giants at Dallas Cowboys  [FOX]  DAL -3.0, o/u 53.5
     Sun 13:00 ET  Los Angeles Rams at Tampa Bay Buccaneers  [FOX]  LAR -3.5, o/u 40.5
     Sun 16:05 ET  Las Vegas Raiders at Arizona Cardinals  [CBS]  LV -4.5, o/u 46.5
     Sun 16:25 ET  Detroit Lions at Chicago Bears  [FOX]  CHI -6.0, o/u 49.5
-    Sun 16:25 ET  Philadelphia Eagles at San Francisco 49ers  [FOX]  SF -16.5, o/u 41.5
+    Sun 16:25 ET  Philadelphia Eagles at San Francisco 49ers  [FOX]  SF -15.5, o/u 38.5
     Sun 20:20 ET  Denver Broncos at New England Patriots  [NBC]  DEN -2.5, o/u 38.5
     Mon 20:15 ET  Houston Texans at Green Bay Packers  [ESPN]  GB -3.5, o/u 40.5
   TV games without a line: 0
