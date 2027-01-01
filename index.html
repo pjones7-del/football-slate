@@ -659,14 +659,21 @@
   .g-one .g-lg{width:18px;height:18px;object-fit:contain;flex:none}
   .g-one .g-m{color:var(--muted);font-weight:600;font-size:12px;white-space:nowrap}
   .g-one .g-last{font-family:var(--body);font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* the strip as a field (Phil's pick, 1/1/2027, option 1 of three): the end zones named in the team colors, the drive a trail behind the
+     ball, a pointer ahead of the ball for the way the offense is going, the gold line the line to gain, the red zone tinted while the ball is in it */
   .g-tr{padding:5px 0}
-  .g-tk{position:relative;height:8px;border-radius:4px;background:rgba(128,128,128,.22)}
-  .g-tk i{position:absolute;display:block}
-  .g-cap{top:0;bottom:0;width:10%}.g-capL{left:0;border-radius:4px 0 0 4px}.g-capR{right:0;border-radius:0 4px 4px 0}
-  .g-tick{top:1.5px;bottom:1.5px;width:1px;background:rgba(128,128,128,.55)}.g-tick.g-mid{background:rgba(128,128,128,.9)}
-  .g-dv{top:0;bottom:0;opacity:.95}
-  .g-ltg{top:-4px;bottom:-4px;width:2px;background:var(--accent);border-radius:1px}
-  .g-fb{top:50%;width:22px;height:15px;transform:translate(-50%,-50%)}.g-fb svg{display:block;width:100%;height:100%;overflow:visible}
+  .g-tk{position:relative;height:20px;border-radius:5px;background:rgba(128,128,128,.2)}
+  .g-tk i{position:absolute;display:block;font-style:normal}
+  .g-tk .g-cap{top:0;bottom:0;width:10%;display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-weight:700;font-size:10.5px;letter-spacing:.04em;line-height:1;white-space:nowrap;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(128,128,128,.45);z-index:1}
+  .g-tk .g-cap.g-long{font-size:9px;letter-spacing:0}   /* a five-letter abbreviation in a 30px end zone (a 360 phone) */
+  .g-tk .g-capL{left:0;border-radius:5px 0 0 5px}.g-tk .g-capR{right:0;border-radius:0 5px 5px 0}
+  .g-tk .g-tick{top:5px;bottom:5px;width:1px;background:rgba(128,128,128,.4)}.g-tk .g-tick.g-mid{top:0;bottom:0;background:rgba(128,128,128,.75)}
+  .g-tk .g-rzz{top:0;bottom:0;width:16%;background:color-mix(in oklab,var(--live) 26%,transparent)}
+  .g-tk .g-dv{top:50%;height:6px;transform:translateY(-50%);border-radius:3px}
+  .g-tk .g-ltg{top:-3px;bottom:-3px;width:2px;background:var(--accent);border-radius:1px;z-index:2}
+  .g-tk .g-dir{top:50%;width:8px;height:12px;color:var(--ink);z-index:2;filter:drop-shadow(0 0 1px rgba(0,0,0,.55))}.g-tk .g-dir svg{display:block;width:100%;height:100%}
+  .g-tk.g-rt .g-dir{transform:translate(13px,-50%)}.g-tk.g-lt .g-dir{transform:translate(calc(-100% - 13px),-50%) scaleX(-1)}
+  .g-tk .g-fb{top:50%;width:22px;height:15px;transform:translate(-50%,-50%);z-index:3}.g-tk .g-fb svg{display:block;width:100%;height:100%;overflow:visible}
   .g-tabs{display:flex;gap:5px}.g-tabs button{flex:1;background:transparent;border:1px solid var(--line2);border-radius:999px;padding:3px 0;font-family:var(--cond);font-weight:700;font-size:11.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
   .g-tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
   .g-list{display:flex;flex-direction:column}.g-none{font-family:var(--body);font-size:12.5px;color:var(--muted)}
@@ -1513,7 +1520,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
         else if (stop){
           const ko = scored ? kicker(g, k, s) : null;   /* "X kicks off" only once the score has moved since a last real down this page saw (Phil, 10/23: a timeout at the 1 had read as a kickoff) */
           if (ko){ out.poss = ko; out.rz = false; out.sub = g[ko].ab + " kicks off"; out.tag = stop; }
-          else if (s.dist > 0 && s.yl != null){ out.poss = side(s.steam) || side(s.lteam); out.rz = !!s.rz; out.sub = "at " + spotText(g, s.yl); out.tag = stop; out.noDown = true; }   /* a live down whose number the feed blanked: the spot and the ball */
+          else if (s.dist > 0 && s.yl != null){ out.poss = side(s.poss) || side(s.steam) || side(s.lteam);   /* the feed's possession first: a timeout's start team is the side that called it (1/1/2027: "ND ball" over Iowa's drive) */ out.rz = !!s.rz; out.sub = "at " + spotText(g, s.yl); out.tag = stop; out.noDown = true; }   /* a live down whose number the feed blanked: the spot and the ball */
           else out.sub = stop; }
         else if (!end) out.sub = between(s);
       }
@@ -1852,9 +1859,12 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   }
   let gcDrag = false;   /* a finger on the win-probability line: hold the redraw until it lifts */
   function redrawGc(g){ if (gcDrag) return; const old = document.querySelector(".xrow:not(.mghost) .g-cast");   /* not a closing card's (11/28) */ if (!old) return; const n = gcBlock(g); if (n) old.replaceWith(n); }
-  /* the meter (Phil's picks, 10/18): the possessing team's logo, the down and the spot, the drive; a thin track with the end zones hatched in
-     the team colors (home on the left), the drive so far in the possessing team's color, the line to gain in gold and a football at the
-     ball; the last real play beneath (the bug's tag already says TIMEOUT) */
+  /* the meter (Phil's picks, 10/18; the field, 1/1/2027): the possessing team's logo, whose ball, the drive; a field strip with each end zone
+     named in its team's color (home on the left), the drive so far a trail in the possessing team's color, the line to gain in gold, a
+     football at the ball and a pointer ahead of it for the way the offense is going; the last real play beneath (the bug's tag already
+     says TIMEOUT) */
+  const GC_DIR = '<svg viewBox="0 0 8 12"><path d="M1 1l6 5-6 5z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+  const hex6 = v => { v = (v || "").trim(); return /^#[0-9a-f]{3}$/i.test(v) ? "#" + v.slice(1).split("").map(c => c + c).join("") : /^#[0-9a-f]{6}$/i.test(v) ? v : ""; };   /* a theme color as six digits (the App skin writes #fff) */
   const GC_BALL = '<svg viewBox="0 0 24 16"><path d="M2 8c0-3.4 4.5-6.5 10-6.5S22 4.6 22 8s-4.5 6.5-10 6.5S2 11.4 2 8z" fill="#a65d35" stroke="#fff" stroke-width="1.2"/><path d="M5.6 4.2v7.6M18.4 4.2v7.6" stroke="#fff" stroke-width="1"/><path d="M8.6 8h6.8" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><path d="M10 6.6v2.8M12 6.6v2.8M14 6.6v2.8" stroke="#fff" stroke-width=".9" stroke-linecap="round"/></svg>';
   function gcMeter(g, cur, st, d){
     const one = el("div", "g-one"), s = g.sit || {}, [ca, ch] = colors(g), side = st.poss || (s.poss === g.home.id ? "home" : s.poss === g.away.id ? "away" : ""), home = side === "home";
@@ -1865,16 +1875,24 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     if (side && g[side].logo){ const im = document.createElement("img"); im.src = LOGO(g.league, g[side].logo); im.alt = ""; im.decoding = "async"; im.className = "g-lg"; im.addEventListener("error", () => im.remove()); p.appendChild(im); }
     const lab = /kicks off$/.test(st.sub || "") ? st.sub : sumDd ? sumDd : side ? g[side].ab + " ball" : (st.sub || st.big);   /* the status strip carries the down and the spot; the meter names the drive */
     p.appendChild(el("b", null, lab));
-    r.appendChild(p); if (cur && cur.desc) r.appendChild(el("span", "g-m", cur.desc.replace(" yards", " yds"))); one.appendChild(r);
+    /* the summary's drive only while it is this possession's: after a punt, a turnover or a score the scoreboard has the new side before the
+       summary does, and the strip read "IOWA ball, 3 plays, -1 yard" over a band from Notre Dame's start (Phil, 1/1/2027) */
+    const own = cur && side && cur.team === g[side].ab ? cur : null;
+    r.appendChild(p); if (own && own.desc) r.appendChild(el("span", "g-m", own.desc.replace(" yards", " yds"))); one.appendChild(r);
     if (s.yl != null && side){
       const pos = yl => 10 + Math.max(0, Math.min(100, yl)) * 0.8, m = dd.match(/&\s*(\d+)/), goal = /goal/i.test(dd), dir = home ? 1 : -1;
       const dist = goal ? null : m ? +m[1] : null, ball = pos(s.yl), ltg = goal ? pos(home ? 100 : 0) : dist != null ? pos(s.yl + dir * dist) : null, col = home ? ch : ca;
-      const tr = el("div", "g-tr"), tk = el("div", "g-tk");
-      const cap = (cls, c) => { const e = el("i", "g-cap " + cls); e.style.background = "repeating-linear-gradient(135deg," + c + " 0 1px,transparent 1px 4.5px)"; return e; };
-      tk.appendChild(cap("g-capL", ch)); tk.appendChild(cap("g-capR", ca));
+      const ground = hex6(getComputedStyle(document.documentElement).getPropertyValue("--card")) || "#182130";
+      const shown = contrast(col, ground) >= 2.2 ? col : mixHex(col, lum(ground) < 0.2 ? "#ffffff" : "#000000", 0.45);   /* a team color the card swallows (Iowa's black on the dark card): pulled toward the ink */
+      const kick = /kicks off$/.test(st.sub || ""), toGo = home ? 100 - s.yl : s.yl;   /* a side only about to kick off has no drive; the yards to the end zone being attacked */
+      const tr = el("div", "g-tr"), tk = el("div", "g-tk " + (home ? "g-rt" : "g-lt"));
+      const cap = (cls, t, c) => { const e = el("i", "g-cap " + cls + (t.ab.length > 4 ? " g-long" : ""), t.ab); e.style.background = c; e.style.color = lum(c) > 0.45 ? "#111" : "#fff"; return e; };   /* an end zone: its team's color and name, the plate's ink */
+      tk.appendChild(cap("g-capL", g.home, ch)); tk.appendChild(cap("g-capR", g.away, ca));
+      if (st.rz || s.rz){ const z = el("i", "g-rzz"); z.style.left = (home ? 74 : 10) + "%"; tk.appendChild(z); }   /* in the red zone: the 20 yards before the end zone being attacked */
       for (let y = 10; y < 100; y += 10){ const k = el("i", "g-tick" + (y === 50 ? " g-mid" : "")); k.style.left = pos(y) + "%"; tk.appendChild(k); }
-      if (cur && cur.x0 != null){ const ds = pos(cur.x0), dv = el("i", "g-dv"); dv.style.left = Math.min(ds, ball) + "%"; dv.style.width = Math.abs(ball - ds) + "%"; dv.style.background = col; tk.appendChild(dv); }
+      if (own && own.x0 != null && !kick){ const ds = pos(own.x0), dv = el("i", "g-dv"); dv.style.left = Math.min(ds, ball) + "%"; dv.style.width = Math.abs(ball - ds) + "%"; dv.style.background = shown; tk.appendChild(dv); }
       if (ltg != null){ const l = el("i", "g-ltg"); l.style.left = ltg + "%"; tk.appendChild(l); }
+      if (!kick && toGo >= 8){ const a = el("i", "g-dir"); a.style.left = ball + "%"; a.innerHTML = GC_DIR; tk.appendChild(a); }   /* the way the offense is going; inside the 8 it would run over the end zone's name */
       const fb = el("i", "g-fb"); fb.style.left = ball + "%"; fb.innerHTML = GC_BALL; tk.appendChild(fb);
       tr.appendChild(tk); one.appendChild(tr);
     }
@@ -2484,9 +2502,13 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
      market line ("Celtics Money Line") and the game on two lines. */
   /* the price after a pick: three to five digits, EVEN or a decimal price, BetMGM's swap icon and close button around it ("s 1.91 X") */
   const ODDSTAIL = /\s+(?:[s5=~]\s+)?(?:[+-]\s?\d{3,5}|ev(?:en)?|\d\.\d{2})(?:\s+[x×])?\s*$/i;
+  /* DraftKings' My Bets card for a single bet (12/30): the pick, a divider, the price and the bet's status pill on one line
+     ("Miami FL | -142 Open"). The pill after a price and the divider before it are cut; the price stays for ODDSTAIL */
+  const PILL = /(\s(?:[+-]\s?\d{3,5}|ev(?:en)?))\s+(?:open|won|lost|settled|void|push|cashed\s*out)\W*$/i, PIPE = /\s*(?:[|¦]|\s[Il!])\s*(?=(?:[+-]\s?\d{3,5}|[Ee][Vv](?:[Ee][Nn])?)\W*$)/;
+  const unpill = l => String(l).replace(/[−–]/g, "-").replace(PILL, "$1").replace(PIPE, " ");
   const SLIPWORD = /\b(moneyline|spread|alternate|total|parlay|wager|to pay|bonus|boost|cash|open|final|today|pick|q[1-4]|ot|ht)\b/i;
   function parseLeg(s){
-    let m, t = s.replace(/[−–]/g, "-").replace(/\s+/g, " ").trim().replace(/^\W*live\W+(?=[A-Za-z0-9])/i, ""), hint = "";   /* DraftKings' Live badge before a pick (12/18) */
+    let m, t = unpill(s.replace(/[−–]/g, "-").replace(/\s+/g, " ").trim()).replace(/^\W*live\W+(?=[A-Za-z0-9])/i, ""), hint = "";   /* DraftKings' Live badge before a pick (12/18) */
     let label = ""; const lm = t.match(/^([^:()]{2,40}):\s*/); if (lm){ label = lm[1].trim(); t = t.slice(lm[0].length); }   /* a label before the pick ("Tailgate Special: Ole Miss +7.5") */
     t = t.replace(/^(over|under|o|u)\s*\(\s*(\d+(?:\.\d)?)\s*\)/i, "$1 $2").replace(/\(\s*([+-]\s?\d{1,2}(?:\.\d)?)\s*\)/, "$1");   /* FanDuel's placed receipt puts the number in brackets: "Over (20.5)", "Seahawks (-3.5)"; not a game hint (12/7) */
     if ((m = t.match(/\((?:@|vs\.?|at)?\s*([^)]+)\)/i))){ hint = m[1].trim(); t = t.replace(m[0], "").trim(); }
@@ -2533,7 +2555,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     }
     if (/Q\s?[234]|\bP\s?[23]\b|\b2H\b|\bH2\b/.test(ln) && /\bT\s*$/.test(ln)){   /* hockey's periods and a half's header too (11/28) */   /* a mini scoreboard's header ("Q1 13:19 | 2nd & 1, NO 20 Q1 Q2 Q3 Q4 T", "Final Q1 Q2 Q3 Q4 OT T"), then the two teams */
       const tl = []; for (let k = i + 1; k < Math.min(lines.length, i + 4) && tl.length < 2; k++) if (/[A-Za-z]{3}/.test(lines[k])) tl.push(k);
-      if (tl.length === 2) return { a: lines[tl[0]], h: lines[tl[1]], x: (ln.match(/,\s*([A-Za-z&]{2,5})\s+\d{1,2}\b/) || [])[1] || "", end: tl[1] };
+      if (tl.length === 2) return { a: lines[tl[0]], h: lines[tl[1]], x: (ln.match(/,\s*([A-Za-z&]{2,5}(?:\s+[A-Za-z]{2,3})?)\s+\d{1,2}\b/) || [])[1] || "", end: tl[1] };   /* "1st & 10, MIA FL 39": the spot's team in two parts (12/30) */
     }
     return null;
   }
@@ -2608,7 +2630,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   /* DraftKings' receipt for a single bet (12/18) puts the Cash out badge and the odds on the pick's own line ("Alabama -25.5 Cash out +340"):
      the badge and what follows it are cut first, so a header ("5 Pick Parlay CASHOUT +144") is still set aside and a pick stays. "Bet Placed"
      and a NO SWEAT badge on their own line are never a pick */
-  const headPick = b => { const ls = b.head.map(l => l.replace(/\s+cash\s?out\b.*$/i, "")).filter(l => !/cash|bonus|promo|boost|wager|to pay|^if\b|[a-z]{2},\s*[a-z]|\bparlays?\b|^\W*(?:bet\s*(?:placed|slip|receipt)|no\s*sweat(?:\s+bet)?)\W*$/i.test(l) && /[a-z]{4}|over|under|\d\+|\d\.5/i.test(l));   /* a line with a name or a number, not the icon's specks */
+  const headPick = b => { const ls = b.head.map(l => unpill(l.replace(/\s+cash\s?out\b.*$/i, ""))).filter(l => !/cash|bonus|promo|boost|wager|to pay|^if\b|[a-z]{2},\s*[a-z]|\bparlays?\b|^\W*(?:bet\s*(?:placed|slip|receipt)|no\s*sweat(?:\s+bet)?|open|won|lost|settled|void|push)\W*$/i.test(l) && /[a-z]{4}|over|under|\d\+|\d\.5/i.test(l));   /* a line with a name or a number, not the icon's specks */
     const t = (ls.pop() || "").replace(/[−–]/g, "-").replace(/\b(over|under)\s*\(\s*(\d+(?:\.\d)?)\s*\)/i, "$1 $2").replace(/\(\s*([+-]\s?\d{1,2}(?:\.\d)?)\s*\)/, "$1").replace(/^(?:[^A-Za-z0-9+]+|[A-Za-z0-9]{1,2}[^A-Za-z0-9\s+]*\s+)+/, "").replace(/^live\W+(?=[A-Za-z0-9])/i, "").replace(ODDSTAIL, "").replace(/(\d)s\b/g, "$1.5");   /* the icon's specks ("i.", "oO"), the odds; "Over41s": the OCR's ".5" */
     const m = t.match(/^(.*?[+-]\s?\d{1,2}(?:\.\d)?)(?![\d.])/) || t.match(/((?:over|under)\s*\d+(?:\.\d)?)/i);
     return (m ? m[1] : t).trim(); };
@@ -2753,9 +2775,14 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     return a <= 0.34 && a < h - 0.2 ? "away" : h <= 0.34 && h < a - 0.2 ? "home" : "";
   }
   const sideIn = (g, text) => { const a = teamHit(text, g.away), h = teamHit(text, g.home); return a > h && a >= 0.9 ? "away" : h > a && h >= 0.9 ? "home" : ""; };
+  /* a game line's side the OCR left a letter off ("utan" for Utah, 12/30): a word of it one letter from the team's name (two for a name of eight letters or more) */
+  const nearHit = (text, t) => { const ws = String(text || "").toLowerCase().match(/[a-z]{4,}/g) || [], ns = [t.name, t.short].map(s => normTeam(s).replace(/ /g, "")).filter(s => s.length >= 4);
+    return ws.some(w => (w.length > 5 && w.endsWith("fl") ? [w, w.slice(0, -2)] : [w]).some(q => ns.some(n => { const d = lev(q, n); return d > 0 && d <= (Math.max(q.length, n.length) >= 8 ? 2 : 1); }))) ? 1.2 : 0; };
   function blockGame(mu, games){   /* the game a leg block names: its two teams (away first), plus the live spot's team */
     let best = null, top = 0;
-    games.forEach(g => { const s1 = teamHit(mu.a, g.away) + teamHit(mu.h, g.home), s2 = teamHit(mu.a, g.home) + teamHit(mu.h, g.away) - 0.5;
+    const named = s => games.some(g => teamHit(s, g.away) >= 2 || teamHit(s, g.home) >= 2), nA = named(mu.a), nH = named(mu.h);   /* a side that names a team of the board is no garble of another ("Texans" is not the Titans) */
+    const both = (a, h) => { const x = teamHit(mu.a, a), y = teamHit(mu.h, h); return x + y + (x >= 2 && y < 1 && !nH ? nearHit(mu.h, h) : y >= 2 && x < 1 && !nA ? nearHit(mu.a, a) : 0); };   /* one side named, the other a letter off (12/30) */
+    games.forEach(g => { const s1 = both(g.away, g.home), s2 = both(g.home, g.away) - 0.5;
       const s = Math.max(s1, s2) + (mu.x && Math.max(teamHit(mu.x, g.away), teamHit(mu.x, g.home)) >= 2.5 ? 1 : 0);
       if (s > top + 0.001 || (s && Math.abs(s - top) <= 0.001 && best && g.state !== "post" && best.state === "post")){ top = s; best = g; } });
     return top >= 2.5 ? best : null;
@@ -2784,7 +2811,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   }
   const legKey = l => [l.id, l.side, l.kind, l.num, l.ou || "", l.per || "", l.kind === "prop" ? (l.who || "") + "/" + (l.short || "") : ""].join(":"), slipKey = legs => legs.map(legKey).sort().join("|");
   function slipName(sec, legs){
-    const ls = sec.split(/\n/), head = ls.find(l => LEGHEAD.test(l) && !/,/.test(l)) || ls.find(l => /^\W*(?:sgpx?\s*)?\d+\s*pick\s*parlay\b/i.test(l) && !/,/.test(l)) || ls[0] || "", odds = (head.match(/[+-]\d{3,5}/g) || []).pop() || (sec.match(/\btotal\s+odds\W{0,3}([+-]\d{3,5})/i) || [])[1] || (sec.match(/\bcash\s?out\b[^\n\d+-]{0,8}([+-]\d{3,5})\s*$/im) || [])[1] || (legs.length === 1 && (sec.match(/(?:^|\s)([+-]\d{3,5})\s*$/m) || [])[1]) || "", n = head.match(/(\d+)\s*[- ]?(pick|leg)/i), label = legs.find(l => l.label) ? legs.find(l => l.label).label : "";
+    const ls = (sec = sec.replace(/[−–]/g, "-")).split(/\n/), head = ls.find(l => LEGHEAD.test(l) && !/,/.test(l)) || ls.find(l => /^\W*(?:sgpx?\s*)?\d+\s*pick\s*parlay\b/i.test(l) && !/,/.test(l)) || ls[0] || "", odds = (head.match(/[+-]\d{3,5}/g) || []).pop() || (sec.match(/\btotal\s+odds\W{0,3}([+-]\d{3,5})/i) || [])[1] || (sec.match(/\bcash\s?out\b[^\n\d+-]{0,8}([+-]\d{3,5})\s*$/im) || [])[1] || (legs.length === 1 && (sec.match(/(?:^|\s)([+-]\d{3,5})\s*$/m) || [])[1]) || "", n = head.match(/(\d+)\s*[- ]?(pick|leg)/i), label = legs.find(l => l.label) ? legs.find(l => l.label).label : "";
     return ((n ? n[1] + "-" + n[2].toLowerCase() : /same\s*game|\bsgp\b/i.test(head) ? "SGP" : /\bparlay\b/i.test(head) && legs.length > 1 && !label ? legs.length + "-leg" : (label || "Slip")) + (odds ? " " + odds : "")).slice(0, 24);   /* "7-pick +968", "8-leg +1150", "SGP +549" */
   }
   /* each leg to a game on the board: a block's game first (a total's only source), then the team's name; one copy of each leg */
@@ -4214,7 +4241,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     document.getElementById("src").textContent = "Lines " + (SLATE.lines || "unavailable") + ", pulled " + SLATE.pulled + "; a started game's card shows DraftKings' in-game line beside the close" + (S.odds ? ", and its bar carries the in-game numbers" : "") + (oddsStamp ? "; live odds as of " + oddsStamp + " (ESPN refreshes them every few minutes)" : "; live odds refresh with the scores") + ". Lines move, check before betting.";
     fnotes.textContent = "";
     fnotes.appendChild(el("div", null, "Schedule and TV from ESPN (a college game ESPN posts with no network takes it from CBS Sports' schedule). Timeline: visitor on top, the bug stays at the left edge of a game as you scroll; a bar ends when the next game starts on that channel, streaming rows stack simultaneous games. " +
-      "Tap a game to open its card: the scoreboard in the team colors with the quarters and timeouts, the clock and the situation, the drive on a field strip with the latest play, the lines (live beside close), then tabs for the box score, the plays, the drives, the scoring and ESPN's win probability (drag along the line to see each play; the card keeps the tab you leave open, tap it again to close it; Compact card under More puts the lines behind a Lines tab); tap the scoreboard for ESPN's gamecast, tap a channel logo to open that network. Live games show possession (ball), down and distance, red for the red zone; " +
+      "Tap a game to open its card: the scoreboard in the team colors with the quarters and timeouts, the clock and the situation, the drive on a field strip (each end zone named in its team's color, the gold line the first down, the pointer on the ball the way the offense is going, the trail the drive so far) with the latest play, the lines (live beside close), then tabs for the box score, the plays, the drives, the scoring and ESPN's win probability (drag along the line to see each play; the card keeps the tab you leave open, tap it again to close it; Compact card under More puts the lines behind a Lines tab); tap the scoreboard for ESPN's gamecast, tap a channel logo to open that network. Live games show possession (ball), down and distance, red for the red zone; " +
       "a live bar carries its numbers in the bug after the clock: the spread over the total, and in ML or Both each team's price in its half; the closing numbers, or with Live odds on (the default) DraftKings' in-game ones (faded = the close, when the book has pulled its live number), the close then at the far right where there's room; the open card shows the in-game line beside the close either way. On a live bar short of room the weather gives way first, then the prices, then the line. Finals go grey with faint stripes, the winner's half keeping its color and an arrow by the winning score. Package sets which channels count as yours; everything else, plus games with no broadcast, sits greyed at the bottom. " +
       "On now keeps just the games in progress. Teams (under More) stars your teams (gold frame) and can limit the board to them. " +
       "Game-day changes: a game moved to another channel gets a gold FROM note in its new row and leaves a dashed ghost in the old one up to the move; a start pushed by weather gets WAS; a game still going past its window says RUNNING LONG and the next game on that channel stacks under it; the strip above the board lists them all (ESPN's feed reports its own networks' moves within minutes; FOX and CBS shuffles show up there less reliably, and look-ins never do). " +
