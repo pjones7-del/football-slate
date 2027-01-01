@@ -674,6 +674,15 @@
   .g-tk .g-dir{top:50%;width:8px;height:12px;color:var(--ink);z-index:2;filter:drop-shadow(0 0 1px rgba(0,0,0,.55))}.g-tk .g-dir svg{display:block;width:100%;height:100%}
   .g-tk.g-rt .g-dir{transform:translate(13px,-50%)}.g-tk.g-lt .g-dir{transform:translate(calc(-100% - 13px),-50%) scaleX(-1)}
   .g-tk .g-fb{top:50%;width:22px;height:15px;transform:translate(-50%,-50%);z-index:3}.g-tk .g-fb svg{display:block;width:100%;height:100%;overflow:visible}
+  /* the strip in motion (1/1/2027): a part drawn somewhere new slides there from where it was (--gf, and --gw for the trail's width) over
+     --gd, from --gl (negative in a card rebuilt in mid-slide); words that changed and a red zone that began come up from faint */
+  @keyframes g-sl{from{left:var(--gf)}}
+  @keyframes g-sw{from{left:var(--gf);width:var(--gw)}}
+  @keyframes g-up{from{opacity:.15}}
+  .g-tk .g-mv{animation:g-sl var(--gd,.4s) cubic-bezier(.215,.61,.355,1) var(--gl,0ms) both}
+  .g-tk .g-dv.g-mv{animation-name:g-sw}
+  .g-chg{animation:g-up .32s ease-out var(--gl,0ms) both}
+  @media (prefers-reduced-motion: reduce){.g-tk .g-mv,.g-chg{animation:none}}
   .g-tabs{display:flex;gap:5px}.g-tabs button{flex:1;background:transparent;border:1px solid var(--line2);border-radius:999px;padding:3px 0;font-family:var(--cond);font-weight:700;font-size:11.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
   .g-tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
   .g-list{display:flex;flex-direction:column}.g-none{font-family:var(--body);font-size:12.5px;color:var(--muted)}
@@ -1784,7 +1793,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     const s = el("div", "xst");
     s.appendChild(el("b", "xclk", st.big));
     if (st.tag) s.appendChild(el("span", "xtag", st.tag));
-    const dd = [st.sub, st.phase === "live" ? st.sub2 : ""].filter(Boolean).join(" "); if (dd) s.appendChild(el("span", "xdd", dd));
+    const dd = [st.sub, st.phase === "live" ? st.sub2 : ""].filter(Boolean).join(" "); if (dd){ const e = el("span", "xdd", dd); if (st.phase === "live"){ mvReset(g.id); ticked(e, g.id, "dd", dd); } s.appendChild(e); }
     if (st.phase !== "live") s.appendChild(chanChip(st.chan));
     const notes = [];
     if (st.phase === "pre" && st.sub2) notes.push(["", st.sub2]);
@@ -1826,11 +1835,13 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   let gcBusy = false, gcSel = -1, gcSelGame = "";   /* gcSel: the win-probability point under the finger, -1 for the latest */
   const gcPlay = (p, team) => { const st = p.start || {}; return { id: p.id, q: (p.period || {}).number, clock: (p.clock || {}).displayValue || "", dd: st.downDistanceText || st.shortDownDistanceText || "", type: ((p.type || {}).text) || "",
     yds: p.statYardage == null ? null : +p.statYardage, text: (p.text || "").trim(), score: !!p.scoringPlay, team, as: p.awayScore, hs: p.homeScore }; };
+  /* where a drive's first snap was: the summary's own start can read "ND 0" for a minute after a turnover (1/1/2027) */
+  const snap0 = dr => { const p = (dr.plays || []).find(p => !/kickoff|punt|timeout|end of|end period/i.test(((p.type || {}).text) || "") && p.start && p.start.yardLine != null), y = (dr.start || {}).yardLine; return p ? +p.start.yardLine : y > 0 && y < 100 ? y : null; };
   function parseSummary(j){
     const dv = j.drives || {}, seen = new Set(), drives = [];
     (dv.previous || []).concat(dv.current ? [dv.current] : []).forEach(dr => { const k = dr.id || dr.description + (dr.start || {}).text; if (seen.has(k)) return; seen.add(k);
       const team = ((dr.team || {}).abbreviation) || "";
-      drives.push({ id: k, team, res: dr.shortDisplayResult || dr.displayResult || "", desc: dr.description || "", start: (dr.start || {}).text || "", x0: (dr.start || {}).yardLine, q: ((dr.start || {}).period || {}).number, clock: ((dr.start || {}).clock || {}).displayValue || "",
+      drives.push({ id: k, team, res: dr.shortDisplayResult || dr.displayResult || "", desc: dr.description || "", start: (dr.start || {}).text || "", x0: snap0(dr), q: ((dr.start || {}).period || {}).number, clock: ((dr.start || {}).clock || {}).displayValue || "",
         score: !!dr.isScore, current: dr === dv.current || (!dv.current && false), plays: (dr.plays || []).map(p => gcPlay(p, team)) }); });
     if (dv.current && drives.length) drives[drives.length - 1].current = true;
     const plays = []; drives.forEach(d => d.plays.forEach(p => plays.push(p))); plays.reverse();
@@ -1855,10 +1866,14 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       if (changed || !c) redrawGc(g);
       propShare(g, j);   /* the same box score for the slips' props on this game (11/8) */
     } catch (e) { if (!c) GCD[g.id] = { at: Date.now(), d: null, key: "", final: false }; redrawGc(g); }
-    finally { gcBusy = false; }
+    finally { gcBusy = false; if (S.open && S.open !== g.id && !GCD[S.open]) pollGc(true); }   /* another card opened meanwhile: its summary now, not on the next 10-second turn */
   }
   let gcDrag = false;   /* a finger on the win-probability line: hold the redraw until it lifts */
-  function redrawGc(g){ if (gcDrag) return; const old = document.querySelector(".xrow:not(.mghost) .g-cast");   /* not a closing card's (11/28) */ if (!old) return; const n = gcBlock(g); if (n) old.replaceWith(n); }
+  /* the game as the board has it now (1/1/2027): a summary's answer redrew the card from the game it had set out with, so a scoreboard
+     turn in between put the strip back on the old spot until the next change (in that afternoon's recording the down read IOWA 15 over
+     a ball at the 18 for 45 seconds); and never onto another game's card, opened while the answer was on its way */
+  const gcGame = id => (GAMES[S.league] || []).find(x => x.id === id) || (bothOn() ? farGames(S.day).find(x => x.id === id) : null);
+  function redrawGc(g){ if (gcDrag || S.open !== g.id) return; const old = document.querySelector(".xrow:not(.mghost) .g-cast");   /* not a closing card's (11/28) */ if (!old) return; const n = gcBlock(gcGame(g.id) || g); if (n) old.replaceWith(n); }
   /* the meter (Phil's picks, 10/18; the field, 1/1/2027): the possessing team's logo, whose ball, the drive; a field strip with each end zone
      named in its team's color (home on the left), the drive so far a trail in the possessing team's color, the line to gain in gold, a
      football at the ball and a pointer ahead of it for the way the offense is going; the last real play beneath (the bug's tag already
@@ -1866,39 +1881,101 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   const GC_DIR = '<svg viewBox="0 0 8 12"><path d="M1 1l6 5-6 5z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
   const hex6 = v => { v = (v || "").trim(); return /^#[0-9a-f]{3}$/i.test(v) ? "#" + v.slice(1).split("").map(c => c + c).join("") : /^#[0-9a-f]{6}$/i.test(v) ? v : ""; };   /* a theme color as six digits (the App skin writes #fff) */
   const GC_BALL = '<svg viewBox="0 0 24 16"><path d="M2 8c0-3.4 4.5-6.5 10-6.5S22 4.6 22 8s-4.5 6.5-10 6.5S2 11.4 2 8z" fill="#a65d35" stroke="#fff" stroke-width="1.2"/><path d="M5.6 4.2v7.6M18.4 4.2v7.6" stroke="#fff" stroke-width="1"/><path d="M8.6 8h6.8" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><path d="M10 6.6v2.8M12 6.6v2.8M14 6.6v2.8" stroke="#fff" stroke-width=".9" stroke-linecap="round"/></svg>';
+  /* ---- the card of one moment, in motion (Phil, 1/1/2027, watching Iowa at Notre Dame play to play: "it seems like everything should move
+     and update together. Also, can we add some animation to it as it changes?") ----
+     One moment: the strip's drive (its count and where it began) is read from the scoreboard's last play, the same answer that has the ball,
+     the down and the play's words; the summary, which the drive used to come from, runs about 12 seconds behind the scoreboard (measured
+     that afternoon) and can start a drive at "ND 0" after a turnover. ESPN moves a drive's count a few seconds before or after its play:
+     a count whose yards don't fit the ball waits for its play (DRV), up to 12 seconds.
+     In motion: the ball, its pointer, the trail and the line to gain remember where they were drawn (GMV); drawn somewhere else, each slides
+     there by a CSS animation from the old place, so a card rebuilt in mid-slide picks the slide up where it is (a negative delay). Words
+     that changed come up from faint (GTX). Nothing slides on a card that has just opened. */
+  const GMV = {}, GTX = {}, DRV = {}, LASTP = {}; let mvOpen = "";
+  const mvLive = () => motionOn() && !RMOTION.matches;
+  const mvReset = id => { if (mvOpen !== id){ [GMV, GTX].forEach(o => Object.keys(o).forEach(k => { delete o[k]; })); mvOpen = id; } };
+  const mvEase = x => 1 - Math.pow(1 - x, 3);   /* the stylesheet's cubic-bezier(.215,.61,.355,1) */
+  const mvAt = (a, now) => { const x = a.dur ? Math.min(1, Math.max(0, (now - a.t0) / a.dur)) : 1, e = mvEase(x), f = (p, q) => p + (q - p) * e; return Array.isArray(a.to) ? a.to.map((v, i) => f(a.from[i], v)) : f(a.from, a.to); };
+  const mvSame = (a, b) => Array.isArray(a) ? Array.isArray(b) && a.every((v, i) => Math.abs(v - b[i]) < 0.05) : !Array.isArray(b) && Math.abs(a - b) < 0.05;
+  function stripMove(id, side, to){   /* where each part goes now; returns, per part still on its way, where it started, how long the slide is and how far into it */
+    const now = Date.now(), was = GMV[id], on = mvLive(), t = {}, out = {};
+    const yards = was && was.t.ball && to.ball != null ? Math.abs(mvAt(was.t.ball, now) - to.ball) / 0.8 : 0, dur = Math.round(Math.min(1100, 380 + 14 * yards));   /* a longer gain takes longer, all parts together */
+    Object.keys(to).forEach(k => { const v = to[k]; if (v == null) return; const a = was && (k === "ball" || was.side === side) ? was.t[k] : null;   /* the ball slides across a change of possession too; the other side's trail and line don't turn into this side's */
+      if (!a || !on || Array.isArray(v) !== Array.isArray(a.to)){ t[k] = { from: v, to: v, t0: now, dur: 0 }; return; }
+      t[k] = mvSame(a.to, v) ? a : { from: mvAt(a, now), to: v, t0: now, dur };
+      if (t[k].dur && now - t[k].t0 < t[k].dur) out[k] = { from: t[k].from, dur: t[k].dur, delay: t[k].t0 - now }; });
+    GMV[id] = { side, t }; return out;
+  }
+  const slid = (e, a) => { if (!a) return e; const f = Array.isArray(a.from) ? a.from : [a.from], pc = v => Math.round(v * 1000) / 1000 + "%"; e.classList.add("g-mv"); e.style.setProperty("--gf", pc(f[0])); if (f.length > 1) e.style.setProperty("--gw", pc(f[1])); e.style.setProperty("--gd", a.dur + "ms"); e.style.setProperty("--gl", a.delay + "ms"); return e; };
+  const ticked = (e, id, key, v) => { const k = id + ":" + key, a = GTX[k], now = Date.now();   /* words (or a tint) that just changed come up from faint; the first sight of them doesn't */
+    if (!a){ GTX[k] = { v, t0: 0 }; return e; } if (a.v !== v){ a.v = v; a.t0 = now; }
+    if (mvLive() && now - a.t0 < 320){ e.classList.add("g-chg"); e.style.setProperty("--gl", (a.t0 - now) + "ms"); } return e; };
   function gcMeter(g, cur, st, d){
-    const one = el("div", "g-one"), s = g.sit || {}, [ca, ch] = colors(g), side = st.poss || (s.poss === g.home.id ? "home" : s.poss === g.away.id ? "away" : ""), home = side === "home";
+    const one = el("div", "g-one"), s = g.sit || {}, [ca, ch] = colors(g), side = st.poss || (s.poss === g.home.id ? "home" : s.poss === g.away.id ? "away" : "");
+    mvReset(g.id);
+    /* a touchdown: the feed has no side with the ball then and the strip used to go; it stays, with the ball in the end zone (the home side
+       scores where the yard lines end, the away side where they begin) */
+    const td0 = !side && s.yl != null && /touchdown/i.test(s.lt || "") ? (s.yl >= 99 ? "home" : s.yl <= 1 ? "away" : "") : "", td = td0 && (!s.eteam || s.eteam === g[td0].id) ? td0 : "";   /* and the play ended in that side's hands */
+    const fs = side || td, home = fs === "home", dirY = home ? 1 : -1;
     /* the feed blanks the down in a break; the gamecast's last play still carries it ("3rd & Goal at TLSA 1"), so the strip uses that (Phil, 10/23) */
     const lastP = cur && cur.plays.length ? cur.plays[cur.plays.length - 1] : null, sumDd = st.noDown && lastP && lastP.dd && side && lastP.team === g[side].ab ? lastP.dd : "";
     const dd = s.dd || (sumDd ? sumDd.replace(/\s+at\s+.*$/, "") : "") || (st.sub && /&/.test(st.sub) ? st.sub : "");
     const r = el("div", "g-r"), p = el("span", "g-p");
-    if (side && g[side].logo){ const im = document.createElement("img"); im.src = LOGO(g.league, g[side].logo); im.alt = ""; im.decoding = "async"; im.className = "g-lg"; im.addEventListener("error", () => im.remove()); p.appendChild(im); }
-    const lab = /kicks off$/.test(st.sub || "") ? st.sub : sumDd ? sumDd : side ? g[side].ab + " ball" : (st.sub || st.big);   /* the status strip carries the down and the spot; the meter names the drive */
-    p.appendChild(el("b", null, lab));
-    /* the summary's drive only while it is this possession's: after a punt, a turnover or a score the scoreboard has the new side before the
-       summary does, and the strip read "IOWA ball, 3 plays, -1 yard" over a band from Notre Dame's start (Phil, 1/1/2027) */
-    const own = cur && side && cur.team === g[side].ab ? cur : null;
-    r.appendChild(p); if (own && own.desc) r.appendChild(el("span", "g-m", own.desc.replace(" yards", " yds"))); one.appendChild(r);
-    if (s.yl != null && side){
-      const pos = yl => 10 + Math.max(0, Math.min(100, yl)) * 0.8, m = dd.match(/&\s*(\d+)/), goal = /goal/i.test(dd), dir = home ? 1 : -1;
-      const dist = goal ? null : m ? +m[1] : null, ball = pos(s.yl), ltg = goal ? pos(home ? 100 : 0) : dist != null ? pos(s.yl + dir * dist) : null, col = home ? ch : ca;
-      const ground = hex6(getComputedStyle(document.documentElement).getPropertyValue("--card")) || "#182130";
-      const shown = contrast(col, ground) >= 2.2 ? col : mixHex(col, lum(ground) < 0.2 ? "#ffffff" : "#000000", 0.45);   /* a team color the card swallows (Iowa's black on the dark card): pulled toward the ink */
-      const kick = /kicks off$/.test(st.sub || ""), toGo = home ? 100 - s.yl : s.yl;   /* a side only about to kick off has no drive; the yards to the end zone being attacked */
-      const tr = el("div", "g-tr"), tk = el("div", "g-tk " + (home ? "g-rt" : "g-lt"));
+    if (fs && g[fs].logo){ const im = document.createElement("img"); im.src = LOGO(g.league, g[fs].logo); im.alt = ""; im.decoding = "async"; im.className = "g-lg"; im.addEventListener("error", () => im.remove()); p.appendChild(im); }
+    const kick = /kicks off$/.test(st.sub || "");   /* a side only about to kick off has no drive */
+    const lab = td ? g[td].ab + " touchdown" : kick ? st.sub : sumDd ? sumDd : side ? g[side].ab + " ball" : (st.sub || st.big);   /* the status strip carries the down and the spot; the meter names the drive */
+    p.appendChild(ticked(el("b", null, lab), g.id, "lab", lab));
+    /* the drive beside the ball: the scoreboard's own while the last play began and ended in this side's hands (or is a timeout, whose
+       start team is the side that called it, or the kickoff that gave it the ball) and the drive has no result: a play that turned the
+       ball over carries the other side's drive, for a few seconds with no result yet (a 4th-down incompletion in the recording of
+       1/1/2027: "ND ball" beside Iowa's 7 plays, 28 yards). A touchdown's keeps its result; only a drive that threw or ran it in is
+       drawn. Else the summary's current drive while it is this side's (after a punt, a turnover or a score the summary still has the
+       last one: "IOWA ball, 3 plays, -1 yard", Phil's screenshot of 1/1) */
+    const mine = !!fs && s.eteam === g[fs].id && (s.steam === g[fs].id || /timeout|kickoff/i.test(s.lt || ""));
+    const sdv = mine && s.drv && s.yl != null && (td ? /passing touchdown|rushing touchdown/i.test(s.lt || "") : !s.drv.res) ? s.drv : null;
+    let own = null;
+    if (sdv){ const k = DRV[g.id], now = Date.now(), num = (rx, x) => { const m = rx.exec(x || ""); return m ? +m[1] : null; }, yd = num(/(-?\d+) yards?/, sdv.desc), n = num(/(\d+) plays?/, sdv.desc), ok = v => v != null && v > 0 && v < 100;
+      const same = !!k && k.side === fs && !(n != null && k.n != null && n < k.n);   /* the drive remembered: this side's, its count not gone down */
+      /* where it began: ESPN's start when it has one (a drive's start reads 0 for a while after a kickoff or a turnover), else the one
+         remembered, else the ball less the drive's yards */
+      const x0 = ok(sdv.x0) ? sdv.x0 : same && ok(k.x0) ? k.x0 : yd != null ? Math.max(1, Math.min(99, s.yl - yd * dirY)) : null, fit = yd != null && x0 != null && yd === (s.yl - x0) * dirY;
+      const take = () => { DRV[g.id] = { side: fs, lp: s.lp, desc: sdv.desc, n, x0, next: "", t: 0 }; };
+      if (!same || k.lp !== s.lp || k.desc === sdv.desc || fit) take();
+      else { if (k.next !== sdv.desc){ k.next = sdv.desc; k.t = now; setTimeout(() => redrawGc(g), 12100); }   /* the wait ends on its own: a running clock no longer redraws the card */
+        if (now - k.t >= 12000) take(); else if (ok(sdv.x0)) k.x0 = sdv.x0; }
+      own = DRV[g.id]; }
+    else if (cur && side && cur.team === g[side].ab) own = cur;
+    r.appendChild(p); if (own && own.desc){ const t = own.desc.replace(" yards", " yds"); r.appendChild(ticked(el("span", "g-m", t), g.id, "desc", t)); } one.appendChild(r);
+    {
+      /* the field stays while the game is live; the ball, the trail and the line to gain are on it while a side has the ball or has just
+         scored. Between a score and the kickoff, and at the half, the whole strip used to leave and come back, moving the card under it */
+      const on = s.yl != null && !!fs, pos = yl => 10 + Math.max(0, Math.min(100, yl)) * 0.8;
+      const tr = el("div", "g-tr"), tk = el("div", "g-tk" + (on ? (home ? " g-rt" : " g-lt") : ""));
       const cap = (cls, t, c) => { const e = el("i", "g-cap " + cls + (t.ab.length > 4 ? " g-long" : ""), t.ab); e.style.background = c; e.style.color = lum(c) > 0.45 ? "#111" : "#fff"; return e; };   /* an end zone: its team's color and name, the plate's ink */
       tk.appendChild(cap("g-capL", g.home, ch)); tk.appendChild(cap("g-capR", g.away, ca));
-      if (st.rz || s.rz){ const z = el("i", "g-rzz"); z.style.left = (home ? 74 : 10) + "%"; tk.appendChild(z); }   /* in the red zone: the 20 yards before the end zone being attacked */
+      const red = on && !!(st.rz || s.rz || td);
+      if (red){ const z = el("i", "g-rzz"); z.style.left = (home ? 74 : 10) + "%"; tk.appendChild(ticked(z, g.id, "rz", fs)); } else ticked(el("i"), g.id, "rz", "");   /* in the red zone: the 20 yards before the end zone being attacked */
       for (let y = 10; y < 100; y += 10){ const k = el("i", "g-tick" + (y === 50 ? " g-mid" : "")); k.style.left = pos(y) + "%"; tk.appendChild(k); }
-      if (own && own.x0 != null && !kick){ const ds = pos(own.x0), dv = el("i", "g-dv"); dv.style.left = Math.min(ds, ball) + "%"; dv.style.width = Math.abs(ball - ds) + "%"; dv.style.background = shown; tk.appendChild(dv); }
-      if (ltg != null){ const l = el("i", "g-ltg"); l.style.left = ltg + "%"; tk.appendChild(l); }
-      if (!kick && toGo >= 8){ const a = el("i", "g-dir"); a.style.left = ball + "%"; a.innerHTML = GC_DIR; tk.appendChild(a); }   /* the way the offense is going; inside the 8 it would run over the end zone's name */
-      const fb = el("i", "g-fb"); fb.style.left = ball + "%"; fb.innerHTML = GC_BALL; tk.appendChild(fb);
+      if (on){
+        const m = dd.match(/&\s*(\d+)/), goal = /goal/i.test(dd), dist = goal ? null : m ? +m[1] : null, col = home ? ch : ca;
+        const ball = td ? (home ? 95 : 5) : pos(s.yl), ltg = td ? null : goal ? pos(home ? 100 : 0) : dist != null ? pos(s.yl + dirY * dist) : null;
+        const ground = hex6(getComputedStyle(document.documentElement).getPropertyValue("--card")) || "#182130";
+        const shown = contrast(col, ground) >= 2.2 ? col : mixHex(col, lum(ground) < 0.2 ? "#ffffff" : "#000000", 0.45);   /* a team color the card swallows (Iowa's black on the dark card): pulled toward the ink */
+        const toGo = home ? 100 - s.yl : s.yl;   /* the yards to the end zone being attacked */
+        const ds = own && own.x0 != null && !kick ? pos(own.x0) : null, end = td ? pos(home ? 100 : 0) : ball;   /* a touchdown's trail stops at the goal line */
+        const mv = stripMove(g.id, fs, { ball, ltg, dv: ds == null ? null : [Math.min(ds, end), Math.abs(end - ds)] });
+        if (ds != null){ const dv = el("i", "g-dv"); dv.style.left = Math.min(ds, end) + "%"; dv.style.width = Math.abs(end - ds) + "%"; dv.style.background = shown; tk.appendChild(slid(dv, mv.dv)); }
+        if (ltg != null){ const l = el("i", "g-ltg"); l.style.left = ltg + "%"; tk.appendChild(slid(l, mv.ltg)); }
+        if (!kick && !td && toGo >= 8){ const a = el("i", "g-dir"); a.style.left = ball + "%"; a.innerHTML = GC_DIR; tk.appendChild(slid(a, mv.ball)); }   /* the way the offense is going; inside the 8 it would run over the end zone's name */
+        const fb = el("i", "g-fb"); fb.style.left = ball + "%"; fb.innerHTML = GC_BALL; tk.appendChild(slid(fb, mv.ball));
+      }
       tr.appendChild(tk); one.appendChild(tr);
     }
+    /* the last play's words from the same scoreboard answer as the ball; through a timeout or a quarter's end the last real play's stay (the
+       summary's, on a card opened in the break) */
+    const real = s.last && !/timeout|warning|end of|end period/i.test(s.lt || "") ? s.last : ""; if (real) LASTP[g.id] = real;
     const latest = d && d.plays.find(p => !/timeout|warning|end of|end period/i.test(p.type));
-    const txt = ((latest && latest.text) || s.last || "").replace(/^\(\d+:\d+(?:\s*-\s*[^)]*)?\)\s*/, "").replace(/\s*\([^()]*\)\.?$/, "");   /* the clock prefix and the tacklers off (the old trim took the whole text, which starts with a parenthesis) */
-    if (txt) one.appendChild(el("div", "g-last", txt));
+    const txt = (real || LASTP[g.id] || (latest && latest.text) || s.last || "").replace(/^\(\d+:\d+(?:\s*-\s*[^)]*)?\)\s*/, "").replace(/\s*\(#[^()]*\)/g, "").replace(/\s*\([^()]*\)\.?$/, "").replace(/\s*\([^()]*$/, "");   /* the clock prefix and the tacklers off: mid-sentence too ("to the IOWA18 (#23 L.Van Kekerix), 1ST DOWN"), and a list cut short */
+    if (txt) one.appendChild(ticked(el("div", "g-last", txt), g.id, "last", txt));
     return one;
   }
   function gcBlock(g){
@@ -1912,7 +1989,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     TB.forEach(([k, lab]) => { const b = el("button", null, lab); b.type = "button"; b.setAttribute("aria-pressed", String(open === k));
       b.addEventListener("click", e => { e.stopPropagation(); S.gct = S.gct === k ? "" : k; if (S.gct) tally("tab-" + k, "Gamecast tab: " + lab); remember(); redrawGc(g); }); tabs.appendChild(b); });
     wrap.appendChild(el("div", "xrule")); wrap.appendChild(tabs);
-    if (!open) return wrap;
+    if (!open){ if (!c) pollGc(true); return wrap; }   /* with no tab open the summary waited for the gamecast's next 10-second turn (1/1/2027) */
     if (open === "lines"){ wrap.appendChild(xLines(g) || el("div", "g-none", "No line for this game.")); return wrap; }
     if (!c){ wrap.appendChild(el("div", "g-none", "Loading…")); pollGc(true); return wrap; }
     if (!d){ wrap.appendChild(el("div", "g-none", "ESPN's game summary isn't reachable right now.")); return wrap; }
@@ -3874,7 +3951,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       if (xr) grow(xr, same ? oldH : 0);
       if (oldX && !same){ const row = [...wrap.querySelectorAll(".trow")].find(t => t.dataset.net === oldNet); if (row) ghost(oldX, row, null); } }
     if (S.view === "cards" && S.open && S.open !== wrap.dataset.open){ const c = wrap.querySelector('.bug[data-id="' + S.open + '"]'); if (c){ c.classList.add("open"); c.scrollIntoView({ block: "center" }); } }
-    wrap.dataset.open = S.open;
+    wrap.dataset.open = S.open; if (!S.open) mvOpen = "";   /* a card closed: opened again, nothing slides in from where it was left */
     if (wrap._trim) wrap._trim();
     FLASH.clear();
     refreshPanel(); refreshConfs(); refreshTeams(); refreshMarket(); refreshWx(); refreshViews();
@@ -3968,6 +4045,8 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     for (const side of ["away", "home"]){ const v = parseInt(String((((ml[side] || {}).close || {}).odds) == null ? "" : ml[side].close.odds).replace("+", ""), 10); if (isNaN(v)) return null; out.push(v); }
     return out;
   }
+  /* the last play's drive as the scoreboard gives it: its count, where it began (yards from the home goal line) and how it ended if it has (1/1/2027) */
+  const sitDrive = lp => { const d = lp && lp.drive; return d ? { desc: d.description || "", x0: d.start && d.start.yardLine != null ? +d.start.yardLine : null, res: d.result || "" } : null; };
   function fromEspn(e, league){
     const c = (e.competitions || [])[0] || {}; const sides = {}; (c.competitors || []).forEach(x => sides[x.homeAway] = x);
     if (!sides.home || !sides.away) return null;
@@ -3987,7 +4066,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       venue: [adr.city, adr.state || adr.country].filter(Boolean).join(", "), carriers, tv: !!tvn.length,
       spread: odds.spread == null ? null : odds.spread, ou: odds.overUnder == null ? null : odds.overUnder,
       provider: ((odds.provider || {}).name || "").replace("Draft Kings", "DraftKings"), state: typ.state, detail: typ.shortDetail, period: st.period, clock: st.displayClock,
-      sit: sit ? { poss: sit.possession, dd: sit.shortDownDistanceText, at: sit.possessionText, yl: sit.yardLine, rz: !!sit.isRedZone, ht: sit.homeTimeouts, at_: sit.awayTimeouts, last: ((sit.lastPlay || {}).text || "").slice(0, 140), lt: (((sit.lastPlay || {}).type || {}).text || ""), lteam: String((((sit.lastPlay || {}).team) || {}).id || ""), dist: sit.distance == null ? null : +sit.distance, steam: String((((sit.lastPlay || {}).start || {}).team || {}).id || "") } : null,
+      sit: sit ? { poss: sit.possession, dd: sit.shortDownDistanceText, at: sit.possessionText, yl: sit.yardLine, rz: !!sit.isRedZone, ht: sit.homeTimeouts, at_: sit.awayTimeouts, last: ((sit.lastPlay || {}).text || "").slice(0, 220), lt: (((sit.lastPlay || {}).type || {}).text || ""), lteam: String((((sit.lastPlay || {}).team) || {}).id || ""), dist: sit.distance == null ? null : +sit.distance, steam: String((((sit.lastPlay || {}).start || {}).team || {}).id || ""), lp: String((sit.lastPlay || {}).id || ""), eteam: String((((sit.lastPlay || {}).end || {}).team || {}).id || ""), drv: sitDrive(sit.lastPlay) } : null,
       week: (e.week || {}).number };
     const wx = espnWeather(e.weather); if (wx) out.wx = wx;
     if (v.indoor) out.dome = true;
@@ -4057,9 +4136,10 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       const feeds = lg === "cfb" ? [API.cfb("80")].concat(gs.some(g => !fbs.has(g.home.conf) && !fbs.has(g.away.conf)) ? [API.cfb("81")] : []) : [API.nfl()];
       for (const d of [...dates].sort()) for (const u of feeds){ const r = await fetch(u.replace("{d}", d.replace(/-/g, "")), { cache: "no-store" }); if (!r.ok) throw new Error(r.status);
         ((await r.json()).events || []).forEach(e => { const g = fromEspn(e, lg); if (g && !seen.has(g.id)) seen.set(g.id, g); }); }
+      if (oneFresh(lg)) seen.delete(oneId);
       const mx = bothOn(), mg = feedMerge(weekGames(lg), seen, lg, mx && !!xLast && Date.now() - xLast < 180000, mx ? keepStore() : {});
       if (mg.changed){ if (S.wk[lg]) WEEKS.base[lg].games = mg.list; else { GAMES[lg] = mg.list; recount(lg); } pollProps(); if (!mx) drawSlips(); }
-      if (mx){ xLast = Date.now(); pollStamp = nowText(); keepSave(lg); if (mg.changed) render(); else footer(); if (xOdds && !oddsBusy){ xOdds = false; oddsAt = 0; } pollOdds(false); }   /* those games are on the board: drawn, stamped and priced like its own (11/26) */
+      if (mx){ xLast = Date.now(); pollStamp = nowText(); keepSave(lg); if (mg.changed || oneLag){ oneLag = false; render(); } else footer(); if (xOdds && !oddsBusy){ xOdds = false; oddsAt = 0; } pollOdds(false); }   /* those games are on the board: drawn, stamped and priced like its own (11/26) */
     } catch (e) {} finally { xpollBusy = false; xpollAt = started + (xBoard().some(xNear) ? 15000 : xSoon() ? 30000 : 60000); }
   }
   /* another sport's legs (11/27): its scoreboard for each leg's day. Once on a load (the leg draws from what it kept until then), every
@@ -4104,16 +4184,54 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     try {
       const seen = new Map();
       for (const u of urls){ const r = await fetch(u, { cache: "no-store" }); if (!r.ok) throw new Error(r.status); const j = await r.json(); calFrom(j, lg); (j.events || []).forEach(e => { const g = fromEspn(e, lg); if (g && !seen.has(g.id)) seen.set(g.id, g); }); }
+      if (oneFresh(lg)) seen.delete(oneId);   /* the open live card has its own, fresher feed (1/1/2027) */
       const asItHappens = lastPoll && Date.now() - lastPoll < 180000, stored = keepStore();   /* the previous poll landed within three minutes */
       const mg = feedMerge(GAMES[lg], seen, lg, asItHappens, stored); let changed = mg.changed; GAMES[lg] = mg.list;
       pollFails = 0; pollStamp = nowText(); lastPoll = Date.now(); keepSave(lg);
       if (changed){ const before = [...PRESENT[lg].keys()].sort().join("|"); recount(lg); if ([...PRESENT[lg].keys()].sort().join("|") !== before) builtFor = ""; }   /* a new channel gets its chip */
-      if (changed) render(); else footer();
+      if (changed || oneLag){ oneLag = false; render(); } else footer();   /* oneLag: the open card's clock has run ahead of the rest of the board */
       pollOdds(false);   /* the card shows the live line with the button off too (11/2) */
       pollProps();   /* and the slips' player props (11/8) */
     } catch (e) { pollFails++; footer(); }
     finally { pollBusy = false; pollAt = started + pollEvery(); }
   }
+  /* the open card's own feed (Phil, 1/1/2027: "everything should move and update together"): ESPN's one-game scoreboard for a live game
+     whose card is open, every 3 seconds. Measured that afternoon on Iowa at Notre Dame it ran about 10 seconds ahead of the day's
+     scoreboard and 12 ahead of the summary; it is 2 KB (cached a second at ESPN's edge) and one answer has the clock, the score, the
+     down, the spot, the last play and that play's drive, so the card's pieces are of one moment. While it answers, the day's scoreboard
+     leaves that game alone (an older copy would walk the ball back). Not while a finger is on the win-probability line. */
+  const ONE = (league, id) => "https://site.api.espn.com/apis/site/v2/sports/football/" + (league === "nfl" ? "nfl" : "college-football") + "/scoreboard/" + id;
+  let oneBusy = false, oneId = "", oneLg = "", oneOk = 0, oneLag = false;   /* oneOk: when that feed last answered; oneLag: its clock was set in place, so the rest of the board is a turn behind */
+  const oneFresh = lg => !!oneId && oneLg === lg && Date.now() - oneOk < 20000;   /* for 20 seconds after its last answer (the card open, or just closed): the day's copy of that game is the older one */
+  const oneGame = () => { if (!S.open || awayWeek()) return null; const g = (GAMES[S.league] || []).find(x => x.id === S.open) || (bothOn() ? farGames(S.day).find(x => x.id === S.open) : null); return g && g.state === "in" && !g.ghost && !isX(g.league) ? g : null; };
+  /* a turn on which only the clock moved, as most are while it runs: its text is set in place, on the open card and on the game's bar,
+     and the board is left standing (rebuilt every 3 seconds it would cut a scroll or a tap short on a phone). The day's next turn
+     redraws the rest (oneLag) */
+  const oneBare = g => JSON.stringify(Object.assign({}, g, { clock: "", detail: "" })), stBare = st => JSON.stringify(Object.assign({}, st, { big: "" }));
+  function oneTick(old, g){
+    if (!old || !g || oneBare(old) !== oneBare(g)) return false;
+    const a = status(old), b = status(g), xc = document.querySelector(".xrow:not(.mghost) .xst .xclk");
+    if (stBare(a) !== stBare(b) || !xc || xc.textContent !== a.big) return false;
+    xc.textContent = b.big;
+    document.querySelectorAll(".gbar.open .st .big").forEach(e => { const t = e.firstChild; if (t && t.nodeType === 3 && t.nodeValue === a.big) t.nodeValue = b.big; });
+    const lb = document.querySelector(".xrow:not(.mghost) .g-one .g-p b"); if (lb && lb.textContent === a.big) lb.textContent = b.big;   /* the strip's own line says the clock when nobody has the ball */
+    return true;
+  }
+  async function pollOne(){
+    if (document.hidden || oneBusy || gcDrag) return; const g0 = oneGame(); if (!g0) return;
+    const lg = g0.league || S.league, ac = new AbortController(), late = setTimeout(() => ac.abort(), 6000); oneBusy = true;   /* an answer 6 seconds on its way is given up: it would be an old one */
+    try {
+      const r = await fetch(ONE(lg, g0.id), { cache: "no-store", signal: ac.signal }); if (!r.ok) throw new Error(r.status);
+      const n = fromEspn(await r.json(), lg); if (!n || n.id !== g0.id || S.open !== g0.id || gcDrag) return;
+      const far = lg !== S.league, list = far ? weekGames(lg) : GAMES[lg], old = list.find(x => x.id === n.id), mg = feedMerge(list, new Map([[n.id, n]]), lg, oneId === n.id && Date.now() - oneOk < 180000, keepStore());
+      oneId = n.id; oneLg = lg; oneOk = Date.now();
+      if (!mg.changed) return;
+      if (far && S.wk[lg]) WEEKS.base[lg].games = mg.list; else GAMES[lg] = mg.list;
+      pollStamp = nowText();
+      if (oneTick(old, mg.list.find(x => x.id === n.id))) oneLag = true; else { oneLag = false; keepSave(lg); render(); }
+    } catch (e) {} finally { clearTimeout(late); oneBusy = false; }
+  }
+  setInterval(pollOne, 3000);
   /* the schedule: a 5-second tick polls when one is due, and right away when the view needs a different set of feeds (another day,
      a filter that brings FCS games on screen) */
   setTimeout(() => pollS(), 0);   /* another sport's legs: their games on a load (11/27) */
@@ -4241,7 +4359,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     document.getElementById("src").textContent = "Lines " + (SLATE.lines || "unavailable") + ", pulled " + SLATE.pulled + "; a started game's card shows DraftKings' in-game line beside the close" + (S.odds ? ", and its bar carries the in-game numbers" : "") + (oddsStamp ? "; live odds as of " + oddsStamp + " (ESPN refreshes them every few minutes)" : "; live odds refresh with the scores") + ". Lines move, check before betting.";
     fnotes.textContent = "";
     fnotes.appendChild(el("div", null, "Schedule and TV from ESPN (a college game ESPN posts with no network takes it from CBS Sports' schedule). Timeline: visitor on top, the bug stays at the left edge of a game as you scroll; a bar ends when the next game starts on that channel, streaming rows stack simultaneous games. " +
-      "Tap a game to open its card: the scoreboard in the team colors with the quarters and timeouts, the clock and the situation, the drive on a field strip (each end zone named in its team's color, the gold line the first down, the pointer on the ball the way the offense is going, the trail the drive so far) with the latest play, the lines (live beside close), then tabs for the box score, the plays, the drives, the scoring and ESPN's win probability (drag along the line to see each play; the card keeps the tab you leave open, tap it again to close it; Compact card under More puts the lines behind a Lines tab); tap the scoreboard for ESPN's gamecast, tap a channel logo to open that network. Live games show possession (ball), down and distance, red for the red zone; " +
+      "Tap a game to open its card: the scoreboard in the team colors with the quarters and timeouts, the clock and the situation, the drive on a field strip (each end zone named in its team's color, the gold line the first down, the pointer on the ball the way the offense is going, the trail the drive so far) with the latest play, the lines (live beside close), then tabs for the box score, the plays, the drives, the scoring and ESPN's win probability (drag along the line to see each play; the card keeps the tab you leave open, tap it again to close it; Compact card under More puts the lines behind a Lines tab); tap the scoreboard for ESPN's gamecast, tap a channel logo to open that network. While a live game's card is open it follows that game's own feed every 3 seconds, so the clock, the down, the ball and the play change together. Live games show possession (ball), down and distance, red for the red zone; " +
       "a live bar carries its numbers in the bug after the clock: the spread over the total, and in ML or Both each team's price in its half; the closing numbers, or with Live odds on (the default) DraftKings' in-game ones (faded = the close, when the book has pulled its live number), the close then at the far right where there's room; the open card shows the in-game line beside the close either way. On a live bar short of room the weather gives way first, then the prices, then the line. Finals go grey with faint stripes, the winner's half keeping its color and an arrow by the winning score. Package sets which channels count as yours; everything else, plus games with no broadcast, sits greyed at the bottom. " +
       "On now keeps just the games in progress. Teams (under More) stars your teams (gold frame) and can limit the board to them. " +
       "Game-day changes: a game moved to another channel gets a gold FROM note in its new row and leaves a dashed ghost in the old one up to the move; a start pushed by weather gets WAS; a game still going past its window says RUNNING LONG and the next game on that channel stacks under it; the strip above the board lists them all (ESPN's feed reports its own networks' moves within minutes; FOX and CBS shuffles show up there less reliably, and look-ins never do). " +
