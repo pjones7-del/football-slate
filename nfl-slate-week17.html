@@ -741,6 +741,24 @@
   .g-res{font-weight:700;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border-radius:999px;background:rgba(128,128,128,.18);color:var(--muted);white-space:nowrap}
   .g-res.g-sc{background:var(--accent);color:var(--accent-ink)}.g-res.g-live{background:transparent;border:1px solid var(--accent);color:var(--accent)}
   .g-dr .g-d{color:var(--muted);font-weight:600;font-size:12px;margin-left:auto;white-space:nowrap}
+  /* the Drives and Plays tabs carry the gamecast's chips (Phil's pick of 1/1/2027): a list scrolls in its own box; a drive opens to its
+     field and chips; a play's row is shaded in its side's color, a turnover's red */
+  .g-list.g-scroll{max-height:273px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}   /* the room the five plays took; tabFit sets it from the rows */
+  .g-dr .g-d{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .g-dr.g-tap{cursor:pointer}.g-dr .g-car{flex:none;width:10px;text-align:center;color:var(--muted);font-size:11px}
+  .g-dopen{display:flex;flex-direction:column;gap:7px;padding:1px 0 10px}
+  .g-dopen .g-tr{padding:12px 0 2px}   /* room above the field for a play's arc */
+  .g-dopen .g-chips{flex-wrap:wrap;row-gap:8px;overflow:visible;margin:0;min-height:0;padding:0}
+  .g-dopen .g-chip::after{inset:-4px 0}
+  .g-dopen .g-pl{margin:0}
+  .g-tk .g-end{top:50%;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);background:var(--ink);z-index:2}
+  .g-pl{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:8px;align-items:start;margin:3px 0 0;padding:6px 8px 6px 7px;border-radius:6px;border-left:3px solid var(--tc,var(--muted));background:color-mix(in oklab,var(--tc,var(--muted)) 17%,transparent);cursor:pointer}
+  .g-pl.g-bad{--tc:var(--live);background:color-mix(in oklab,var(--live) 26%,transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--live) 55%,transparent)}   /* a turnover: red, and ringed, so it shows on a red side's drive too */
+  .g-pl > .g-chip{justify-self:start;cursor:inherit}.g-pl > .g-chip::after{content:none}
+  .g-pl .g-t{display:flex;gap:8px;align-items:baseline;font-size:13px}.g-pl .g-t b{font-weight:700;white-space:nowrap}.g-pl .g-t span{color:var(--muted);font-weight:600;font-size:12px;white-space:nowrap}
+  .g-pl .g-x{font-family:var(--body);font-size:12.5px;line-height:1.3;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .g-pl.g-wide .g-x{white-space:normal;overflow:visible;color:var(--ink)}
+  .g-list > .g-pl + .g-dr{border-top-color:var(--line2)}
   .g-sp .g-k{font-weight:700;flex:none}.g-sp .g-d{color:var(--muted);font-weight:600;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.g-sp .g-s{font-weight:700;font-variant-numeric:tabular-nums;flex:none}
   .g-box{display:flex;flex-direction:column}.g-box .g-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;padding:3px 0;border-top:1px solid var(--line);font-size:13px;align-items:baseline}
   .g-box .g-row:first-child{border-top:0;padding-top:0}.g-box .g-hd span{font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--muted)}.g-box .g-hd span:last-child{text-align:right}
@@ -1886,7 +1904,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   const GCD = {};   /* id -> { at, d } the parsed summary */
   let gcBusy = false, gcSel = -1, gcSelGame = "";   /* gcSel: the win-probability point under the finger, -1 for the latest */
   const gcPlay = (p, team) => { const st = p.start || {}, en = p.end || {}; return { id: p.id, y0: st.yardLine == null ? null : +st.yardLine, y1: en.yardLine == null ? null : +en.yardLine, dist: st.distance == null ? null : +st.distance, st: String((st.team || {}).id || ""), et: String((en.team || {}).id || ""), q: (p.period || {}).number, clock: (p.clock || {}).displayValue || "", dd: st.downDistanceText || st.shortDownDistanceText || "", type: ((p.type || {}).text) || "",
-    yds: p.statYardage == null ? null : +p.statYardage, text: (p.text || "").trim(), score: !!p.scoringPlay, team, as: p.awayScore, hs: p.homeScore }; };
+    yds: p.statYardage == null ? null : +p.statYardage, text: (p.text || "").trim(), score: !!p.scoringPlay, tov: !!p.isTurnover, team, as: p.awayScore, hs: p.homeScore }; };
   /* where a drive's first snap was: the summary's own start can read "ND 0" for a minute after a turnover (1/1/2027) */
   const snap0 = dr => { const p = (dr.plays || []).find(p => !/kickoff|punt|timeout|end of|end period/i.test(((p.type || {}).text) || "") && p.start && p.start.yardLine != null), y = (dr.start || {}).yardLine; return p ? +p.start.yardLine : y > 0 && y < 100 ? y : null; };
   function parseSummary(j){
@@ -2155,6 +2173,100 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     else if (txt){ const e = ticked(el("div", "g-last g-tap" + (gcWide ? " g-wide" : ""), txt), g.id, "last", txt); e.title = "Tap to read all of it."; e.addEventListener("click", ev => { ev.stopPropagation(); gcWide = !gcWide; redrawGc(g); }); one.appendChild(e); }
     return one;
   }
+  /* ---- the Drives and Plays tabs carry the gamecast's chips (Phil, 1/1/2027, picking from three mocks: "Lets go with how it is now but
+     when you tap a drive it opens into option 2 for that drive. When you tap a chip it should do the animation for that play and open
+     the description for it from option 3. Plays list looks perfect. Can you make sure it's scrollable so you can see as many as you
+     want?"; and: "can the list of plays be shaded the color of the team who had possession, and then maybe a reddish shade for a
+     turnover play?") ----
+     Each list scrolls in its own box and has its state by game and tab (TABY): its box and its place in it (top, bot), and what is
+     open: drive (the open drive), pick and pickT (its tapped chip and when: the play's animation runs from then), row (the Plays
+     tab's open row). A redraw keeps the place: through a tap, where it was from the top; through a new play, where it was from the
+     bottom, as the newest come in at the top. A list that has left the page (its tab or its card closed) forgets all of it: the
+     next one starts at the top with nothing open */
+  const TABY = {}; let tabAnchor = "";
+  const tabOf = key => TABY[key] || (TABY[key] = { box: null, top: 0, bot: 0, drive: "", pick: "", pickT: 0, row: "" });
+  const tabGone = typeof ResizeObserver === "function" ? new ResizeObserver(es => es.forEach(e => { const b = e.target; if (b.isConnected) return; tabGone.unobserve(b); Object.keys(TABY).forEach(k => { if (TABY[k].box === b) delete TABY[k]; }); })) : null;
+  const keepScroll = (box, key) => { const me = tabOf(key), was = me.box ? { top: me.top, bot: me.bot } : null, how = tabAnchor; box.classList.add("g-scroll");
+    if (tabGone){ if (me.box) tabGone.unobserve(me.box); tabGone.observe(box); }
+    me.box = box; box.addEventListener("scroll", () => { if (me.box === box){ me.top = box.scrollTop; me.bot = box.scrollHeight - box.scrollTop; } }, { passive: true });
+    requestAnimationFrame(() => { if (!box.isConnected || me.box !== box) return;
+      tabFit(box);
+      if (was) box.scrollTop = how === "top" || was.top < 4 ? was.top : Math.max(0, box.scrollHeight - was.bot);
+      if (how === "top"){ const o = box.querySelector(".g-dopen, .g-pl.g-wide");   /* what a tap opened: all of it in the box when it fits, its own row never pushed off the top */
+        if (o){ const bb = box.getBoundingClientRect(), ob = o.getBoundingClientRect(), hd = o.classList.contains("g-dopen") && o.previousElementSibling ? o.previousElementSibling.getBoundingClientRect() : ob;
+          if (hd.top < bb.top) box.scrollTop -= bb.top - hd.top; else if (ob.bottom > bb.bottom) box.scrollTop += Math.min(ob.bottom - bb.bottom, hd.top - bb.top); } }
+      me.top = box.scrollTop; me.bot = box.scrollHeight - box.scrollTop; });
+    return box; };
+  const tabTap = g => { tabAnchor = "top"; redrawGc(g); tabAnchor = ""; };
+  /* the room a list takes is the room it took before it scrolled (Phil, 1/1/2027: "The space on the screen should be the same just
+     scrollable"): eight drives' rows; for the plays a drive's heading, five plays and the top of the next (the five plays with their
+     words whole ran 225 to 306px on his phone, this is 273). A drive that is open adds its own height, so the eight rows stay */
+  const tabFit = box => { const h = e => e.getBoundingClientRect().height, dr = [...box.querySelectorAll(":scope > .g-dr")], o = box.querySelector(":scope > .g-dopen"), pl = box.querySelector(":scope > .g-pl:not(.g-wide)");
+    if (pl) box.style.maxHeight = box.querySelectorAll(":scope > .g-pl").length > 5 && dr.length ? (h(dr[0]) + 5 * (h(pl) + (parseFloat(getComputedStyle(pl).marginTop) || 0)) + 12) + "px" : "none";
+    else box.style.maxHeight = dr.length > 8 ? (dr.slice(0, 8).reduce((a, e) => a + h(e), 0) + (o ? h(o) : 0)) + "px" : "none"; };
+  /* a team color the card swallows (Iowa's black on the dark card) is pulled toward the ink, by the meter's own rule */
+  const shownCol = c => { const ground = hex6(getComputedStyle(document.documentElement).getPropertyValue("--card")) || "#182130"; return contrast(c, ground) >= 2.2 ? c : mixHex(c, lum(ground) < 0.2 ? "#ffffff" : "#000000", 0.45); };
+  const rowCols = g => { const [ca, ch] = colors(g); return { [g.away.ab]: shownCol(ca), [g.home.ab]: shownCol(ch) }; };
+  const tabChip = (g, p) => { const c = chipOf(g, p); if (c){ c.tov = !!p.tov; c.type = p.type || ""; } return c; };
+  const chipCls = c => "g-chip g-k-" + c.k + (c.y < 0 && /^(run|pass|sack)$/.test(c.k) ? " g-dn" : "") + (c.fd ? " g-fd" : "");
+  const driveRow = (g, dr, caret) => { const r = el("div", "g-dr"), tm = el("span", "g-tm", dr.team); tm.style.background = dr.team === g.home.ab ? colors(g)[1] : colors(g)[0]; r.appendChild(tm);
+    r.appendChild(el("span", "g-res" + (dr.current ? " g-live" : dr.score ? " g-sc" : ""), dr.current ? "now" : dr.res)); r.appendChild(el("span", "g-d", dr.desc + (dr.q ? " \u00b7 Q" + dr.q + " " + dr.clock : "")));
+    if (caret) r.appendChild(el("span", "g-car", caret)); return r; };
+  /* a play's row: its chip, the down and distance, the clock, ESPN's words (on one line, or whole); shaded in its side's color, a turnover red */
+  const playLine = (c, col, wide) => { const bad = c.k === "int" || c.k === "fum" || c.tov, r = el("div", "g-pl" + (bad ? " g-bad" : "") + (wide ? " g-wide" : "")), b = el("div"), t = el("div", "g-t");
+    if (!bad && col) r.style.setProperty("--tc", col);
+    r.appendChild(el("span", chipCls(c), chipText(c))); t.appendChild(el("b", null, c.dd || c.type || KINDW[c.k] || "Play")); if (c.clock) t.appendChild(el("span", null, (c.q ? "Q" + c.q + " " : "") + c.clock)); b.appendChild(t);
+    b.appendChild(el("div", "g-x", (c.text || "").replace(/^\(\d+:\d+(?:\s*-\s*[^)]*)?\)\s*/, ""))); r.appendChild(b); return r; };
+  function playsTab(g, d){
+    const key = g.id + ":plays", T = tabOf(key), list = el("div", "g-list"), tc = rowCols(g); let n = 0;
+    d.drives.slice().reverse().forEach(dr => { const cs = dr.plays.map(p => tabChip(g, p)).filter(Boolean); if (!cs.length) return; list.appendChild(driveRow(g, dr));
+      cs.reverse().forEach(c => { n++; const on = T.row === c.id, r = playLine(c, tc[dr.team], on); if (!on) r.title = "Tap to read all of it."; r.addEventListener("click", e => { e.stopPropagation(); T.row = on ? "" : c.id; tabTap(g); }); list.appendChild(r); }); });
+    if (!n) list.appendChild(el("div", "g-none", "No plays yet."));
+    return keepScroll(list, key);
+  }
+  function drivesTab(g, d){
+    const key = g.id + ":drives", T = tabOf(key), list = el("div", "g-list"); if (!d.drives.length) list.appendChild(el("div", "g-none", "No drives yet."));
+    d.drives.map((dr, i) => [dr, dr.id || "n" + i]).reverse().forEach(([dr, id]) => { const open = T.drive === id, r = driveRow(g, dr, open ? "\u25be" : "\u25b8"); r.classList.add("g-tap"); r.setAttribute("role", "button"); r.tabIndex = 0; r.setAttribute("aria-expanded", String(open)); if (!open) r.title = "Tap for the drive, play by play.";
+      const tap = e => { e.stopPropagation(); T.drive = open ? "" : id; T.pick = ""; if (T.drive) tally("drive", "Drive opened"); tabTap(g); }; r.addEventListener("click", tap); r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); tap(e); } });
+      list.appendChild(r); if (open) list.appendChild(driveOpen(g, dr, T)); });
+    return keepScroll(list, key);
+  }
+  /* the open drive: a field with its trail (where it began to where it ended) and its plays as chips; a chip tapped plays its play on
+     the field and opens its row */
+  function driveOpen(g, dr, T){
+    const box = el("div", "g-dopen"), home = dr.team === g.home.ab, [ca, ch] = colors(g), pos = yl => 10 + Math.max(0, Math.min(100, yl)) * 0.8, now = Date.now();
+    const cs = dr.plays.map(p => tabChip(g, p)).filter(Boolean), sel = T.pick ? cs.find(c => c.id === T.pick) : null, last = cs[cs.length - 1]; if (T.pick && !sel) T.pick = "";
+    if (!cs.length){ box.appendChild(el("div", "g-none", "No plays on this drive.")); return box; }
+    const tr = el("div", "g-tr"), tk = el("div", "g-tk"), cap = (cls, t, c) => { const e = el("i", "g-cap " + cls + (t.ab.length > 4 ? " g-long" : ""), t.ab); e.style.background = c; e.style.color = lum(c) > 0.45 ? "#111" : "#fff"; return e; };
+    tk.appendChild(cap("g-capL", g.home, ch)); tk.appendChild(cap("g-capR", g.away, ca));
+    for (let y = 10; y < 100; y += 10){ const k = el("i", "g-tick" + (y === 50 ? " g-mid" : "")); k.style.left = pos(y) + "%"; tk.appendChild(k); }
+    const endOf = c => c.k === "td" ? (home ? 100 : 0) : /^(fg|fgx|punt|int|fum)$/.test(c.k) || c.y1 == null ? c.y0 : c.y1;   /* a kick or a turnover ends the drive where it was snapped */
+    const a0 = dr.x0 != null ? dr.x0 : cs[0].y0, b0 = endOf(last);
+    if (a0 != null && b0 != null){ const dv = el("i", "g-dv"); dv.style.left = Math.min(pos(a0), pos(b0)) + "%"; dv.style.width = Math.abs(pos(b0) - pos(a0)) + "%"; dv.style.background = shownCol(home ? ch : ca); tk.appendChild(dv); }
+    if (sel && sel.y0 != null) playOn(tk, sel, home, pos, now, T.pickT); else if (b0 != null){ const e = el("i", "g-end"); e.style.left = pos(b0) + "%"; tk.appendChild(e); }
+    tr.appendChild(tk); box.appendChild(tr);
+    const row = el("div", "g-chips"); row.setAttribute("role", "group"); row.setAttribute("aria-label", "This drive, play by play");
+    cs.forEach(c => { const on = !!sel && sel.id === c.id, b = el("button", chipCls(c) + (on ? " on" : ""), chipText(c)); b.type = "button"; b.setAttribute("aria-pressed", String(on)); b.title = (KINDW[c.k] || "Play") + (c.fd ? ", first down" : "") + ". Tap to see the play.";
+      b.addEventListener("click", e => { e.stopPropagation(); T.pick = on ? "" : c.id; T.pickT = Date.now(); if (T.pick) tally("chip-drive", "Drives tab play opened"); tabTap(g); }); row.appendChild(b); });
+    box.appendChild(row);
+    if (sel){ const r = playLine(sel, rowCols(g)[dr.team], true); r.addEventListener("click", e => { e.stopPropagation(); T.pick = ""; tabTap(g); }); box.appendChild(r); }
+    return box;
+  }
+  /* a tapped chip's play on its drive's field, from the tap (t0): its ground marked, and the ball from where the play began to where it
+     ended the way the live card draws it (fxDraw: a pass, a punt and a field goal fly, a sack shows its loss, an incompletion an arc
+     and an x). With Reduce Motion the ball is at the play's end and nothing moves */
+  function playOn(tk, c, home, pos, now, t0){
+    const a = pos(c.y0), kick = c.k === "fg" || c.k === "fgx", pass = c.k === "pass" || c.k === "int" || (c.k === "td" && /passing/i.test(c.type || ""));
+    const b = c.k === "td" || c.k === "fg" ? (home ? 95 : 5) : c.k === "fgx" ? pos(home ? 100 : 0) : c.k === "inc" || c.y1 == null ? a : pos(c.y1), yards = Math.abs(b - a) / 0.8, moved = Math.abs(b - a) > 0.05;
+    const fly = c.k === "punt" ? { h: 12, base: 1000, per: 6 } : pass && yards >= 2 ? { h: Math.round(Math.min(11, 4 + yards * 0.35)), base: 520, per: 15 } : null;   /* the live card's flights and times (flyOf, stripMove) */
+    const dur = kick ? 1000 : fly ? Math.round(Math.min(1600, fly.base + fly.per * yards)) : Math.round(Math.min(1100, 380 + 14 * yards));
+    { const sb = c.k === "td" ? pos(home ? 100 : 0) : /^(run|pass|sack)$/.test(c.k) && c.y1 != null ? pos(c.y1) : a, pt = Math.abs(sb - a) < 0.5, m = el("i", "g-selp" + (pt ? " g-pt" : "")); m.style.left = (pt ? a : Math.min(a, sb)) + "%"; if (!pt) m.style.width = Math.abs(sb - a) + "%"; tk.appendChild(m); }
+    fxDraw(tk, { t0, k: c.k, fly: !!fly && moved, moved, a, b, h: fly ? fly.h : 0, dur, dir: home ? 1 : -1, deep: /\bdeep\b/i.test(c.text || "") ? 22 : /\bshort\b/i.test(c.text || "") ? 7 : 12, kick }, now);
+    if (kick) return;   /* the kick's own ball flies and is gone */
+    const fb = el("i", "g-fb"); fb.style.left = b + "%"; fb.innerHTML = GC_BALL;
+    if (mvLive() && moved && now - t0 < dur){ fb.classList.add("g-mv"); fb.style.setProperty("--gf", a + "%"); fb.style.setProperty("--gd", dur + "ms"); fb.style.setProperty("--gl", (t0 - now) + "ms"); if (fly){ fb.classList.add("g-lin", "g-fly"); fb.style.setProperty("--gh", -fly.h + "px"); } }
+    tk.appendChild(fb);
+  }
   function gcBlock(g){
     const c = GCD[g.id], d = c && c.d, cur = d && d.cur, wrap = el("div", "g-cast");
     if (gcSelGame !== g.id){ gcSel = -1; gcSelGame = g.id; }   /* another game's card: the marker goes back to the latest play */
@@ -2170,20 +2282,9 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     if (open === "lines"){ wrap.appendChild(xLines(g) || el("div", "g-none", "No line for this game.")); return wrap; }
     if (!c){ wrap.appendChild(el("div", "g-none", "Loading…")); pollGc(true); return wrap; }
     if (!d){ wrap.appendChild(el("div", "g-none", "ESPN's game summary isn't reachable right now.")); return wrap; }
-    const ydsTxt = y => y == null ? "" : (y > 0 ? "+" + y : String(y));
-    if (S.gct === "plays"){
-      const list = el("div", "g-list"); if (!d.plays.length) list.appendChild(el("div", "g-none", "No plays yet."));
-      d.plays.slice(0, 5).forEach((p, i) => { const r = el("div", "g-gcp" + (i ? "" : " g-now") + (p.score ? " g-sc" : "")), top = el("div", "g-t");
-        top.appendChild(el("b", null, p.dd || p.type)); top.appendChild(el("span", null, (p.q ? "Q" + p.q + " " : "") + p.clock));
-        if (p.yds != null && !/penalty|timeout|end|warning|kickoff|punt|field goal|extra point/i.test(p.type)) top.appendChild(el("i", p.yds < 0 ? "g-neg" : p.yds > 0 ? "g-pos" : "", ydsTxt(p.yds) + " yds"));
-        r.appendChild(top); r.appendChild(el("div", "g-x", p.text)); list.appendChild(r); });
-      wrap.appendChild(list);
-    } else if (S.gct === "drives"){
-      const list = el("div", "g-list"); if (!d.drives.length) list.appendChild(el("div", "g-none", "No drives yet."));
-      d.drives.slice().reverse().slice(0, 8).forEach(dr => { const r = el("div", "g-dr"), tm = el("span", "g-tm", dr.team); tm.style.background = teamColor(dr.team); r.appendChild(tm);
-        r.appendChild(el("span", "g-res" + (dr.current ? " g-live" : dr.score ? " g-sc" : ""), dr.current ? "now" : dr.res)); r.appendChild(el("span", "g-d", dr.desc + (dr.q ? " · Q" + dr.q + " " + dr.clock : ""))); list.appendChild(r); });
-      wrap.appendChild(list);
-    } else if (S.gct === "scoring"){
+    if (S.gct === "plays") wrap.appendChild(playsTab(g, d));   /* every play, by drive, shaded by side; it scrolls (1/1/2027) */
+    else if (S.gct === "drives") wrap.appendChild(drivesTab(g, d));   /* every drive; a tap opens one to its field and chips (1/1/2027) */
+    else if (S.gct === "scoring"){
       const list = el("div", "g-list"); if (!d.scoring.length) list.appendChild(el("div", "g-none", "No scoring yet."));
       d.scoring.slice().reverse().forEach(s => { const r = el("div", "g-sp"), tm = el("span", "g-tm", s.team); tm.style.background = teamColor(s.team); r.appendChild(tm); r.appendChild(el("span", "g-k", s.kind));
         r.appendChild(el("span", "g-d", s.text.replace(/\s*\(.*$/, "") + (s.q ? " · Q" + s.q + " " + s.clock : ""))); r.appendChild(el("span", "g-s", s.as + "-" + s.hs)); list.appendChild(r); });
