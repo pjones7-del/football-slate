@@ -2596,7 +2596,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     if ((m = t.match(/^(.+?)\s*([+-]\s?\d+(?:\.\d)?)$/))) return { team: m[1].trim(), kind: "spread", num: parseFloat(m[2].replace(/\s/, "")), text: s.trim(), hint, label };
     if (/^(?:the\s+)?(?:draw|tie)\W*$/i.test(t)) return { team: "", kind: "draw", side: "yes", num: null, text: s.trim(), label };   /* soccer's draw; a yes or a no is its market's (11/28) */
     if ((m = t.match(/^(yes|no)\b\W*$/i))) return { team: "", kind: "yn", side: m[1].toLowerCase(), num: null, text: s.trim(), label };
-    if (/^\d/.test(t) || t.length < 2 || SLIPWORD.test(t)) return null;
+    if ((/^\d/.test(t) && !/^\d\ders\b/i.test(t)) || t.length < 2 || SLIPWORD.test(t)) return null;   /* "76ers", "49ers": a team, though it begins with digits (1/1/2027) */
     return { team: t, kind: "ml", text: s.trim(), hint, label };
   }
   const XCHROME = /earn|reward|bonus|loyalty|crown|fancash|boost|promo|credit|tier|balance|redeem/;   /* the book's own points */
@@ -2656,6 +2656,11 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   function gameLine(lines, i){
     const ln = lines[i]; if (/\|/.test(ln)) return null;   /* Caesars' "Spread | A at B" is read with its market */
     const g0 = ln.replace(/^[^A-Za-z0-9(]+/, "").replace(LEAGUE, ""), g = g0.replace(WHEN, "").trim(), wh = s => (s.match(WHEN) || [""])[0];   /* the day and time kept (w), for another sport's game (11/27) */
+    /* abbreviations around "at" on a line that ends in its day or time (Fanatics' card, 1/1/2027: "NCAAF • IOWA at ND, Today 10:00am"):
+       each side is the capital word beside it, two letters included ("ND" is no name by nameLike), whatever a badge or the league's
+       name left in front ("(v] NCAAF «", "NcanF -": the side was "NcanF - BYU") */
+    const ab = wh(g0) ? g.match(/(?:^|[^A-Za-z0-9\s]\s*)([A-Z][A-Z&]{1,5})\s+(?:at|@|vs\.?|v)\s+([A-Z][A-Z&]{1,5})$/) : null;
+    if (ab) return { a: ab[1], h: ab[2], x: "", end: i, w: wh(g0) };
     let m = g.match(/^(.+?)\s+@\s+(.+)$/) || g.match(/^(.+?)\s+(?:at|vs\.?|v)\s+(.+)$/i);
     if (m){ const a = nameLike(m[1]), h = nameLike(m[2]); return a && h ? { a, h, x: "", end: i, w: wh(g0) } : null; }
     if ((m = g.match(/^(.+?)\s*@$/)) && i + 1 < lines.length && !mktOf(lines[i + 1])){   /* BetMGM: "Utah Jazz @" over "Boston Celtics" */
@@ -2707,8 +2712,8 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   /* DraftKings' receipt for a single bet (12/18) puts the Cash out badge and the odds on the pick's own line ("Alabama -25.5 Cash out +340"):
      the badge and what follows it are cut first, so a header ("5 Pick Parlay CASHOUT +144") is still set aside and a pick stays. "Bet Placed"
      and a NO SWEAT badge on their own line are never a pick */
-  const headPick = b => { const ls = b.head.map(l => unpill(l.replace(/\s+cash\s?out\b.*$/i, ""))).filter(l => !/cash|bonus|promo|boost|wager|to pay|^if\b|[a-z]{2},\s*[a-z]|\bparlays?\b|^\W*(?:bet\s*(?:placed|slip|receipt)|no\s*sweat(?:\s+bet)?|open|won|lost|settled|void|push)\W*$/i.test(l) && /[a-z]{4}|over|under|\d\+|\d\.5/i.test(l));   /* a line with a name or a number, not the icon's specks */
-    const t = (ls.pop() || "").replace(/[−–]/g, "-").replace(/\b(over|under)\s*\(\s*(\d+(?:\.\d)?)\s*\)/i, "$1 $2").replace(/\(\s*([+-]\s?\d{1,2}(?:\.\d)?)\s*\)/, "$1").replace(/^(?:[^A-Za-z0-9+]+|[A-Za-z0-9]{1,2}[^A-Za-z0-9\s+]*\s+)+/, "").replace(/^live\W+(?=[A-Za-z0-9])/i, "").replace(ODDSTAIL, "").replace(/(\d)s\b/g, "$1.5");   /* the icon's specks ("i.", "oO"), the odds; "Over41s": the OCR's ".5" */
+  const headPick = b => { const ls = b.head.map(l => unpill(l.replace(/\s+cash\s?out\b.*$/i, ""))).filter(l => !/cash|bonus|promo|boost|wager|to pay|^if\b|[a-z]{2},\s*[a-z]|\bparlays?\b|^\W*(?:bet\s*(?:placed|slip|receipt)|no\s*sweat(?:\s+bet)?|open|won|lost|settled|void|push)\W*$/i.test(l) && /[a-z]{4}|over|under|\d\+|\d\.5|\b\d\ders\b/i.test(l));   /* a line with a name or a number, not the icon's specks */
+    const t = (ls.pop() || "").replace(/[−–]/g, "-").replace(/\b(over|under)\s*\(\s*(\d+(?:\.\d)?)\s*\)/i, "$1 $2").replace(/\(\s*([+-]\s?\d{1,2}(?:\.\d)?)\s*\)/, "$1").replace(/^(?:[^A-Za-z0-9+]+|[A-Za-z0-9]{1,2}[^A-Za-z0-9\s+]*\s+|\d[^A-Za-z\s+.]{0,4}\s+)+/, "").replace(/^live\W+(?=[A-Za-z0-9])/i, "").replace(ODDSTAIL, "").replace(/(\d)s\b/g, "$1.5");   /* the icon's specks ("i.", "oO"), the odds; "Over41s": the OCR's ".5" */
     const m = t.match(/^(.*?[+-]\s?\d{1,2}(?:\.\d)?)(?![\d.])/) || t.match(/((?:over|under)\s*\d+(?:\.\d)?)/i);
     return (m ? m[1] : t).trim(); };
   const KINDFIT = { total: ["total", "tt", "prop"], ml: ["ml", "spread", "prop"], spread: ["spread", "ml"], prop: ["prop"], draw: ["ml"], yn: ["btts", "prop"] };   /* the market kinds a pick's text can sit under */
@@ -2887,9 +2892,15 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     return out;
   }
   const legKey = l => [l.id, l.side, l.kind, l.num, l.ou || "", l.per || "", l.kind === "prop" ? (l.who || "") + "/" + (l.short || "") : ""].join(":"), slipKey = legs => legs.map(legKey).sort().join("|");
-  function slipName(sec, legs){
+  /* an icon after the odds read as one more digit (Fanatics' info circle, 1/1/2027: "+141" as "+1410"): when the wager and the payout
+     are read and fit the odds only with the last digit dropped, it goes */
+  const oddsPays = o => { const n = parseInt(String(o).replace(/\s/g, ""), 10); return n > 0 ? 1 + n / 100 : n < 0 ? 1 + 100 / -n : 0; };   /* what a price pays on 1, the 1 included */
+  const oddsFit = (o, mt) => { if (!o || !mt || !(mt.stake > 0 && mt.pay > mt.stake) || o.replace(/\D/g, "").length < 4) return o;
+    const r = mt.pay / mt.stake, fits = x => Math.abs(oddsPays(x) - r) / r < 0.02, cut = o.slice(0, -1); return !fits(o) && fits(cut) ? cut : o; };
+  function slipName(sec, legs, meta){
     const ls = (sec = sec.replace(/[−–]/g, "-")).split(/\n/), head = ls.find(l => LEGHEAD.test(l) && !/,/.test(l)) || ls.find(l => /^\W*(?:sgpx?\s*)?\d+\s*pick\s*parlay\b/i.test(l) && !/,/.test(l)) || ls[0] || "", odds = (head.match(/[+-]\d{3,5}/g) || []).pop() || (sec.match(/\btotal\s+odds\W{0,3}([+-]\d{3,5})/i) || [])[1] || (sec.match(/\bcash\s?out\b[^\n\d+-]{0,8}([+-]\d{3,5})\s*$/im) || [])[1] || (legs.length === 1 && (sec.match(/(?:^|\s)([+-]\d{3,5})\s*$/m) || [])[1]) || "", n = head.match(/(\d+)\s*[- ]?(pick|leg)/i), label = legs.find(l => l.label) ? legs.find(l => l.label).label : "";
-    return ((n ? n[1] + "-" + n[2].toLowerCase() : /same\s*game|\bsgp\b/i.test(head) ? "SGP" : /\bparlay\b/i.test(head) && legs.length > 1 && !label ? legs.length + "-leg" : (label || "Slip")) + (odds ? " " + odds : "")).slice(0, 24);   /* "7-pick +968", "8-leg +1150", "SGP +549" */
+    const od = oddsFit(odds, meta);
+    return ((n ? n[1] + "-" + n[2].toLowerCase() : /same\s*game|\bsgp\b/i.test(head) ? "SGP" : /\bparlay\b/i.test(head) && legs.length > 1 && !label ? legs.length + "-leg" : (label || "Slip")) + (od ? " " + od : "")).slice(0, 24);   /* "7-pick +968", "8-leg +1150", "SGP +549" */
   }
   /* each leg to a game on the board: a block's game first (a total's only source), then the team's name; one copy of each leg */
   /* how well a placed leg names its game: both teams of its block's game line, or its team's name (11/23) */
@@ -3001,7 +3012,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     const tryLg = (lg, both) => { const games = slipGames(lg), slips = [];
       secs.forEach(({ sec, legs }) => { const placed = placeLegs(legs, games, both ? { home: lg, lg: otherLg(lg), games: slipGames(otherLg(lg)) } : null); if (!placed.length) return;
         const key = slipKey(placed); if (slips.some(x => x.key === key)) return;   /* the same slip read twice */
-        slips.push(Object.assign({ name: slipName(sec, legs), legs: placed, key, dup: ["cfb", "nfl"].some(x => S.per[x].slips.some(y => slipKey(y.legs) === key)) }, slipMeta(sec, text))); });
+        const meta = slipMeta(sec, text); slips.push(Object.assign({ name: slipName(sec, legs, meta), legs: placed, key, dup: ["cfb", "nfl"].some(x => S.per[x].slips.some(y => slipKey(y.legs) === key)) }, meta)); });
       return { lg, slips, found: slips.reduce((a, x) => a + x.legs.filter(l => l.id).length, 0), all: slips.reduce((a, x) => a + x.legs.length, 0), q: slips.reduce((a, x) => a + x.legs.reduce((b, l) => b + (l.fit || 0), 0), 0) }; };
     let r = tryLg(S.league); const other = S.league === "nfl" ? "cfb" : "nfl";
     if (has(other)){ const r2 = tryLg(other); if (r2.found > r.found || (r2.found && r2.found === r.found && r2.q > r.q * 1.25)) r = r2;
@@ -3025,6 +3036,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     let m, stake = 0, pay = 0;
     if ((m = t.match(/\$\s?([\d,]+\.\d\d)\s+\$\s?([\d,]+\.\d\d)\s*\n[^\n]*total\s+wager/i))){ stake = amt(m[1]); pay = amt(m[2]); }   /* FanDuel: the amounts over their labels */
     else if ((m = t.match(/total\s+cash\s+wagered[^\n]*\n\s*\$\s?([\d,]+\.\d\d)\s+\$\s?([\d,]+\.\d\d)/i))){ stake = amt(m[1]); pay = amt(m[2]); }   /* Caesars */
+    else if ((m = t.match(/\bwager\b[^\n$]{0,40}\bpayout\b[^\n$]*\n[^\n$A-Za-z]{0,6}\$\s?([\d,]+\.\d\d)\s+\$\s?([\d,]+\.\d\d)/i))){ stake = amt(m[1]); pay = amt(m[2]); }   /* Fanatics' card (1/1/2027): "Wager Payout" over their amounts */
     else { const s = t.match(/\b(?:wager(?:ed)?|stake|risk)\b[^$\n]{0,24}(?:\$\s?[\d,]+\.\d\d\s+(?=\$))?\$\s?([\d,]+(?:\.\d\d)?)/i),   /* a bonus bet's amount printed before the whole wager (FanDuel, 12/7): the wager */ p = t.match(/\b(?:to\s+pay|payout|pays)\b[^$\n]{0,24}\$\s?([\d,]+(?:\.\d\d)?)/i); if (s && p){ stake = amt(s[1]); pay = amt(p[1]); } }
     const f = t.match(/(\d+)\s+legs?\s+pays?\s+out/i), ok = stake > 0 && pay > stake;
     return { book, stake: ok ? stake : 0, pay: ok ? pay : 0, flex: f ? +f[1] : 0, sgp: /same\s*game\s*parlay|\bsgp\b/i.test(t) };
