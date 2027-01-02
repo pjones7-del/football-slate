@@ -683,6 +683,51 @@
   .g-tk .g-dv.g-mv{animation-name:g-sw}
   .g-chg{animation:g-up .32s ease-out var(--gl,0ms) both}
   @media (prefers-reduced-motion: reduce){.g-tk .g-mv,.g-chg{animation:none}}
+  /* the gamecast, more of the game in it (Phil's picks of 1/1/2027: the play draws itself, the clock, a score, his bet, the drive's plays) */
+  .g-tk .g-mv.g-lin{animation-timing-function:linear}   /* a ball in the air moves at an even speed */
+  @keyframes g-hop{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.33,1,.68,1)}50%{transform:translateY(var(--gh,-8px));animation-timing-function:cubic-bezier(.32,0,.67,0)}100%{transform:translateY(0)}}
+  .g-tk .g-fb.g-fly svg{animation:g-hop var(--gd,.6s) linear var(--gl,0ms) both}
+  @keyframes g-ar{from{clip-path:inset(-3px 100% 0 -3px)}to{clip-path:inset(-3px -3px 0 -3px)}}
+  @keyframes g-al{from{clip-path:inset(-3px -3px 0 100%)}to{clip-path:inset(-3px -3px 0 -3px)}}
+  @keyframes g-out{to{opacity:0}}
+  .g-tk .g-arc{bottom:50%;border:1.5px solid color-mix(in oklab,var(--ink) 72%,transparent);border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;z-index:2;pointer-events:none;animation:g-ar var(--gd,.6s) linear var(--gl,0ms) both,g-out .6s ease-out calc(var(--gl,0ms) + var(--gd,.6s)) both}
+  .g-tk .g-arc.g-arcL{animation-name:g-al,g-out}
+  .g-tk .g-arc.g-dim{border-color:var(--muted)}.g-tk .g-arc.g-bad{border-color:var(--live)}
+  @keyframes g-ms{0%,44%{opacity:0}48%,80%{opacity:1}100%{opacity:0}}
+  .g-tk .g-miss{top:50%;transform:translate(-50%,-50%);font-family:var(--cond);font-weight:700;font-size:14px;line-height:1;color:var(--muted);z-index:3;pointer-events:none;animation:g-ms var(--gd,1.2s) linear var(--gl,0ms) both}
+  .g-tk .g-loss{top:50%;height:6px;transform:translateY(-50%);border-radius:3px;background:var(--live);z-index:1;pointer-events:none;animation:g-out var(--gd,1.5s) ease-in var(--gl,0ms) both}
+  .g-tk .g-fb.g-gone{animation:g-sl var(--gd,1s) linear var(--gl,0ms) both,g-out .3s ease-out calc(var(--gl,0ms) + var(--gd,1s)) both}
+  .g-tk .g-selp{top:50%;height:12px;transform:translateY(-50%);border:1.5px solid var(--ink);border-radius:6px;background:color-mix(in oklab,var(--ink) 24%,transparent);z-index:2;pointer-events:none}
+  .g-tk .g-selp.g-pt{width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);background:var(--ink)}
+  @keyframes g-lt{0%{background-color:var(--pc);color:var(--pi);outline-offset:0;outline-color:var(--ink)}30%{outline-offset:6px;outline-color:transparent}33%{outline-offset:0;outline-color:var(--ink)}63%{outline-offset:6px;outline-color:transparent}66%{outline-offset:0;outline-color:var(--ink)}70%{background-color:var(--pc);color:var(--pi)}96%{outline-offset:6px;outline-color:transparent}100%{outline-offset:6px;outline-color:transparent}}
+  .g-tk .g-cap.g-lit{outline:2px solid transparent;animation:g-lt 2.4s ease-out var(--gl,0ms) both;z-index:2}   /* three thin rings widening off the end zone */
+  .g-chips{display:flex;align-items:center;gap:4px;min-height:36px;margin:-8px 0;padding:8px 0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .g-chips::-webkit-scrollbar{display:none}
+  .g-chip{position:relative;flex:none;-webkit-appearance:none;appearance:none;margin:0;min-width:27px;height:20px;padding:0 6px;border:0;border-radius:5px;background:rgba(128,128,128,.22);color:var(--ink);font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.02em;line-height:20px;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer}
+  .g-chip::after{content:"";position:absolute;inset:-8px 0}   /* a finger's worth of room above and below */
+  .g-chip.g-dn{color:#ff6b5e}.lightpref .g-chip.g-dn{color:#c9382b}
+  .g-chip.g-fd{box-shadow:inset 0 -2px 0 var(--accent)}
+  .g-chip.g-k-inc,.g-chip.g-k-punt,.g-chip.g-k-oth{color:var(--muted)}
+  .g-chip.g-k-td,.g-chip.g-k-fg{background:#1f8f5a;color:#fff}
+  .g-chip.g-k-int,.g-chip.g-k-fum,.g-chip.g-k-saf,.g-chip.g-k-fgx{background:#c9382b;color:#fff}
+  .g-chip.g-k-pen{background:transparent;box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+  .g-chip.on{outline:2px solid var(--ink);outline-offset:-2px}
+  .g-one .g-last.g-tap{cursor:pointer}.g-one .g-last.g-wide{white-space:normal;overflow:visible;line-height:1.3}
+  .g-one .g-gcp.g-cx{border-top:0;padding:0;cursor:pointer}.g-one .g-gcp.g-cx .g-x{color:var(--ink)}
+  @keyframes g-r1{to{transform:translateY(-60%);opacity:0}}
+  @keyframes g-r2{from{transform:translateY(60%);opacity:0}}
+  .xsb .xs.g-roll .g-ro{position:absolute;right:0;top:0;animation:g-r1 .7s cubic-bezier(.215,.61,.355,1) var(--gl,0ms) both}
+  .xsb .xs.g-roll .g-rn{display:inline-block;animation:g-r2 .7s cubic-bezier(.215,.61,.355,1) var(--gl,0ms) both}
+  @keyframes g-dgk{from{transform:translateY(-55%);opacity:0}}
+  .xclk .g-dg{display:inline-block;animation:g-dgk .3s cubic-bezier(.215,.61,.355,1) var(--gl,0ms) both}
+  @keyframes g-lf{0%{transform:scale(1);box-shadow:0 0 0 0 var(--lf,currentColor)}16%{transform:scale(1.24)}38%{transform:scale(1)}100%{transform:scale(1);box-shadow:0 0 0 8px transparent}}
+  @keyframes g-lm{0%{transform:scaleX(1);box-shadow:0 0 0 0 var(--lf,currentColor)}16%{transform:scaleX(2.8)}38%{transform:scaleX(1)}100%{transform:scaleX(1);box-shadow:0 0 0 6px transparent}}
+  .legtag.lflip,.spill.lflip{animation:g-lf 1.5s ease-out var(--gl,0ms) both}.legtag.lflip{position:relative;z-index:2}
+  .tb .legm.lflip{transform-origin:0 50%;animation:g-lm 1.5s ease-out var(--gl,0ms) both;z-index:2}   /* the bar's stripe widens and glows */
+  .lflip.won,.lflip.ahead{--lf:#1f8f5a}.lflip.lost,.lflip.behind{--lf:#c9382b}.lflip.push,.lflip.tied{--lf:var(--accent)}
+  .xlegs .xnews{margin-left:-5px;font-weight:700}.xlegs .xnews.ahead,.xlegs .xnews.won{color:#4cc38a}.xlegs .xnews.behind,.xlegs .xnews.lost{color:#ff6b5e}.xlegs .xnews.tied,.xlegs .xnews.push{color:var(--accent)}
+  .lightpref .xlegs .xnews.ahead,.lightpref .xlegs .xnews.won{color:#1f8f5a}.lightpref .xlegs .xnews.behind,.lightpref .xlegs .xnews.lost{color:#c9382b}
+  @media (prefers-reduced-motion: reduce){.g-tk .g-fb.g-fly svg,.g-tk .g-arc,.g-tk .g-miss,.g-tk .g-loss,.g-tk .g-fb.g-gone,.g-tk .g-cap.g-lit,.xsb .xs.g-roll .g-ro,.xsb .xs.g-roll .g-rn,.xclk .g-dg,.legtag.lflip,.spill.lflip,.tb .legm.lflip{animation:none}.g-tk .g-arc,.g-tk .g-miss,.g-tk .g-loss,.g-tk .g-fb.g-gone,.xsb .xs.g-roll .g-ro{display:none}}
   .g-tabs{display:flex;gap:5px}.g-tabs button{flex:1;background:transparent;border:1px solid var(--line2);border-radius:999px;padding:3px 0;font-family:var(--cond);font-weight:700;font-size:11.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
   .g-tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
   .g-list{display:flex;flex-direction:column}.g-none{font-family:var(--body);font-size:12.5px;color:var(--muted)}
@@ -814,7 +859,7 @@
   <div class="bar">
     <div class="row top">
       <div class="brand"><span id="brand">Football Slate</span> <small id="sub"></small><small id="cdate"></small></div>
-      <label class="sadd" id="sadd" for="simg" title="Add a slip: pick its screenshot"><b>+</b><span>Slip</span></label><input type="file" id="simg" accept="image/*" multiple hidden>
+      <label class="sadd" id="sadd" for="simg" title="Add a slip: pick its screenshot. The picture is sent to the board's reader (Claude) to be read; if that can't be reached, it is read on this device."><b>+</b><span>Slip</span></label><input type="file" id="simg" accept="image/*" multiple hidden>
       <button type="button" class="wk" id="wkBtn" aria-expanded="false" aria-controls="wkrow" title="Look at another week">Week<b>&#x25BE;</b></button>
       <button type="button" class="filters ico" id="bshow" aria-expanded="true" aria-label="Filters" title="Hide the controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 5h17l-6.6 7.6v5.6l-3.8 2V12.6z"/></svg></button>
     </div>
@@ -916,7 +961,7 @@
       <div id="slist"></div>
       <div class="snew">
         <textarea id="stext" rows="3" placeholder="Paste the picks, e.g. Indiana, Miami FL -3.5, Virginia Tech +8.5, Over 55.5 (Army at Tulsa)"></textarea>
-        <div class="srow"><button type="button" class="chip" id="sread">Find the games</button><label class="chip" for="simg">Read a screenshot</label><span id="snote"></span></div>
+        <div class="srow"><button type="button" class="chip" id="sread">Find the games</button><label class="chip" for="simg" title="The picture is sent to the board's reader (Claude) to be read; if that can't be reached, it is read on this device.">Read a screenshot</label><span id="snote"></span></div>
         <div class="sconf" id="sconf" hidden></div>
       </div>
     </div>
@@ -1738,11 +1783,18 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     p.appendChild(sc);
     const f = el("span", "p" + (st.rz && st.poss === side ? " rz" : "")); f.innerHTML = FOOTBALL; p.appendChild(f);
     const legs = gameLegs(g).filter(l => !gameOnly(l) && l.side === side), mid = gameLegs(g).some(gameOnly);   /* a slip's leg: a stripe at the plate's edge (Phil, 10/24); a game leg's sits between the plates (10/25) */
-    if (legs.length){ const m = el("i", "legm " + legStatus(g, legs[0]) + (mid ? " half" : "")); m.title = legs.map(l => legText(l) + " " + legWord(g, l)).join(", "); p.appendChild(m); }
+    if (legs.length){ const ls = legStatus(g, legs[0]), m = legFlip(el("i", "legm " + ls + (mid ? " half" : "")), g, legs[0], ls); m.title = legs.map(l => legText(l) + " " + legWord(g, l)).join(", "); p.appendChild(m); }
     return p;
   }
   /* the open card (Phil's pick, 10/23): the row's channels and Close, then one card: the scoreboard in the team colors, the status
      strip, and for a started game the gamecast block (meter, lines, tabs); before kickoff the line sits under the strip on its own */
+  /* the slip's legs on this game (Phil, 10/24); beside a leg whose standing has just changed, what changed (1/1/2027) */
+  function xLegs(g){
+    const legs = gameLegs(g); if (!legs.length) return null; const lr = el("div", "xlegs");
+    legs.forEach(l => { lr.appendChild(legTag(g, l)); lr.appendChild(el("span", "xlt", l.kind === "total" ? "total" : l.kind === "prop" ? propLbl(g, l) : g[l.side] ? g[l.side].ab : ""));
+      const w = legNews(g, l); if (w){ const e = el("span", "xnews " + w.st, w.text); if (mvLive() && -w.delay < 320){ e.classList.add("g-chg"); e.style.setProperty("--gl", w.delay + "ms"); } lr.appendChild(e); } });
+    return lr;
+  }
   function expanded(g){
     const x = el("div", "xrow"), xin = el("div", "xin"), st = status(g);
     const head = el("div", "xhead");
@@ -1751,7 +1803,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     xin.appendChild(head);
     const c = el("div", "xc " + st.phase + (st.rz ? " rz" : "") + (S.xc === "compact" ? " compact" : "") + (g.fav ? " fav" : ""));
     c.appendChild(xScore(g, st));
-    { const legs = gameLegs(g); if (legs.length){ const lr = el("div", "xlegs"); legs.forEach(l => { lr.appendChild(legTag(g, l)); lr.appendChild(el("span", "xlt", l.kind === "total" ? "total" : l.kind === "prop" ? propLbl(g, l) : g[l.side] ? g[l.side].ab : "")); }); c.appendChild(lr); } }   /* the slip's legs on this game (Phil, 10/24) */
+    { const lr = xLegs(g); if (lr) c.appendChild(lr); }   /* the slip's legs on this game (Phil, 10/24) */
     c.appendChild(xStatus(g, st));
     if (g.state !== "pre" && !g.ghost) c.appendChild(gcBlock(g));
     else { const ln = xLines(g); if (ln) c.appendChild(ln); }
@@ -1780,7 +1832,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       nm.appendChild(el("span", "txt", window.innerWidth < 390 ? t.ab : g.league === "nfl" ? t.short : t.name)); if (t.rec) nm.appendChild(el("span", "rec", t.rec));   /* the abbreviation on a narrow phone (11/3) */
       if (st.phase === "live"){ const to = timeouts(g, side); if (to) nm.appendChild(to); } r.appendChild(nm);
       for (let i = 0; i < n; i++) r.appendChild(el("span", "xq" + (g.state === "in" && i === arr.length - 1 && i === (g.period || 0) - 1 ? " on" : ""), i < arr.length ? String(arr[i]) : ""));
-      const sc = el("b", "xs"); if (!started){ const txt = plateSlot(g, side); if (txt){ fillSlot(sc, txt); sc.classList.add("spread"); } } else { sc.textContent = String(t.score); if (res === "lose") sc.classList.add("dim"); } r.appendChild(sc);
+      const sc = el("b", "xs"); if (!started){ const txt = plateSlot(g, side); if (txt){ fillSlot(sc, txt); sc.classList.add("spread"); } } else { scoreRoll(sc, g, side, t.score); if (res === "lose") sc.classList.add("dim"); } r.appendChild(sc);
       const b = el("span", "xb"); b.innerHTML = FOOTBALL; r.appendChild(b);
       sb.appendChild(r); });
     sb.title = g.away.name + (g.neutral ? " vs " : " at ") + g.home.name + (g.neutral && g.venue ? " (" + g.venue + ")" : "") + ". Tap for ESPN's gamecast."; sb.tabIndex = 0;
@@ -1791,7 +1843,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   /* the status strip: the clock, the break tag, the down and the spot; before kickoff and after, the channel chip; the notes; the weather */
   function xStatus(g, st){
     const s = el("div", "xst");
-    s.appendChild(el("b", "xclk", st.big));
+    { const ck = el("b", "xclk"); if (st.phase === "live"){ mvReset(g.id); clkDraw(ck, g.id, st.big); } else ck.textContent = st.big; s.appendChild(ck); }
     if (st.tag) s.appendChild(el("span", "xtag", st.tag));
     const dd = [st.sub, st.phase === "live" ? st.sub2 : ""].filter(Boolean).join(" "); if (dd){ const e = el("span", "xdd", dd); if (st.phase === "live"){ mvReset(g.id); ticked(e, g.id, "dd", dd); } s.appendChild(e); }
     if (st.phase !== "live") s.appendChild(chanChip(st.chan));
@@ -1833,7 +1885,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   const SUMMARY = (league, id) => "https://site.api.espn.com/apis/site/v2/sports/" + SPORT(league) + "/summary?event=" + id;
   const GCD = {};   /* id -> { at, d } the parsed summary */
   let gcBusy = false, gcSel = -1, gcSelGame = "";   /* gcSel: the win-probability point under the finger, -1 for the latest */
-  const gcPlay = (p, team) => { const st = p.start || {}; return { id: p.id, q: (p.period || {}).number, clock: (p.clock || {}).displayValue || "", dd: st.downDistanceText || st.shortDownDistanceText || "", type: ((p.type || {}).text) || "",
+  const gcPlay = (p, team) => { const st = p.start || {}, en = p.end || {}; return { id: p.id, y0: st.yardLine == null ? null : +st.yardLine, y1: en.yardLine == null ? null : +en.yardLine, dist: st.distance == null ? null : +st.distance, st: String((st.team || {}).id || ""), et: String((en.team || {}).id || ""), q: (p.period || {}).number, clock: (p.clock || {}).displayValue || "", dd: st.downDistanceText || st.shortDownDistanceText || "", type: ((p.type || {}).text) || "",
     yds: p.statYardage == null ? null : +p.statYardage, text: (p.text || "").trim(), score: !!p.scoringPlay, team, as: p.awayScore, hs: p.homeScore }; };
   /* where a drive's first snap was: the summary's own start can read "ND 0" for a minute after a turnover (1/1/2027) */
   const snap0 = dr => { const p = (dr.plays || []).find(p => !/kickoff|punt|timeout|end of|end period/i.test(((p.type || {}).text) || "") && p.start && p.start.yardLine != null), y = (dr.start || {}).yardLine; return p ? +p.start.yardLine : y > 0 && y < 100 ? y : null; };
@@ -1892,23 +1944,136 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
      that changed come up from faint (GTX). Nothing slides on a card that has just opened. */
   const GMV = {}, GTX = {}, DRV = {}, LASTP = {}; let mvOpen = "";
   const mvLive = () => motionOn() && !RMOTION.matches;
-  const mvReset = id => { if (mvOpen !== id){ [GMV, GTX].forEach(o => Object.keys(o).forEach(k => { delete o[k]; })); mvOpen = id; } };
+  const mvReset = id => { if (mvOpen !== id){ [GMV, GTX, GFX, CLK].forEach(o => Object.keys(o).forEach(k => { delete o[k]; })); gcChip = ""; gcWide = false; chipOff = 0; mvOpen = id; } };
   const mvEase = x => 1 - Math.pow(1 - x, 3);   /* the stylesheet's cubic-bezier(.215,.61,.355,1) */
-  const mvAt = (a, now) => { const x = a.dur ? Math.min(1, Math.max(0, (now - a.t0) / a.dur)) : 1, e = mvEase(x), f = (p, q) => p + (q - p) * e; return Array.isArray(a.to) ? a.to.map((v, i) => f(a.from[i], v)) : f(a.from, a.to); };
+  const mvAt = (a, now) => { const x = a.dur ? Math.min(1, Math.max(0, (now - a.t0) / a.dur)) : 1, e = a.lin ? x : mvEase(x), f = (p, q) => p + (q - p) * e; return Array.isArray(a.to) ? a.to.map((v, i) => f(a.from[i], v)) : f(a.from, a.to); };
   const mvSame = (a, b) => Array.isArray(a) ? Array.isArray(b) && a.every((v, i) => Math.abs(v - b[i]) < 0.05) : !Array.isArray(b) && Math.abs(a - b) < 0.05;
-  function stripMove(id, side, to){   /* where each part goes now; returns, per part still on its way, where it started, how long the slide is and how far into it */
+  function stripMove(id, side, to, fly){   /* where each part goes now; returns, per part still on its way, where it started, how long the slide is and how far into it */
     const now = Date.now(), was = GMV[id], on = mvLive(), t = {}, out = {};
-    const yards = was && was.t.ball && to.ball != null ? Math.abs(mvAt(was.t.ball, now) - to.ball) / 0.8 : 0, dur = Math.round(Math.min(1100, 380 + 14 * yards));   /* a longer gain takes longer, all parts together */
+    const yards = was && was.t.ball && to.ball != null ? Math.abs(mvAt(was.t.ball, now) - to.ball) / 0.8 : 0, dur = fly ? Math.round(Math.min(1600, fly.base + fly.per * yards)) : Math.round(Math.min(1100, 380 + 14 * yards));   /* a longer gain takes longer, all parts together */
     Object.keys(to).forEach(k => { const v = to[k]; if (v == null) return; const a = was && (k === "ball" || was.side === side) ? was.t[k] : null;   /* the ball slides across a change of possession too; the other side's trail and line don't turn into this side's */
       if (!a || !on || Array.isArray(v) !== Array.isArray(a.to)){ t[k] = { from: v, to: v, t0: now, dur: 0 }; return; }
-      t[k] = mvSame(a.to, v) ? a : { from: mvAt(a, now), to: v, t0: now, dur };
-      if (t[k].dur && now - t[k].t0 < t[k].dur) out[k] = { from: t[k].from, dur: t[k].dur, delay: t[k].t0 - now }; });
+      t[k] = mvSame(a.to, v) ? a : { from: mvAt(a, now), to: v, t0: now, dur, lin: !!fly, fly: k === "ball" && fly ? fly : null };
+      if (t[k].dur && now - t[k].t0 < t[k].dur) out[k] = { from: t[k].from, dur: t[k].dur, delay: t[k].t0 - now, lin: !!t[k].lin, fly: t[k].fly || null }; });
     GMV[id] = { side, t }; return out;
   }
-  const slid = (e, a) => { if (!a) return e; const f = Array.isArray(a.from) ? a.from : [a.from], pc = v => Math.round(v * 1000) / 1000 + "%"; e.classList.add("g-mv"); e.style.setProperty("--gf", pc(f[0])); if (f.length > 1) e.style.setProperty("--gw", pc(f[1])); e.style.setProperty("--gd", a.dur + "ms"); e.style.setProperty("--gl", a.delay + "ms"); return e; };
+  const slid = (e, a) => { if (!a) return e; const f = Array.isArray(a.from) ? a.from : [a.from], pc = v => Math.round(v * 1000) / 1000 + "%"; e.classList.add("g-mv"); if (a.lin) e.classList.add("g-lin"); e.style.setProperty("--gf", pc(f[0])); if (f.length > 1) e.style.setProperty("--gw", pc(f[1])); e.style.setProperty("--gd", a.dur + "ms"); e.style.setProperty("--gl", a.delay + "ms"); return e; };
   const ticked = (e, id, key, v) => { const k = id + ":" + key, a = GTX[k], now = Date.now();   /* words (or a tint) that just changed come up from faint; the first sight of them doesn't */
     if (!a){ GTX[k] = { v, t0: 0 }; return e; } if (a.v !== v){ a.v = v; a.t0 = now; }
     if (mvLive() && now - a.t0 < 320){ e.classList.add("g-chg"); e.style.setProperty("--gl", (a.t0 - now) + "ms"); } return e; };
+  /* ---- the gamecast, more of the game in it (Phil, 1/1/2027, picking from seven ideas: "1, 2, 4, 6, 7- can the chips be expandable when
+     you tap?") ----
+     What a play was, from ESPN's type and its words (a sack can be filed as a fumble its own side recovered): run, pass, inc, sack, pen,
+     punt, ko, fg, fgx, int, fum, saf, td, oth; none for a timeout, a quarter's end, a try. */
+  const playKind = (type, text) => { const t = (type || "").toLowerCase(), x = (text || "").toLowerCase();
+    if (!t || /timeout|warning|end of|end period|coin toss|official|extra point|two.point|2pt|conversion/.test(t)) return "";
+    if (/kickoff/.test(t)) return /touchdown/.test(t) ? "td" : "ko";
+    if (/field goal/.test(t)) return /good/.test(t) ? "fg" : "fgx";
+    if (/intercept/.test(t)) return "int";
+    if (/fumble recovery \(opponent\)|fumble return/.test(t)) return "fum";
+    if (/punt/.test(t)) return "punt";
+    if (/safety/.test(t)) return "saf";
+    if (/touchdown/.test(t)) return "td";
+    if (/sack/.test(t) || /\bsacked\b/.test(x)) return "sack";
+    if (/penalty/.test(t)) return "pen";
+    if (/incompletion|incomplete/.test(t)) return "inc";
+    if (/pass|reception/.test(t) || /\bpass complete\b/.test(x)) return "pass";
+    if (/rush|fumble recovery \(own\)/.test(t)) return "run";
+    return "oth"; };
+  /* its yards: ESPN's count; when that reads 0 and the ball moved (a touchdown's first seconds, a sack filed as a fumble), the yard lines */
+  const playGain = (k, y0, y1, yds, home) => { const d = y0 != null && y1 != null && (/^(run|pass|sack)$/.test(k) || (k === "td" && (y1 === 0 || y1 === 100))) ? (y1 - y0) * (home ? 1 : -1) : null;
+    return yds != null && +yds !== 0 ? +yds : d != null ? d : yds == null ? null : +yds; };
+  const GFX = {}, CLK = {}, CHP = {}, SCM = {}; let gcChip = "", gcWide = false, chipOff = 0;
+  /* the drive's plays as chips (7): the summary's plays for the drive, and the scoreboard's last play ahead of it. A play of the
+     scoreboard's that the summary lacks once it has a later one, or still lacks 25 seconds on, was taken back. With nobody on the ball
+     the last drive's chips stay */
+  const chipOf = (g, p) => { const k = playKind(p.type, p.text); if (!k || k === "ko") return null;
+    const y = playGain(k, p.y0, p.y1, p.yds, p.st ? p.st === g.home.id : p.team === g.home.ab);
+    return { id: p.id, k, y, fd: (k === "run" || k === "pass") && p.dist > 0 && y != null && y >= p.dist && (!p.st || !p.et || p.st === p.et), dd: p.dd || "", q: p.q, clock: p.clock || "", text: p.text || "", y0: p.y0, y1: p.y1 }; };
+  const chipFast = (g, s, side, k) => { const y = playGain(k, s.y0, s.y1, s.ly, side === "home");
+    return { id: s.lp, k, y, fd: (k === "run" || k === "pass") && y > 0 && /^1st/i.test(s.dd || ""), dd: "", q: g.period || 0, clock: "", text: s.last || "", y0: s.y0, y1: s.y1, seen: Date.now() }; };
+  function driveChips(g, s, fs, mine, cur){
+    const at = (GCD[g.id] || {}).at || 0, sideOf = ab => ab === g.home.ab ? "home" : ab === g.away.ab ? "away" : "", fk = playKind(s.lt, s.last), sumSide = cur ? sideOf(cur.team) : "";
+    let st = CHP[g.id];
+    /* the summary's plays for the drive; the scoreboard's plays it now has, or has passed, or still lacks 25 seconds on, leave */
+    const take = sum => { const ids = new Set(), list = []; st.did = sum.id; sum.plays.forEach(p => { const c = chipOf(g, p); if (c && !ids.has(c.id)){ ids.add(c.id); list.push(c); } });
+      st.fast = st.fast.filter(c => !ids.has(c.id) && at - c.seen <= 25000 && !st.order.slice(st.order.indexOf(c.id) + 1).some(id => ids.has(id))); return { ids, list }; };
+    const add = (side, k) => { const f = chipFast(g, s, side, k), i = st.fast.findIndex(c => c.id === f.id); if (i < 0){ st.fast.push(f); if (st.order.indexOf(f.id) < 0) st.order.push(f.id); } else { f.seen = st.fast[i].seen; st.fast[i] = f; } };   /* ESPN retypes a play under the same id: the chip follows */
+    if (!fs){   /* nobody on the ball (after a score, at a break): the last drive's chips stay, brought up to the summary while it is still on that drive, the kick that ended it added */
+      if (!st){ if (!sumSide) return []; st = CHP[g.id] = { side: sumSide, did: "", n: null, fast: [], order: [], list: [] }; }
+      const sum = cur && sumSide === st.side && (!st.did || cur.id === st.did) ? cur : null, got = sum ? take(sum) : null, isFast = c => st.fast.some(f => f.id === c.id);
+      const has = got ? got.ids.has(s.lp) : st.list.some(c => c.id === s.lp && !isFast(c));   /* the summary's part of the list has the kick already */
+      if (s.lp && (fk === "fg" || fk === "fgx") && s.steam === g[st.side].id && !has) add(st.side, fk);
+      st.list = (got ? got.list : st.list.filter(c => !isFast(c))).concat(st.fast); return st.list; }
+    const m = /(\d+) plays?/.exec((mine && s.drv && s.drv.desc) || ""), n = m ? +m[1] : null, sum = cur && sumSide === fs ? cur : null;
+    if (!st || st.side !== fs || (n != null && st.n != null && n < st.n) || (sum && st.did && sum.id !== st.did)) st = CHP[g.id] = { side: fs, did: "", n: null, fast: [], order: [], list: [] };   /* another drive */
+    const got = sum ? take(sum) : { ids: new Set(), list: [] };
+    if (mine && s.lp && fk && fk !== "ko" && s.steam === g[fs].id && !got.ids.has(s.lp)) add(fs, fk);
+    if (n != null) st.n = n;
+    st.list = got.list.concat(st.fast); return st.list;
+  }
+  const chipText = c => c.k === "td" ? "TD" : c.k === "fg" ? "FG" : c.k === "fgx" ? "no FG" : c.k === "int" ? "INT" : c.k === "fum" ? "FUM" : c.k === "saf" ? "SAF" : c.k === "punt" ? "punt" : c.k === "inc" ? "inc" : c.k === "pen" ? "flag" : c.y == null || (c.k === "oth" && !c.y) ? "\u00b7" : (c.y > 0 ? "+" : "") + c.y;
+  const KINDW = { td: "Touchdown", fg: "Field goal", fgx: "Field goal missed", int: "Interception", fum: "Fumble lost", saf: "Safety", punt: "Punt", inc: "Incomplete", pen: "Penalty", sack: "Sack", run: "Run", pass: "Pass", oth: "Play" };
+  function chipRow(g, chips){
+    const row = el("div", "g-chips"); row.setAttribute("role", "group"); row.setAttribute("aria-label", "This drive, play by play");
+    chips.forEach((c, i) => { const on = gcChip === c.id, b = el("button", "g-chip g-k-" + c.k + (c.y < 0 && /^(run|pass|sack)$/.test(c.k) ? " g-dn" : "") + (c.fd ? " g-fd" : "") + (on ? " on" : ""), chipText(c));
+      b.type = "button"; b.setAttribute("aria-pressed", String(on)); b.title = (KINDW[c.k] || "Play") + (c.fd ? ", first down" : "") + ". Tap for the play.";
+      b.addEventListener("click", e => { e.stopPropagation(); gcChip = on ? "" : c.id; if (gcChip) tally("chip", "Drive play opened"); redrawGc(g); });
+      row.appendChild(i === chips.length - 1 ? ticked(b, g.id, "chip", c.id) : b); });
+    if (!chips.length) ticked(el("i"), g.id, "chip", "");
+    row.addEventListener("scroll", () => { chipOff = Math.max(0, row.scrollWidth - row.clientWidth - row.scrollLeft); }, { passive: true });
+    const off = chipOff; requestAnimationFrame(() => { row.scrollLeft = row.scrollWidth - row.clientWidth - off; });   /* the latest play in view, unless a finger has moved the row */
+    return row;
+  }
+  function chipOpen(g, c){   /* a chip tapped: the play in full; a tap on it (or on its chip) goes back to the latest */
+    const box = el("div", "g-gcp g-cx"), top = el("div", "g-t");
+    top.appendChild(el("b", null, c.dd || KINDW[c.k] || "Play")); if (c.clock) top.appendChild(el("span", null, (c.q ? "Q" + c.q + " " : "") + c.clock));
+    if (c.y != null && /^(run|pass|sack|td)$/.test(c.k)) top.appendChild(el("i", c.y < 0 ? "g-neg" : c.y > 0 ? "g-pos" : "", (c.y > 0 ? "+" : "") + c.y + (Math.abs(c.y) === 1 ? " yd" : " yds")));
+    box.appendChild(top); box.appendChild(el("div", "g-x", (c.text || "").replace(/^\(\d+:\d+(?:\s*-\s*[^)]*)?\)\s*/, "")));
+    box.addEventListener("click", e => { e.stopPropagation(); gcChip = ""; redrawGc(g); });
+    return box;
+  }
+  /* the play draws itself (1): the play that has just come in on a card that was open to see it. The first sight of a card draws nothing */
+  function playFx(g, s){
+    let f = GFX[g.id]; if (!f){ f = GFX[g.id] = { lp: s.lp || "", k: "", t0: 0 }; return f; }
+    if (s.lp && s.lp !== f.lp){ const k = playKind(s.lt, s.last);
+      f = GFX[g.id] = { lp: s.lp, k, t0: Date.now(), fresh: true, y0: s.y0, st: s.steam, dir: s.steam === g.home.id ? 1 : -1, deep: /\bdeep\b/i.test(s.last || "") ? 22 : /\bshort\b/i.test(s.last || "") ? 7 : 12,
+        pass: k === "pass" || k === "int" || (k === "td" && /passing/i.test(s.lt || "")), a: null, b: null, dur: 0, h: 0, moved: false, fly: false }; }
+    return f;
+  }
+  /* what flies: a pass by its length, a punt and a kickoff high; { h: how high in px, base and per: the flight's ms and ms a yard } */
+  const flyOf = (fx, yards) => fx.k === "punt" ? { h: 12, base: 1000, per: 6 } : fx.k === "ko" ? { h: 12, base: 1100, per: 5 } : fx.pass && yards >= 2 ? { h: Math.round(Math.min(11, 4 + yards * 0.35)), base: 520, per: 15 } : null;
+  function fxDraw(tk, fx, now){
+    if (!fx.t0 || !mvLive()) return; const age = now - fx.t0, v = (e, d) => { e.style.setProperty("--gd", d + "ms"); e.style.setProperty("--gl", (fx.t0 - now) + "ms"); return e; };
+    const arc = (a, b, h, cls, d) => { const e = el("i", "g-arc " + (b >= a ? "g-arcR" : "g-arcL") + (cls ? " " + cls : "")); e.style.left = Math.min(a, b) + "%"; e.style.width = Math.abs(b - a) + "%"; e.style.height = h + "px"; tk.appendChild(v(e, d)); };
+    const miss = (at, d) => { const e = el("i", "g-miss", "\u00d7"); e.style.left = at + "%"; tk.appendChild(v(e, Math.round(d / 0.45))); };   /* the x shows as the arc lands */
+    if (fx.fly && fx.moved){ if (age < fx.dur + 600) arc(fx.a, fx.b, fx.h, fx.k === "int" ? "g-bad" : "", fx.dur); }
+    else if (fx.k === "inc" && fx.b != null){ if (age < 1150){ const to = Math.max(10, Math.min(90, fx.b + fx.dir * fx.deep * 0.8)); arc(fx.b, to, Math.round(4 + fx.deep * 0.3), "g-dim", 520); miss(to, 520); } }
+    else if (fx.k === "sack" && fx.moved){ if (age < 1500){ const e = el("i", "g-loss"); e.style.left = Math.min(fx.a, fx.b) + "%"; e.style.width = Math.abs(fx.b - fx.a) + "%"; tk.appendChild(v(e, 1500)); } }
+    else if (fx.k === "fg" && fx.kick){ if (age < 1300){ arc(fx.a, fx.b, 13, "", 1000); const fb = el("i", "g-fb g-fly g-gone"); fb.style.left = fx.b + "%"; fb.innerHTML = GC_BALL; fb.style.setProperty("--gf", fx.a + "%"); fb.style.setProperty("--gh", "-13px"); tk.appendChild(v(fb, 1000)); } }
+    else if (fx.k === "fgx" && fx.kick){ if (age < 2200){ arc(fx.a, fx.b, 13, "g-dim", 1000); miss(fx.b, 1000); } }
+  }
+  /* a score (4): the number rolls from the old one, once per total (ESPN takes a score back and posts it again: that afternoon a
+     touchdown went up, came down for a penalty, and the drive ended in a field goal, a total of its own), and only a change seen as it
+     happens (the board's own flash rule); the end zone scored in lights up in the scoring side's color */
+  function scoreRoll(e, g, side, v){
+    const k = g.id + side, a = SCM[k], now = Date.now();
+    if (!a){ SCM[k] = { v, done: {}, was: v, to: v, t0: 0 }; e.textContent = String(v); return e; }
+    if (v !== a.v){ if (v > a.v){ if (!a.done[v] && FLASH.has(k)){ a.was = a.v; a.to = v; a.t0 = now; } a.done[v] = 1; } a.v = v; }
+    if (mvLive() && a.t0 && now - a.t0 < 750 && v === a.to){ e.classList.add("g-roll"); e.style.setProperty("--gl", (a.t0 - now) + "ms"); e.appendChild(el("span", "g-ro", String(a.was))); e.appendChild(el("span", "g-rn", String(v))); }
+    else e.textContent = String(v);
+    return e;
+  }
+  const capLit = (e, g, side, c) => { const a = SCM[g.id + side], now = Date.now(); if (a && a.t0 && a.v === a.to && mvLive() && now - a.t0 < 2400){ e.classList.add("g-lit"); e.style.setProperty("--pc", c); e.style.setProperty("--pi", lum(c) > 0.45 ? "#111" : "#fff"); e.style.setProperty("--gl", (a.t0 - now) + "ms"); } return e; };
+  /* the clock (2): ESPN posts it every 10 to 70 seconds, so it is never run on by the second here; the digits that changed roll in */
+  const clkRoll = (e, a, b, delay) => { e.textContent = ""; let run = ""; const put = () => { if (run){ e.appendChild(document.createTextNode(run)); run = ""; } };
+    for (let i = 0; i < b.length; i++){ if (b[i] === a[i] || b[i] === " ") run += b[i]; else { put(); const d = el("span", "g-dg", b[i]); d.style.setProperty("--gl", delay + "ms"); e.appendChild(d); } } put(); };
+  function clkDraw(e, id, v){
+    const a = CLK[id], now = Date.now(); if (!a){ CLK[id] = { v, was: v, t0: 0 }; e.textContent = v; return e; }
+    if (a.v !== v){ a.was = a.v; a.v = v; a.t0 = now; }
+    if (mvLive() && now - a.t0 < 300 && a.was.length === v.length) clkRoll(e, a.was, v, a.t0 - now); else e.textContent = v;
+    return e;
+  }
   function gcMeter(g, cur, st, d){
     const one = el("div", "g-one"), s = g.sit || {}, [ca, ch] = colors(g), side = st.poss || (s.poss === g.home.id ? "home" : s.poss === g.away.id ? "away" : "");
     mvReset(g.id);
@@ -1945,13 +2110,15 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       own = DRV[g.id]; }
     else if (cur && side && cur.team === g[side].ab) own = cur;
     r.appendChild(p); if (own && own.desc){ const t = own.desc.replace(" yards", " yds"); r.appendChild(ticked(el("span", "g-m", t), g.id, "desc", t)); } one.appendChild(r);
+    const chips = driveChips(g, s, fs, mine, cur), sel = gcChip ? chips.find(c => c.id === gcChip) : null; if (gcChip && !sel) gcChip = "";
     {
       /* the field stays while the game is live; the ball, the trail and the line to gain are on it while a side has the ball or has just
          scored. Between a score and the kickoff, and at the half, the whole strip used to leave and come back, moving the card under it */
       const on = s.yl != null && !!fs, pos = yl => 10 + Math.max(0, Math.min(100, yl)) * 0.8;
+      const now = Date.now(), fx = playFx(g, s), fresh = !!fx.fresh; fx.fresh = false;
       const tr = el("div", "g-tr"), tk = el("div", "g-tk" + (on ? (home ? " g-rt" : " g-lt") : ""));
       const cap = (cls, t, c) => { const e = el("i", "g-cap " + cls + (t.ab.length > 4 ? " g-long" : ""), t.ab); e.style.background = c; e.style.color = lum(c) > 0.45 ? "#111" : "#fff"; return e; };   /* an end zone: its team's color and name, the plate's ink */
-      tk.appendChild(cap("g-capL", g.home, ch)); tk.appendChild(cap("g-capR", g.away, ca));
+      tk.appendChild(capLit(cap("g-capL", g.home, ch), g, "away", ca)); tk.appendChild(capLit(cap("g-capR", g.away, ca), g, "home", ch));   /* a side scores in the other's end zone */
       const red = on && !!(st.rz || s.rz || td);
       if (red){ const z = el("i", "g-rzz"); z.style.left = (home ? 74 : 10) + "%"; tk.appendChild(ticked(z, g.id, "rz", fs)); } else ticked(el("i"), g.id, "rz", "");   /* in the red zone: the 20 yards before the end zone being attacked */
       for (let y = 10; y < 100; y += 10){ const k = el("i", "g-tick" + (y === 50 ? " g-mid" : "")); k.style.left = pos(y) + "%"; tk.appendChild(k); }
@@ -1962,12 +2129,20 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
         const shown = contrast(col, ground) >= 2.2 ? col : mixHex(col, lum(ground) < 0.2 ? "#ffffff" : "#000000", 0.45);   /* a team color the card swallows (Iowa's black on the dark card): pulled toward the ink */
         const toGo = home ? 100 - s.yl : s.yl;   /* the yards to the end zone being attacked */
         const ds = own && own.x0 != null && !kick ? pos(own.x0) : null, end = td ? pos(home ? 100 : 0) : ball;   /* a touchdown's trail stops at the goal line */
-        const mv = stripMove(g.id, fs, { ball, ltg, dv: ds == null ? null : [Math.min(ds, end), Math.abs(end - ds)] });
+        const b0 = GMV[g.id] && GMV[g.id].t.ball, tee = fresh && fx.k === "ko" && fx.y0 != null && mvLive();
+        if (tee) GMV[g.id] = { side: fs, t: { ball: { from: pos(fx.y0), to: pos(fx.y0), t0: now, dur: 0 } } };   /* a kickoff flies from the tee */
+        const fly = fresh && mvLive() ? flyOf(fx, Math.abs((tee ? pos(fx.y0) : b0 ? mvAt(b0, now) : ball) - ball) / 0.8) : null;
+        const mv = stripMove(g.id, fs, { ball, ltg, dv: ds == null ? null : [Math.min(ds, end), Math.abs(end - ds)] }, fly);
+        if (fresh){ const b1 = GMV[g.id].t.ball; fx.moved = !!b1 && b1 !== b0 && b1.dur > 0; fx.a = fx.moved ? b1.from : ball; fx.b = ball; fx.dur = fx.moved ? b1.dur : 0; if (fx.moved) fx.t0 = b1.t0; fx.fly = fx.moved && !!b1.fly; fx.h = fly ? fly.h : 0; }
         if (ds != null){ const dv = el("i", "g-dv"); dv.style.left = Math.min(ds, end) + "%"; dv.style.width = Math.abs(end - ds) + "%"; dv.style.background = shown; tk.appendChild(slid(dv, mv.dv)); }
         if (ltg != null){ const l = el("i", "g-ltg"); l.style.left = ltg + "%"; tk.appendChild(slid(l, mv.ltg)); }
         if (!kick && !td && toGo >= 8){ const a = el("i", "g-dir"); a.style.left = ball + "%"; a.innerHTML = GC_DIR; tk.appendChild(slid(a, mv.ball)); }   /* the way the offense is going; inside the 8 it would run over the end zone's name */
         const fb = el("i", "g-fb"); fb.style.left = ball + "%"; fb.innerHTML = GC_BALL; tk.appendChild(slid(fb, mv.ball));
+        if (mv.ball && mv.ball.fly){ fb.classList.add("g-fly"); fb.style.setProperty("--gh", -mv.ball.fly.h + "px"); }
       }
+      if (fresh && (fx.k === "fg" || fx.k === "fgx") && fx.y0 != null){ const hm = fx.st === g.home.id; fx.kick = true; fx.a = pos(fx.y0); fx.b = fx.k === "fg" ? (hm ? 95 : 5) : pos(hm ? 100 : 0); fx.t0 = now; fx.fly = false; }   /* a field goal: from the spot of the kick into the end zone attacked; a miss ends at the goal line */
+      fxDraw(tk, fx, now);
+      if (sel && sel.y0 != null){ const a = pos(sel.y0), b = sel.y1 != null && (/^(run|pass|sack)$/.test(sel.k) || (sel.k === "td" && (sel.y1 === 0 || sel.y1 === 100))) ? pos(sel.y1) : a, pt = Math.abs(b - a) < 0.5, m = el("i", "g-selp" + (pt ? " g-pt" : "")); m.style.left = (pt ? a : Math.min(a, b)) + "%"; if (!pt) m.style.width = Math.abs(b - a) + "%"; tk.appendChild(m); }   /* a tapped chip's play, where it went */
       tr.appendChild(tk); one.appendChild(tr);
     }
     /* the last play's words from the same scoreboard answer as the ball; through a timeout or a quarter's end the last real play's stay (the
@@ -1975,7 +2150,9 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     const real = s.last && !/timeout|warning|end of|end period/i.test(s.lt || "") ? s.last : ""; if (real) LASTP[g.id] = real;
     const latest = d && d.plays.find(p => !/timeout|warning|end of|end period/i.test(p.type));
     const txt = (real || LASTP[g.id] || (latest && latest.text) || s.last || "").replace(/^\(\d+:\d+(?:\s*-\s*[^)]*)?\)\s*/, "").replace(/\s*\(#[^()]*\)/g, "").replace(/\s*\([^()]*\)\.?$/, "").replace(/\s*\([^()]*$/, "");   /* the clock prefix and the tacklers off: mid-sentence too ("to the IOWA18 (#23 L.Van Kekerix), 1ST DOWN"), and a list cut short */
-    if (txt) one.appendChild(ticked(el("div", "g-last", txt), g.id, "last", txt));
+    one.appendChild(chipRow(g, chips));
+    if (sel) one.appendChild(chipOpen(g, sel));
+    else if (txt){ const e = ticked(el("div", "g-last g-tap" + (gcWide ? " g-wide" : ""), txt), g.id, "last", txt); e.title = "Tap to read all of it."; e.addEventListener("click", ev => { ev.stopPropagation(); gcWide = !gcWide; redrawGc(g); }); one.appendChild(e); }
     return one;
   }
   function gcBlock(g){
@@ -2146,7 +2323,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
         if (nowX != null && nowX > x(g._start) + 1 && nowX < x(g._start) + w - 1){ const seg = el("div", "now"); seg.style.left = (nowX - x(g._start)) + "px"; seg.dataset.x = String(nowX - x(g._start)); b.appendChild(seg); }
         const tb = el("div", "tb");
         const col = el("div", "col"); col.appendChild(plate(g, "away", st)); col.appendChild(plate(g, "home", st)); tb.appendChild(col);
-        { const gl = gameLegs(g).filter(gameOnly); if (gl.length){ const m = el("i", "legm mid " + legStatus(g, gl[0])); m.title = gl.map(l => legText(l) + " " + legWord(g, l)).join(", "); col.appendChild(m); } }   /* a total or a prop: between the teams (Phil, 10/25) */
+        { const gl = gameLegs(g).filter(gameOnly); if (gl.length){ const ls = legStatus(g, gl[0]), m = legFlip(el("i", "legm mid " + ls), g, gl[0], ls); m.title = gl.map(l => legText(l) + " " + legWord(g, l)).join(", "); col.appendChild(m); } }   /* a total or a prop: between the teams (Phil, 10/25) */
         const stc = el("div", "st");
         const big = el("div", "big", st.big);
         if (st.tag) big.appendChild(el("span", "tag", st.tag));   /* a break in play: TIMEOUT, 2-MIN WARNING ... (the down stays below) */
@@ -2562,7 +2739,23 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   }
   const LEGWORD = { pending: "not started", ahead: "covering", behind: "not covering", tied: "on the number", won: "won", lost: "lost", push: "push", untracked: "not tracked here" };
   const legWord = (g, l) => { const r = l.kind === "prop" ? propNow(g, l) : null; return r ? r.w + (r.line ? " (" + r.line + ")" : "") : LEGWORD[legStatus(g, l)]; };   /* a prop in its own words: needs 1 (Gibbs 1 + Gordon 0) */
-  const legTag = (g, l) => { const st = legStatus(g, l), t = el("span", "legtag " + st, legText(l)); t.title = (l.mkt ? l.mkt + ": " : "") + legWord(g, l); return t; };
+  /* his bet reacts (6; Phil, 1/1/2027): a leg pulses when its standing changes color or it is settled (its tag, its stripe on the bar,
+     its pill in the slip strip), for a change seen as it happens (it was drawn in the last minute); on the open card the words say what
+     changed for six seconds */
+  const LGF = {}, FLIPHUE = { ahead: "g", won: "g", behind: "r", lost: "r", tied: "y", push: "y" };
+  const flipKey = (g, l) => g.id + "|" + legText(l) + "|" + (l.mkt || "") + "|" + (l.per || "");
+  function legFlip(t, g, l, st){
+    const k = flipKey(g, l), a = LGF[k], now = Date.now(), done = x => /^(won|lost|push)$/.test(x);
+    if (!a){ LGF[k] = { st, t0: 0, seen: now }; return t; }
+    if (a.st !== st){ if (now - a.seen < 60000 && FLIPHUE[a.st] && FLIPHUE[st] && (FLIPHUE[a.st] !== FLIPHUE[st] || (done(st) && !done(a.st)))){ a.t0 = now; setTimeout(legsAgain, 6200); } a.st = st; }
+    a.seen = now;
+    if (a.t0 && mvLive() && now - a.t0 < 1500){ t.classList.add("lflip"); t.style.setProperty("--gl", (a.t0 - now) + "ms"); }
+    return t;
+  }
+  const legNews = (g, l) => { const a = LGF[flipKey(g, l)], now = Date.now(); if (!a || !a.t0 || now - a.t0 >= 6000) return null; const sp = l.kind === "spread";
+    return { st: a.st, delay: a.t0 - now, text: a.st === "ahead" ? (sp ? "now covering" : "now ahead") : a.st === "behind" ? (sp ? "not covering now" : "now behind") : a.st === "tied" ? (l.kind === "ml" ? "now tied" : "on the number") : a.st }; };
+  function legsAgain(){ const g = S.open && gcGame(S.open), old = document.querySelector(".xrow:not(.mghost) .xlegs"); if (!g || !old) return; const n = xLegs(g); if (n) old.replaceWith(n); }
+  const legTag = (g, l) => { const st = legStatus(g, l), t = el("span", "legtag " + st, legText(l)); t.title = (l.mkt ? l.mkt + ": " : "") + legWord(g, l); return legFlip(t, g, l, st); };
   const legWhere = (g, l) => { const m = g.away.ab + " at " + g.home.ab; return l.kind === "prop" ? (l.who ? l.who + " (" + m + ")" : m) : l.kind === "total" || !g[l.side] ? m : g[l.side].name + (l.kind === "tt" ? " team total" : "") + " (" + m + ")"; };
 
   /* ---- reading a slip (10/24; the leg blocks, NFL, team totals and props 10/25) ----
@@ -3017,6 +3210,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     let r = tryLg(S.league); const other = S.league === "nfl" ? "cfb" : "nfl";
     if (has(other)){ const r2 = tryLg(other); if (r2.found > r.found || (r2.found && r2.found === r.found && r2.q > r.q * 1.25)) r = r2;
       XWANT.clear(); r = tryLg(r.lg, true); }   /* (what the other sports are asked is this last pass's: 11/27) then leg by leg: one with no game in the slip's league, or a better-named one in the other, goes there (11/26: a ticket with legs in both) */   /* read on the other league's board: the slip goes to its own (10/25); placed as fully on both, the one that names its games better (11/23: "CIN Bengals @ WAS Commanders" is the Bengals, not Cincinnati's college game) */
+    lastRead = { all: r.all, found: r.found };
     if (again){ xsWait = false;   /* read again with the other sports' games: the sheet is drawn again only if a leg went to one of them */
       if (!r.slips.some(sp => sp.legs.some(l => isX(l.lg)))){ xsGo(); return; } }
     if (!r.slips.length){ sheetMsg("No picks found in that. A screenshot of the whole slip reads best, or paste the picks as a list: Indiana, Miami FL -3.5, Over 55.5 (Army at Tulsa)."); return; }
@@ -3463,7 +3657,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       nm.type = "button"; nm.setAttribute("aria-pressed", String(s.on)); nm.title = s.name + ": only its games";
       nm.addEventListener("click", () => { s.on = !s.on; slipRedraw(); });   /* the name is the slip's filter switch (Phil, 11/7) */
       body.type = "button"; body.setAttribute("aria-expanded", String(stripOpen === i)); body.title = "Open the slip";
-      legOrder(s.legs).forEach(k => { const l = s.legs[k], g = legGame(l); pills.appendChild(propFill(el("span", "spill " + (g ? legStatus(g, l) : "pending"), pillTxt(l, g)), g, l)); });   /* by start time, each leg's game from its own league (11/26) */
+      legOrder(s.legs).forEach(k => { const l = s.legs[k], g = legGame(l); { const ls = g ? legStatus(g, l) : "pending", pe = el("span", "spill " + ls, pillTxt(l, g)); pills.appendChild(propFill(g ? legFlip(pe, g, l, ls) : pe, g, l)); } });   /* by start time, each leg's game from its own league (11/26) */
       body.appendChild(pills); body.appendChild(el("span", "scar", "▾"));
       body.addEventListener("click", () => { const was = stripOpen, old = box.querySelector(":scope > .scard:not(.mghost)"); stripOpen = stripOpen === i ? -1 : i; drawStrip(); if (stripOpen === i) tally("slip-card", "Slip card opened");
         const nw = box.querySelector(":scope > .scard:not(.mghost)"); if (nw) grow(nw); if (old && was >= 0){ const ln = box.querySelectorAll(":scope > .sline")[was]; if (ln) ghost(old, box, ln.nextSibling); } });   /* opens and closes by growing and shrinking (11/28) */
@@ -3481,15 +3675,40 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     slipN.textContent = p.slips.length ? String(p.slips.length) : "";
     document.querySelector(".bar").classList.toggle("hasslips", p.slips.length > 0);   /* a slips day: the + alone */
   }
+  /* ---- the vision reader (Phil, 12/30/2026: "It has way too many errors in general. Do we need to rethink the system?"; 1/1/2027:
+     "Go ahead with the vision reader") ----
+     A screenshot goes first to a relay on Phil's Cloudflare account (slate-reader), which holds his Claude API key and asks Claude one
+     fixed question: the slip's printed rows, and each bet with its legs. The rows are clean text for the same rules as before. The
+     picture is sized here first (long side 2,576 px at most, a JPEG). No answer, or a bad one: the phone's own reader (tesseract),
+     fetched only then. When the rules make fewer legs of the rows than Claude counted, Claude's legs are written out in the plain
+     shape the rules read best and read again; kept only if that finds more. */
+  const VREAD = "https://slate-reader.pjones7.workers.dev/";
+  const visionPic = file => new Promise((res, rej) => { const im = new Image(), u = URL.createObjectURL(file);
+    im.onload = () => { try { const k = Math.min(1, 2576 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+        const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL("image/jpeg", 0.9).split(",")[1]); } catch (e) { URL.revokeObjectURL(u); rej(e); } };
+    im.onerror = () => { URL.revokeObjectURL(u); rej(new Error("picture")); }; im.src = u; });
+  async function visionRead(file){
+    const b64 = await visionPic(file), ac = new AbortController(), late = setTimeout(() => ac.abort(), 25000);
+    try { const r = await fetch(VREAD + "?t=jpeg", { method: "POST", headers: { "content-type": "text/plain" }, body: b64, signal: ac.signal }), j = await r.json(); return j && j.ok && typeof j.text === "string" && j.text.trim() ? j : null; }
+    finally { clearTimeout(late); }
+  }
+  /* Claude's legs in the plain shape: a parlay's header and odds; per leg the pick and its odds, the market, the game with its league and time; the amounts */
+  const visionCanon = slips => (slips || []).map(s => { const L = s.legs || [], one = L.length === 1, head = one ? "" : ((s.title && /\d|parlay|sgp/i.test(s.title) ? s.title : L.length + " Leg Parlay") + (s.odds ? " " + s.odds : ""));
+    return [head].concat(L.map(l => [(l.pick || "") + (l.odds ? " " + l.odds : one && s.odds ? " " + s.odds : ""), l.market, l.game ? (l.league ? l.league + " \u2022 " : "") + l.game + (l.when ? ", " + l.when : "") : ""].filter(Boolean).join("\n")), [s.wager ? "Wager Amount: " + s.wager : "", s.payout ? "Total Payout: " + s.payout : ""]).filter(Boolean).join("\n"); }).filter(Boolean).join("\n\n");
+  let lastRead = { all: 0, found: 0 };   /* the last reading's legs: all of them, and those with a game */
   const spanel = document.getElementById("spanel"), slipBtn = document.getElementById("slipBtn"), slipSeg = document.getElementById("slipSeg"), slipN = document.getElementById("slipN"), slist = document.getElementById("slist"), stext = document.getElementById("stext"), simg = document.getElementById("simg"), sread = document.getElementById("sread"), snote = document.getElementById("snote"), sconf = document.getElementById("sconf"), sadd = document.getElementById("sadd");
   sread.addEventListener("click", () => readSlip(stext.value));
   simg.addEventListener("change", async () => {
     const files = [...simg.files]; if (!files.length) return;
-    sheetBusy(window.Tesseract ? "" : "Getting the reader ready; the first time takes a few seconds.");
+    sheetBusy("");
     try {
-      if (!window.Tesseract) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
-      let text = ""; for (const f of files){ const r = await Tesseract.recognize(f, "eng"); text += "\n" + (r.data.text || ""); }
-      if (slipSheet){ stext.value = text.trim(); readSlip(text); }   /* not if Cancel was tapped while it read */
+      let text = "", canon = "", want = 0, seen = 0;
+      for (const f of files){ let v = null; try { v = await visionRead(f); } catch (e) {}
+        if (v){ seen++; text += "\n" + v.text; canon += "\n\n" + visionCanon(v.slips); want += (v.slips || []).reduce((a, s) => a + (s.legs || []).length, 0); continue; }
+        if (!window.Tesseract){ if (slipSheet) sheetBusy("Getting the reader ready; the first time takes a few seconds."); await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+        const r = await Tesseract.recognize(f, "eng"); text += "\n" + (r.data.text || ""); canon += "\n\n" + (r.data.text || ""); }
+      if (slipSheet){ stext.value = text.trim(); readSlip(text);   /* not if Cancel was tapped while it read */
+        if (seen && want > lastRead.all && canon.trim()){ const was = lastRead.all; readSlip(canon); if (lastRead.all > was) stext.value = canon.trim(); else readSlip(text); } }   /* Claude counted more legs than the rules made of its rows: its legs in the plain shape, kept if that finds more */
     } catch (e) { if (slipSheet) sheetMsg("Couldn't read the screenshot here. Paste the slip's picks instead."); }
     simg.value = "";
   });
@@ -4058,6 +4277,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     return out;
   }
   /* the last play's drive as the scoreboard gives it: its count, where it began (yards from the home goal line) and how it ended if it has (1/1/2027) */
+  const sitYl = p => p && p.yardLine != null ? +p.yardLine : null;
   const sitDrive = lp => { const d = lp && lp.drive; return d ? { desc: d.description || "", x0: d.start && d.start.yardLine != null ? +d.start.yardLine : null, res: d.result || "" } : null; };
   function fromEspn(e, league){
     const c = (e.competitions || [])[0] || {}; const sides = {}; (c.competitors || []).forEach(x => sides[x.homeAway] = x);
@@ -4078,7 +4298,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       venue: [adr.city, adr.state || adr.country].filter(Boolean).join(", "), carriers, tv: !!tvn.length,
       spread: odds.spread == null ? null : odds.spread, ou: odds.overUnder == null ? null : odds.overUnder,
       provider: ((odds.provider || {}).name || "").replace("Draft Kings", "DraftKings"), state: typ.state, detail: typ.shortDetail, period: st.period, clock: st.displayClock,
-      sit: sit ? { poss: sit.possession, dd: sit.shortDownDistanceText, at: sit.possessionText, yl: sit.yardLine, rz: !!sit.isRedZone, ht: sit.homeTimeouts, at_: sit.awayTimeouts, last: ((sit.lastPlay || {}).text || "").slice(0, 220), lt: (((sit.lastPlay || {}).type || {}).text || ""), lteam: String((((sit.lastPlay || {}).team) || {}).id || ""), dist: sit.distance == null ? null : +sit.distance, steam: String((((sit.lastPlay || {}).start || {}).team || {}).id || ""), lp: String((sit.lastPlay || {}).id || ""), eteam: String((((sit.lastPlay || {}).end || {}).team || {}).id || ""), drv: sitDrive(sit.lastPlay) } : null,
+      sit: sit ? { poss: sit.possession, dd: sit.shortDownDistanceText, at: sit.possessionText, yl: sit.yardLine, rz: !!sit.isRedZone, ht: sit.homeTimeouts, at_: sit.awayTimeouts, last: ((sit.lastPlay || {}).text || "").slice(0, 220), lt: (((sit.lastPlay || {}).type || {}).text || ""), lteam: String((((sit.lastPlay || {}).team) || {}).id || ""), dist: sit.distance == null ? null : +sit.distance, steam: String((((sit.lastPlay || {}).start || {}).team || {}).id || ""), lp: String((sit.lastPlay || {}).id || ""), eteam: String((((sit.lastPlay || {}).end || {}).team || {}).id || ""), drv: sitDrive(sit.lastPlay), y0: sitYl((sit.lastPlay || {}).start), y1: sitYl((sit.lastPlay || {}).end), ly: (sit.lastPlay || {}).statYardage == null ? null : +sit.lastPlay.statYardage } : null,
       week: (e.week || {}).number };
     const wx = espnWeather(e.weather); if (wx) out.wx = wx;
     if (v.indoor) out.dome = true;
@@ -4224,7 +4444,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     if (!old || !g || oneBare(old) !== oneBare(g)) return false;
     const a = status(old), b = status(g), xc = document.querySelector(".xrow:not(.mghost) .xst .xclk");
     if (stBare(a) !== stBare(b) || !xc || xc.textContent !== a.big) return false;
-    xc.textContent = b.big;
+    clkDraw(xc, g.id, b.big);
     document.querySelectorAll(".gbar.open .st .big").forEach(e => { const t = e.firstChild; if (t && t.nodeType === 3 && t.nodeValue === a.big) t.nodeValue = b.big; });
     const lb = document.querySelector(".xrow:not(.mghost) .g-one .g-p b"); if (lb && lb.textContent === a.big) lb.textContent = b.big;   /* the strip's own line says the clock when nobody has the ball */
     return true;
