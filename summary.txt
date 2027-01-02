@@ -1,4 +1,4 @@
-College Football Bowls (17 games, pulled Fri 1/1, 8:54 PM ET, lines DraftKings via ESPN)
+College Football Bowls (17 games, pulled Fri 1/1, 9:33 PM ET, lines DraftKings via ESPN)
   weekly file written to cfb-slate-week1.html
   cfb/ forwards to the one page
   Tue 12/29: 3 on TV, 0 not
@@ -21,7 +21,7 @@ College Football Bowls (17 games, pulled Fri 1/1, 8:54 PM ET, lines DraftKings v
   TV games without a line: 0
   time TBD: 0
 
-NFL Week 17 (16 games, pulled Fri 1/1, 8:54 PM ET, lines DraftKings via ESPN)
+NFL Week 17 (16 games, pulled Fri 1/1, 9:33 PM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week17.html
   nfl/ forwards to the one page
   Thu 12/31: 0 on TV, 1 not
