@@ -690,7 +690,7 @@
   @keyframes g-ar{from{clip-path:inset(-3px 100% 0 -3px)}to{clip-path:inset(-3px -3px 0 -3px)}}
   @keyframes g-al{from{clip-path:inset(-3px -3px 0 100%)}to{clip-path:inset(-3px -3px 0 -3px)}}
   @keyframes g-out{to{opacity:0}}
-  .g-tk .g-arc{bottom:50%;border:1.5px solid color-mix(in oklab,var(--ink) 72%,transparent);border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;z-index:2;pointer-events:none;animation:g-ar var(--gd,.6s) linear var(--gl,0ms) both,g-out .6s ease-out calc(var(--gl,0ms) + var(--gd,.6s)) both}
+  .g-tk .g-arc{bottom:50%;border:1.5px solid color-mix(in oklab,var(--ink) 72%,transparent);border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;z-index:2;pointer-events:none;animation:g-ar var(--gd,.6s) linear var(--gl,0ms) both,g-out .6s ease-out calc(var(--gl,0ms) + var(--gd,.6s) + var(--gk,0ms)) both}
   .g-tk .g-arc.g-arcL{animation-name:g-al,g-out}
   .g-tk .g-arc.g-dim{border-color:var(--muted)}.g-tk .g-arc.g-bad{border-color:var(--live)}
   @keyframes g-ms{0%,44%{opacity:0}48%,80%{opacity:1}100%{opacity:0}}
@@ -722,7 +722,7 @@
   .xclk .g-dg{display:inline-block;animation:g-dgk .3s cubic-bezier(.215,.61,.355,1) var(--gl,0ms) both}
   @keyframes g-lf{0%{transform:scale(1);box-shadow:0 0 0 0 var(--lf,currentColor)}16%{transform:scale(1.24)}38%{transform:scale(1)}100%{transform:scale(1);box-shadow:0 0 0 8px transparent}}
   @keyframes g-lm{0%{transform:scaleX(1);box-shadow:0 0 0 0 var(--lf,currentColor)}16%{transform:scaleX(2.8)}38%{transform:scaleX(1)}100%{transform:scaleX(1);box-shadow:0 0 0 6px transparent}}
-  .legtag.lflip,.spill.lflip{animation:g-lf 1.5s ease-out var(--gl,0ms) both}.legtag.lflip{position:relative;z-index:2}
+  .spill.lflip{animation:g-lf 1.5s ease-out var(--gl,0ms) both}.legtag.lflip{position:relative;z-index:2;animation:g-lfp .38s linear var(--gl,0ms) both,g-lfc .171s linear var(--gl,0ms) backwards}
   .tb .legm.lflip{transform-origin:0 50%;animation:g-lm 1.5s ease-out var(--gl,0ms) both;z-index:2}   /* the bar's stripe widens and glows */
   .lflip.won,.lflip.ahead{--lf:#1f8f5a}.lflip.lost,.lflip.behind{--lf:#c9382b}.lflip.push,.lflip.tied{--lf:var(--accent)}
   .xlegs .xnews{margin-left:-5px;font-weight:700}.xlegs .xnews.ahead,.xlegs .xnews.won{color:#4cc38a}.xlegs .xnews.behind,.xlegs .xnews.lost{color:#ff6b5e}.xlegs .xnews.tied,.xlegs .xnews.push{color:var(--accent)}
@@ -759,6 +759,54 @@
   .g-pl .g-x{font-family:var(--body);font-size:12.5px;line-height:1.3;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .g-pl.g-wide .g-x{white-space:normal;overflow:visible;color:var(--ink)}
   .g-list > .g-pl + .g-dr{border-top-color:var(--line2)}
+  /* ---- the plays as Phil picked them from the animation lab (1/1/2027): the ball's way leg by leg (g-p, its trail g-w, its hops and
+     turns g-a), and what is chalked, thrown and kicked over the field ---- */
+  @keyframes g-p1{from{left:var(--g0)}to{left:var(--g1)}}@keyframes g-p2{from{left:var(--g1)}to{left:var(--g2)}}@keyframes g-p3{from{left:var(--g2)}to{left:var(--g3)}}
+  @keyframes g-w1{from{left:var(--l0);width:var(--w0)}to{left:var(--l1);width:var(--w1)}}@keyframes g-w2{from{left:var(--l1);width:var(--w1)}to{left:var(--l2);width:var(--w2)}}@keyframes g-w3{from{left:var(--l2);width:var(--w2)}to{left:var(--l3);width:var(--w3)}}
+  @keyframes g-a1{0%{transform:translateY(0) rotate(var(--r10,0deg));animation-timing-function:cubic-bezier(.33,1,.68,1)}50%{transform:translateY(var(--h1,0px)) rotate(var(--r11,0deg));animation-timing-function:cubic-bezier(.32,0,.67,0)}100%{transform:translateY(0) rotate(var(--r12,0deg))}}
+  @keyframes g-a2{0%{transform:translateY(0) rotate(var(--r20,0deg));animation-timing-function:cubic-bezier(.33,1,.68,1)}50%{transform:translateY(var(--h2,0px)) rotate(var(--r21,0deg));animation-timing-function:cubic-bezier(.32,0,.67,0)}100%{transform:translateY(0) rotate(var(--r22,0deg))}}
+  @keyframes g-a3{0%{transform:translateY(0) rotate(var(--r30,0deg));animation-timing-function:cubic-bezier(.33,1,.68,1)}50%{transform:translateY(var(--h3,0px)) rotate(var(--r31,0deg));animation-timing-function:cubic-bezier(.32,0,.67,0)}100%{transform:translateY(0) rotate(var(--r32,0deg))}}
+  @keyframes g-rock{0%,100%{transform:rotate(0)}25%{transform:rotate(-11deg)}75%{transform:rotate(11deg)}}
+  @keyframes g-thud{from{transform:scale(1.24,.78)}to{transform:scale(1)}}
+  @keyframes g-shk{0%,100%{transform:translate(-50%,-50%)}16%{transform:translate(calc(-50% - 3.5px),-50%)}33%{transform:translate(calc(-50% + 3px),-50%)}50%{transform:translate(calc(-50% - 2px),-50%)}66%{transform:translate(calc(-50% + 1.5px),-50%)}83%{transform:translate(calc(-50% - .8px),-50%)}}
+  @keyframes g-in{from{opacity:0}}
+  @keyframes g-jl{50%{transform:translateX(calc(-2.5px * var(--jx,1)))}}
+  .g-tk.g-jolt{animation:g-jl .17s linear var(--jl,0ms)}
+  .g-tk .g-los{top:2px;bottom:2px;width:2px;transform:translateX(-50%);background:var(--ink);border-radius:1px;z-index:3;pointer-events:none;animation:g-in 90ms linear var(--gl,0ms) both,g-out .4s linear calc(var(--gl,0ms) + var(--gd,1s)) forwards}
+  @keyframes g-lr{from{clip-path:inset(-4px 100% -4px 0)}to{clip-path:inset(-4px 0 -4px 0)}}@keyframes g-ll{from{clip-path:inset(-4px 0 -4px 100%)}to{clip-path:inset(-4px 0 -4px 0)}}
+  .g-tk .g-ln{top:50%;height:2px;transform:translateY(-50%);border-radius:1px;background:var(--ink);z-index:3;pointer-events:none;box-shadow:0 0 3px rgba(0,0,0,.5);animation:g-lr var(--gd,.5s) cubic-bezier(.215,.61,.355,1) var(--gl,0ms) both,g-out .4s linear calc(var(--gl,0ms) + var(--gd,.5s) + var(--gk,0ms)) forwards}
+  .g-tk .g-ln.g-lnL{animation-name:g-ll,g-out}.g-tk .g-ln.g-red{background:var(--live)}
+  .g-tk .g-arc.g-quick{animation-duration:var(--gd,.6s),.22s}
+  .g-tk .g-arc.g-dash{border-style:dashed;border-bottom:0}.g-tk .g-arc.g-dot{border-style:dotted;border-width:2px;border-bottom:0}
+  @keyframes g-rg{from{transform:translate(-50%,-50%) scale(.3);opacity:var(--go,.85)}to{transform:translate(-50%,-50%) scale(var(--gs,1.8));opacity:0}}
+  .g-tk .g-ring{top:50%;width:14px;height:14px;border:1.5px solid var(--ink);border-radius:50%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;opacity:0;animation:g-rg var(--gd,.5s) ease-out var(--gl,0ms) forwards}.g-tk .g-ring.g-red{border-color:var(--live)}
+  @keyframes g-lo2{0%{opacity:0}1%{opacity:1}100%{opacity:0}}.g-tk .g-loss.g-hit{animation:g-lo2 var(--gd,1.3s) ease-in var(--gl,0ms) both}
+  .g-tk .g-miss.g-red{color:var(--live)}
+  @keyframes g-gh{0%{opacity:0}7%,72%{opacity:.6}100%{opacity:0}}.g-tk .g-fb.g-ghost{z-index:2}
+  @keyframes g-fl1{0%{transform:translate(-50%,-50%) translate(calc(30px * var(--gx,1)),-8px) rotate(-120deg);opacity:0;animation-timing-function:cubic-bezier(.33,1,.68,1)}40%{transform:translate(-50%,-50%) translate(calc(12px * var(--gx,1)),-17px) rotate(20deg);opacity:1;animation-timing-function:cubic-bezier(.32,0,.67,0)}84%{transform:translate(-50%,-50%) translate(0,6px) rotate(150deg) scale(1.5,.6);opacity:1}100%{transform:translate(-50%,-50%) translate(0,6px) rotate(150deg);opacity:1}}
+  .g-tk .g-flag{top:50%;width:7px;height:7px;border-radius:1.5px;background:var(--accent);z-index:3;pointer-events:none;animation:g-fl1 .5s linear var(--gl,0ms) both,g-out .32s linear calc(var(--gl,0ms) + var(--gk,2s)) forwards}
+  @keyframes g-po{0%{opacity:0;background:#ece9e2;box-shadow:0 0 0 1px #101722;transform:translate(-50%,-50%) scale(1)}5%{opacity:1}38%{background:#ece9e2;box-shadow:0 0 0 1px #101722;transform:translate(-50%,-50%) scale(1)}43%{background:var(--pc);box-shadow:0 0 0 1px var(--ink);transform:translate(-50%,-50%) scale(1.9)}53%{background:var(--pc);box-shadow:0 0 0 1px var(--ink);transform:translate(-50%,-50%) scale(1.3)}90%{opacity:1;background:var(--pc);box-shadow:0 0 0 1px var(--ink);transform:translate(-50%,-50%) scale(1.3)}100%{opacity:0;background:var(--pc);box-shadow:0 0 0 1px var(--ink);transform:translate(-50%,-50%) scale(1.3)}}
+    /* the uprights stand on an end zone in the side's own color: white with a dark edge, like the boot, shows on any of them in either theme */
+  .g-tk .g-post{width:4px;height:4px;border-radius:50%;background:#ece9e2;z-index:3;pointer-events:none;animation:g-po 3s linear var(--gl,0ms) both}
+  .g-tk .g-post.g-up{top:3px}.g-tk .g-post.g-dn{top:17px}.g-tk .g-ok{--pc:#4cc38a}.g-tk .g-no{--pc:var(--live)}
+  @keyframes g-xb{0%,39%{opacity:0}44%,70%{opacity:1}82%,100%{opacity:0}}
+  .g-tk .g-xbar{top:3px;height:14px;width:1.5px;transform:translateX(-50%);background:var(--pc);z-index:3;pointer-events:none;animation:g-xb 3s linear var(--gl,0ms) both}
+  @keyframes g-kok{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.33,1,.68,1)}46%{transform:translateY(-13px);animation-timing-function:cubic-bezier(.32,0,.67,0)}92%,100%{transform:translateY(0)}}
+  @keyframes g-kno{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.33,1,.68,1)}50%{transform:translateY(-13px)}100%{transform:translateY(-12px)}}
+  /* the kicker's foot: it is drawn back, swings through the ball at half way (230 ms), follows through and is gone */
+  @keyframes g-kick{0%{opacity:0;transform:translate(-50%,-50%) translateX(calc(-18px * var(--gx,1))) scaleX(var(--gx,1)) rotate(52deg)}12%{opacity:1;transform:translate(-50%,-50%) translateX(calc(-18px * var(--gx,1))) scaleX(var(--gx,1)) rotate(52deg);animation-timing-function:cubic-bezier(.5,0,.9,.5)}50%{opacity:1;transform:translate(-50%,-50%) translateX(calc(-18px * var(--gx,1))) scaleX(var(--gx,1)) rotate(0deg);animation-timing-function:ease-out}72%{opacity:1;transform:translate(-50%,-50%) translateX(calc(-18px * var(--gx,1))) scaleX(var(--gx,1)) rotate(-34deg)}100%{opacity:0;transform:translate(-50%,-50%) translateX(calc(-18px * var(--gx,1))) scaleX(var(--gx,1)) rotate(-34deg)}}
+  .g-tk .g-foot{top:50%;width:16px;height:14px;z-index:5;pointer-events:none;transform-origin:50% 0;animation:g-kick .46s linear var(--gl,0ms) both}.g-tk .g-foot svg{display:block;width:100%;height:100%;overflow:visible}
+  @keyframes g-bnR{0%{clip-path:inset(0 0 0 100%);animation-timing-function:cubic-bezier(.215,.61,.355,1)}15%{clip-path:inset(0 0 0 0)}85%{clip-path:inset(0 0 0 0);animation-timing-function:ease-in}100%{clip-path:inset(0 100% 0 0)}}
+  @keyframes g-bnL{0%{clip-path:inset(0 100% 0 0);animation-timing-function:cubic-bezier(.215,.61,.355,1)}15%{clip-path:inset(0 0 0 0)}85%{clip-path:inset(0 0 0 0);animation-timing-function:ease-in}100%{clip-path:inset(0 0 0 100%)}}
+  .g-tk .g-ban{left:0;right:0;top:0;bottom:0;border-radius:5px;z-index:6;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--cond);font-weight:800;font-size:13px;letter-spacing:.14em;line-height:1;white-space:nowrap;pointer-events:none;background:var(--pc);color:var(--pi);box-shadow:inset 0 0 0 1px rgba(128,128,128,.45);animation:g-bnR 2.01s linear var(--gl,0ms) both}
+  .g-tk .g-ban.g-banL{animation-name:g-bnL}.g-tk .g-ban small{font-size:11px;letter-spacing:.08em;opacity:.75;font-weight:700}
+  @keyframes g-late{from{opacity:0}to{opacity:1}}.g-tk .g-late{animation:g-late 1ms linear var(--gl,0ms) both}
+  /* the score counts up and lands with a small pop; a bet's tag turns over from its old color */
+  @keyframes g-pop{0%,100%{transform:scale(1)}35%{transform:scale(1.22)}}
+  .xsb .xs.g-cnt{transform-origin:100% 55%;animation:g-pop .38s ease-out var(--gl,0ms) both}
+  @keyframes g-lfp{0%{transform:perspective(70px) rotateX(0deg);animation-timing-function:ease-in}45%{transform:perspective(70px) rotateX(-90deg)}45.01%{transform:perspective(70px) rotateX(90deg);animation-timing-function:ease-out}100%{transform:perspective(70px) rotateX(0deg)}}
+  @keyframes g-lfc{from,to{background:var(--lo);color:var(--loi)}}
+  @media (prefers-reduced-motion: reduce){.g-tk .g-los,.g-tk .g-ln,.g-tk .g-ring,.g-tk .g-flag,.g-tk .g-post,.g-tk .g-xbar,.g-tk .g-foot,.g-tk .g-ban,.g-tk .g-ghost,.g-tk .g-kb{animation:none;display:none}.g-tk.g-jolt,.xsb .xs.g-cnt{animation:none}}
   .g-sp .g-k{font-weight:700;flex:none}.g-sp .g-d{color:var(--muted);font-weight:600;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.g-sp .g-s{font-weight:700;font-variant-numeric:tabular-nums;flex:none}
   .g-box{display:flex;flex-direction:column}.g-box .g-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;padding:3px 0;border-top:1px solid var(--line);font-size:13px;align-items:baseline}
   .g-box .g-row:first-child{border-top:0;padding-top:0}.g-box .g-hd span{font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--muted)}.g-box .g-hd span:last-child{text-align:right}
@@ -1809,8 +1857,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   /* the slip's legs on this game (Phil, 10/24); beside a leg whose standing has just changed, what changed (1/1/2027) */
   function xLegs(g){
     const legs = gameLegs(g); if (!legs.length) return null; const lr = el("div", "xlegs");
-    legs.forEach(l => { lr.appendChild(legTag(g, l)); lr.appendChild(el("span", "xlt", l.kind === "total" ? "total" : l.kind === "prop" ? propLbl(g, l) : g[l.side] ? g[l.side].ab : ""));
-      const w = legNews(g, l); if (w){ const e = el("span", "xnews " + w.st, w.text); if (mvLive() && -w.delay < 320){ e.classList.add("g-chg"); e.style.setProperty("--gl", w.delay + "ms"); } lr.appendChild(e); } });
+    legs.forEach(l => { lr.appendChild(legTag(g, l)); lr.appendChild(el("span", "xlt", l.kind === "total" ? "total" : l.kind === "prop" ? propLbl(g, l) : g[l.side] ? g[l.side].ab : "")); });
     return lr;
   }
   function expanded(g){
@@ -1823,7 +1870,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     c.appendChild(xScore(g, st));
     { const lr = xLegs(g); if (lr) c.appendChild(lr); }   /* the slip's legs on this game (Phil, 10/24) */
     c.appendChild(xStatus(g, st));
-    if (g.state !== "pre" && !g.ghost) c.appendChild(gcBlock(g));
+    if (g.state !== "pre" && !g.ghost){ c.appendChild(gcBlock(g)); scoreHold(c, g); }   /* a score waits for its play on the strip (1/2/2027) */
     else { const ln = xLines(g); if (ln) c.appendChild(ln); }
     xin.appendChild(c);
     x.appendChild(xin);
@@ -2059,37 +2106,135 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
         pass: k === "pass" || k === "int" || (k === "td" && /passing/i.test(s.lt || "")), a: null, b: null, dur: 0, h: 0, moved: false, fly: false }; }
     return f;
   }
-  /* what flies: a pass by its length, a punt and a kickoff high; { h: how high in px, base and per: the flight's ms and ms a yard } */
-  const flyOf = (fx, yards) => fx.k === "punt" ? { h: 12, base: 1000, per: 6 } : fx.k === "ko" ? { h: 12, base: 1100, per: 5 } : fx.pass && yards >= 2 ? { h: Math.round(Math.min(11, 4 + yards * 0.35)), base: 520, per: 15 } : null;
-  function fxDraw(tk, fx, now){
-    if (!fx.t0 || !mvLive()) return; const age = now - fx.t0, v = (e, d) => { e.style.setProperty("--gd", d + "ms"); e.style.setProperty("--gl", (fx.t0 - now) + "ms"); return e; };
-    const arc = (a, b, h, cls, d) => { const e = el("i", "g-arc " + (b >= a ? "g-arcR" : "g-arcL") + (cls ? " " + cls : "")); e.style.left = Math.min(a, b) + "%"; e.style.width = Math.abs(b - a) + "%"; e.style.height = h + "px"; tk.appendChild(v(e, d)); };
-    const miss = (at, d) => { const e = el("i", "g-miss", "\u00d7"); e.style.left = at + "%"; tk.appendChild(v(e, Math.round(d / 0.45))); };   /* the x shows as the arc lands */
-    if (fx.fly && fx.moved){ if (age < fx.dur + 600) arc(fx.a, fx.b, fx.h, fx.k === "int" ? "g-bad" : "", fx.dur); }
-    else if (fx.k === "inc" && fx.b != null){ if (age < 1150){ const to = Math.max(10, Math.min(90, fx.b + fx.dir * fx.deep * 0.8)); arc(fx.b, to, Math.round(4 + fx.deep * 0.3), "g-dim", 520); miss(to, 520); } }
-    else if (fx.k === "sack" && fx.moved){ if (age < 1500){ const e = el("i", "g-loss"); e.style.left = Math.min(fx.a, fx.b) + "%"; e.style.width = Math.abs(fx.b - fx.a) + "%"; tk.appendChild(v(e, 1500)); } }
-    else if (fx.k === "fg" && fx.kick){ if (age < 1300){ arc(fx.a, fx.b, 13, "", 1000); const fb = el("i", "g-fb g-fly g-gone"); fb.style.left = fx.b + "%"; fb.innerHTML = GC_BALL; fb.style.setProperty("--gf", fx.a + "%"); fb.style.setProperty("--gh", "-13px"); tk.appendChild(v(fb, 1000)); } }
-    else if (fx.k === "fgx" && fx.kick){ if (age < 2200){ arc(fx.a, fx.b, 13, "g-dim", 1000); miss(fx.b, 1000); } }
+  /* ---- the plays, drawn the way Phil picked them in the animation lab (1/1/2027: "Run-2 Pass-1 Incomplete-1 Sack-2 Punt/Kickoff-1
+     Field Goal-1, but good should be green uprights (just like missed is red). And is there a way to show a foot kicking it somehow?
+     Interception-1 Fumble-2 Penalty-2 Touchdown-3", then "the foot piece from field goal probably makes sense for the punt/kickoff
+     also"). A run is carried (the ball rocks, a thud where he is tackled); a pass is chalked (the line of scrimmage ticked, a dashed
+     arc to the catch, a ring, a line for the run after it); an incompletion is a ghost ball that dies at an x; a sack is a hit; a
+     punt and a kickoff are a foot, a dotted arc, a ring at the catch and a line for the return; a field goal is a foot and two
+     uprights the kick goes between (green) or wide of (red); an interception is the pass, a red ring at the pick and a red line back;
+     a fumble is a loose ball; a penalty is a flag thrown and the yards stepped off; a touchdown ends in a banner across the strip.
+     A plan is where the ball goes (pts, and a leg between each two: d its ms, e its easing, g a wait before it, h how high it flies
+     in px, r its turns at the start, the top and the end, rock for a runner's strides) and what is drawn over the field (fx: from
+     when, for how long, what). All of it is CSS animation counted from the play's start, so a card redrawn in mid-play is where it
+     should be, and the live strip and the Drives tab's chips draw from the same plan ---- */
+  const EASE = "cubic-bezier(.215,.61,.355,1)", slideMs = y => Math.round(Math.min(1100, 380 + 14 * y)), flyMs = (base, per, y) => Math.round(Math.min(1600, base + per * y));
+  const GC_FOOT = '<svg viewBox="0 0 16 14"><path d="M4 0h5v6.2c0 1 .6 1.6 1.6 1.9l2.8.9c1.5.5 2.2 1.4 2.2 2.6V13H3V9.5c0-.9.4-1.5 1-2.1z" fill="#ece9e2" stroke="#101722" stroke-width=".9" stroke-linejoin="round"/><path d="M3.4 11.4h12" stroke="#101722" stroke-width=".9"/></svg>';
+  /* a spot the play's words name ("caught at ND48", "intercepted by ... at BYU24") as ESPN's yard line: by the side named, else by
+     which of its two readings fits the play (lo to hi yards downfield of the snap) */
+  const spotIn = (g, text, rx, y0, dir, lo, hi) => { const m = rx.exec(text || ""); if (!m || y0 == null) return null; const n = +m[2], code = (m[1] || "").toUpperCase(), fit = c => { const p = (c - y0) * dir; return p >= lo && p <= hi; }, h = n, a = 100 - n;
+    if (n > 50) return null; if (code && code === String(g.home.ab).toUpperCase() && fit(h)) return h; if (code && code === String(g.away.ab).toUpperCase() && fit(a)) return a;
+    return fit(h) && !fit(a) ? h : fit(a) && !fit(h) ? a : fit(h) ? ((h - y0) * dir <= (a - y0) * dir ? h : a) : null; };
+  const fxI = (cls, left, o) => { const e = el("i", cls); if (left != null) e.style.left = left + "%"; if (o){ if (o.w != null) e.style.width = o.w + "%"; if (o.h != null) e.style.height = o.h + "px"; if (o.d != null) e.style.setProperty("--gd", o.d + "ms"); if (o.k != null) e.style.setProperty("--gk", o.k + "ms"); if (o.s != null) e.style.setProperty("--gs", o.s); if (o.o != null) e.style.setProperty("--go", o.o); if (o.x != null) e.style.setProperty("--gx", o.x); if (o.html) e.innerHTML = o.html; } return e; };
+  const fxArc = (a, b, h, d, cls, k) => fxI("g-arc " + (b >= a ? "g-arcR" : "g-arcL") + (cls ? " " + cls : ""), Math.min(a, b), { w: Math.abs(b - a), h, d, k });   /* drawn in d ms, held k, let go */
+  const fxLine = (a, b, d, cls, k) => fxI("g-ln " + (b >= a ? "g-lnR" : "g-lnL") + (cls ? " " + cls : ""), Math.min(a, b), { w: Math.abs(b - a), d, k });
+  /* q: k the play's kind, type and text ESPN's, a and b where the ball starts and ends on the strip (%), y0 the snap's yard line, dir
+     the way the side that ran it is going (1 the home side, to the right), td the side that scored and tdc its color, free on the
+     Drives tab (where an interception's end is worked out from the words). Nothing to draw: null */
+  function playPlan(g, q){
+    const dir = q.dir || 1, text = q.text || "", type = q.type || "", pos = yl => 10 + Math.max(0, Math.min(100, yl)) * 0.8, ylOf = p => (p - 10) / 0.8, yd = (x, y) => Math.abs(x - y) / 0.8, hi = y => Math.round(Math.min(11, 4 + y * 0.35));
+    const k = q.k === "td" ? (/kickoff/i.test(type) ? "ko" : /passing/i.test(type) ? "pass" : "run") : q.k, tee = k === "ko" && q.y0 == null ? (dir > 0 ? 35 : 65) : null, A = tee != null ? pos(tee) : q.a, y0 = tee != null ? tee : q.y0 != null ? q.y0 : ylOf(A); let B = q.b;   /* a kickoff the feed gives no spot for is from the tee, the kicking side's 35 */
+    const P = { k: q.k, pts: [A], segs: [], fx: [], total: 0 }, seg = (to, d, o) => { P.pts.push(to); P.segs.push(Object.assign({ d, e: EASE, g: 0 }, o || {})); }, end = () => P.segs.reduce((t, s) => t + s.g + s.d, 0), fx = (at, life, mk) => P.fx.push([at, life, mk]);
+    const los = (hold, at) => fx(at || 0, hold + 400, () => fxI("g-los", A, { d: hold })), far = (x, y) => Math.abs(x - y) > 1.7, moved = x => Math.abs(x - A) > 0.05, inEz = x => x > 89.9 || x < 10.1, K = 230, tq = q.td ? " g-quick" : "", th = q.td ? 40 : 500;   /* far: more than two yards apart; K: the foot meets the ball 230 ms in; a touchdown's arc is let go as the banner comes in */
+    const foot = () => fx(0, 460, () => fxI("g-foot", A, { x: dir, html: GC_FOOT }));
+    if (k === "run"){
+      if (moved(B)){ const d = slideMs(yd(A, B)) + 140; seg(B, d, { e: "cubic-bezier(.3,.45,.45,1)", rock: 1 }); if (q.k === "run"){ P.thud = d; fx(d - 30, 420, () => fxI("g-ring", B, { d: 420, s: 1.7, o: 0.5 })); } } }
+    else if (k === "pass"){
+      const tot = (B - A) * dir / 0.8, c = spotIn(g, text, /caught at (?:the )?([A-Z]*)\s?(\d+)/i, y0, dir, -10, Math.max(tot, 0) + 10), C = c != null && !inEz(pos(c)) && far(pos(c), B) ? pos(c) : B, air = yd(A, C);   /* caught in the end zone: the flight ends there */
+      if (moved(B) && air >= 2){ const d1 = flyMs(520, 15, air), h = hi(air), d2 = C !== B ? slideMs(yd(C, B)) : 0; seg(C, d1, { e: "linear", h }); if (d2) seg(B, d2);
+        los(d1 + d2 + 1000); fx(0, d1 + d2 + 1100, () => fxArc(A, C, h, d1, "g-dash" + tq, d2 + th)); fx(d1 - 40, 500, () => fxI("g-ring", C, { d: 500 })); if (d2) fx(d1, d2 + 900, () => fxLine(C, B, d2, "", 500)); }
+      else if (moved(B)){ const d = slideMs(yd(A, B)); seg(B, d); los(d + 1000); fx(0, d + 900, () => fxLine(A, B, d, "", 500)); } }   /* caught at the line: all of it is the run after the catch */
+    else if (k === "inc"){
+      const deep = /\bdeep\b/i.test(text) ? 22 : /\bshort\b/i.test(text) ? 7 : 12, t = spotIn(g, text, /thrown to (?:the )?([A-Z]*)\s?(\d+)/i, y0, dir, 1, 70), X = Math.max(10, Math.min(90, t != null ? pos(t) : A + dir * deep * 0.8)), h = Math.round(Math.min(13, 4 + yd(A, X) * 0.3)), d = 660;
+      fx(0, d + 1020, () => fxArc(A, X, h, d, "g-dim g-dash", 420)); fx(d - 260, 1155, () => fxI("g-miss", X, { d: 1155, html: "\u00d7" }));
+      fx(0, 860, gl => { const e = fxI("g-fb g-ghost", X, { html: GC_BALL }), sv = e.firstChild; e.style.setProperty("--g0", A + "%"); e.style.setProperty("--g1", X + "%"); e.style.animation = "g-p1 " + d + "ms linear " + gl + "ms both,g-gh 860ms linear " + gl + "ms both"; sv.style.setProperty("--h1", -h + "px"); sv.style.animation = "g-a1 " + d + "ms linear " + gl + "ms forwards"; return e; }); }
+    else if (k === "sack"){
+      if (moved(B)){ const d = 300; seg(B, d, { e: "cubic-bezier(.5,0,.9,.4)" }); P.shake = d; P.jolt = d; fx(d - 20, 520, () => fxI("g-ring g-red", B, { d: 520, s: 2.3, o: 0.95 })); fx(d, 1300, () => fxI("g-loss g-hit", Math.min(A, B), { w: Math.abs(B - A), d: 1300 })); } }
+    else if (k === "punt" || k === "ko"){
+      const m = /(?:punts?|kickoff|kicks(?: off)?)\s+(\d+)\s+(?:yards?|yds)/i.exec(text), tb = /touchback/i.test(text), Ly = m ? Math.max(0, Math.min(100, y0 + dir * +m[1])) : null, L = Ly != null && far(pos(Ly), B) ? pos(Ly) : B, f = k === "ko" ? [1100, 5] : [1000, 6], d1 = flyMs(f[0], f[1], yd(A, L)), d2 = L !== B ? (tb ? 320 : slideMs(yd(L, B))) : 0;
+      if (moved(L) || d2){ foot(); seg(L, d1, { e: "linear", h: 12, g: K }); if (d2) seg(B, d2, { g: tb ? 140 : 0 });   /* a touchback: the ball is put on its spot, no return to chalk */
+        los(d1 + d2 + 900, K); fx(K, d1 + d2 + 1100, () => fxArc(A, L, 12, d1, "g-dot" + tq, d2 + th)); fx(K + d1 - 40, 500, () => fxI("g-ring", L, { d: 500 })); if (d2 && !tb) fx(K + d1, d2 + 900, () => fxLine(L, B, d2, "", 500)); } }
+    else if (k === "fg" || k === "fgx"){
+      const ok = k === "fg", px = dir > 0 ? 96.5 : 3.5, ez = dir > 0 ? 98 : 2, c = ok ? "g-ok" : "g-no"; P.kick = 1; foot();
+      fx(0, 3000, () => [fxI("g-post g-up " + c, px), fxI("g-post g-dn " + c, px), ok ? fxI("g-xbar " + c, px) : null]);
+      fx(K, 2100, () => fxArc(A, px, 13, 1000, "g-dash" + (ok ? "" : " g-dim"), 500));
+      fx(0, K + 1210, gl => { const e = fxI("g-fb g-kb", ez, { html: GC_BALL }), sv = e.firstChild, t = gl + K; e.style.setProperty("--g0", A + "%"); e.style.setProperty("--g1", ez + "%"); e.style.animation = "g-p1 1090ms linear " + t + "ms both,g-out 200ms linear " + (t + 1010) + "ms forwards"; sv.style.animation = (ok ? "g-kok" : "g-kno") + " 1090ms linear " + t + "ms both"; return e; });
+      if (!ok) fx(K + 700, 1490, () => fxI("g-miss g-red", px, { d: 1490, html: "\u00d7" })); else P.score = K + 1030; }   /* the kick is through the uprights 1,030 ms after the foot */
+    else if (k === "int"){
+      const tdr = /touchdown/i.test(type), sp = spotIn(g, text, /intercepted (?:by .*? )?at (?:the )?([A-Z]*)\s?(\d+)/i, y0, dir, -10, 75), rm = /return(?:ed|s)?\s+(?:for\s+)?(\d+)\s+(?:yards?|yds)/i.exec(text) || /intercepted.*?\bto [A-Z]+ ?\d+ for (\d+) yards?/i.exec(text), ret = rm ? +rm[1] : null;
+      let Cy = sp; if (Cy == null && ret != null){ const c = (tdr ? (dir > 0 ? 0 : 100) : ylOf(B)) + dir * ret; if ((c - y0) * dir >= -10 && (c - y0) * dir <= 75) Cy = c; }
+      if (q.free && !tdr && Cy != null && ret != null) B = pos(Cy - dir * ret);   /* on the Drives tab the summary's end can be the pick's own spot: the return is counted from the pick */
+      const C = Cy != null && far(pos(Cy), B) ? pos(Cy) : B, air = yd(A, C), fl = air >= 2, d1 = !moved(C) ? 0 : fl ? flyMs(520, 15, air) : slideMs(air), h = hi(air), d2 = C !== B ? slideMs(yd(C, B)) : 0, w = d1 ? 120 : 0;   /* picked at the line: the return is all there is */
+      if (d1 || d2){ if (d1) seg(C, d1, fl ? { e: "linear", h } : {}); if (d2) seg(B, d2, { g: w });
+        los(d1 + d2 + 1100); if (fl) fx(0, d1 + d2 + 1320, () => fxArc(A, C, h, d1, "g-dash" + tq, d2 + (q.td ? 40 : 720))); fx(Math.max(0, d1 - 30), 500, () => fxI("g-ring g-red", C, { d: 500, s: 2.2, o: 0.95 })); if (d2) fx(d1 + w, d2 + 1100, () => fxLine(C, B, d2, "g-red", 700)); } }
+    else if (k === "fum"){
+      const lm = /for (?:a )?loss of (\d+) yards?/i.exec(text), gm = lm ? null : /for (\d+) yards?(?: (gain|loss))?/i.exec(text), n = lm ? -lm[1] : gm ? (/loss/i.test(gm[2] || "") ? -1 : 1) * +gm[1] : 0, F0 = pos(y0 + dir * n), F = n && Math.abs(n) <= 80 && far(F0, A) ? F0 : A, d1 = F !== A ? slideMs(yd(A, F)) : 0, M = (F + B) / 2;
+      if (moved(B) || d1){ if (d1) seg(F, d1); seg(M, 270, { e: "linear", h: 9, r: [0, 150 * dir, 260 * dir] }); seg(B, 210, { e: "linear", h: 4, r: [260 * dir, 320 * dir, 360 * dir] }); fx(d1 + 460, 520, () => fxI("g-ring g-red", B, { d: 520, s: 2.2, o: 0.95 })); } }
+    else if (k === "pen"){ const n = Math.round(yd(A, B)), d = Math.min(95 * n, 1300); if (n) seg(B, d, { g: 600, e: "steps(" + n + ",end)" });   /* 95 ms a yard; a long one (a spot foul) in 1.3 seconds */ fx(0, 600 + d + 1220, () => fxI("g-flag", A, { x: dir, k: 600 + d + 900 })); }
+    if (q.td){ const home = q.td === g.home; fx(end() + 90, 2010, () => { const e = fxI("g-ban" + (home ? "" : " g-banL")); e.textContent = "TOUCHDOWN"; e.appendChild(el("small", null, q.td.ab)); e.style.setProperty("--pc", q.tdc); e.style.setProperty("--pi", lum(q.tdc) > 0.45 ? "#111" : "#fff"); return e; }); P.score = end() + 90; }   /* in from the end zone it was scored in; the score counts up as it comes */
+    if (!P.segs.length && !P.fx.length) return null;
+    P.rest = end(); P.total = Math.max(end(), P.fx.reduce((m, f) => Math.max(m, f[0] + f[1]), 0));
+    P.draw = (tk, t0, now) => { P.fx.forEach(f => { if (now - t0 < f[0] + f[1]) [].concat(f[2](t0 + f[0] - now)).forEach(e => { if (e){ e.style.setProperty("--gl", (t0 + f[0] - now) + "ms"); tk.appendChild(e); } }); });
+      if (P.jolt != null && now - t0 < P.jolt + 200){ tk.classList.add("g-jolt"); tk.style.setProperty("--jl", (t0 + P.jolt - now) + "ms"); tk.style.setProperty("--jx", dir); } };
+    return P;
   }
-  /* a score (4): the number rolls from the old one, once per total (ESPN takes a score back and posts it again: that afternoon a
-     touchdown went up, came down for a penalty, and the drive ended in a field goal, a total of its own), and only a change seen as it
-     happens (the board's own flash rule); the end zone scored in lights up in the scoring side's color */
+  const planAt = (P, i) => { let t = 0; for (let j = 0; j < i; j++) t += P.segs[j].g + P.segs[j].d; return t + P.segs[i].g; };   /* when a leg of the ball's way begins */
+  /* about where the ball of a plan under way is (even along each leg): a play that comes in on top of it with no spot of its own in
+     the feed starts from there, not from either end */
+  const GPL = {}, planNow = (P, t0, now) => { let t = now - t0; for (let i = 0; i < P.segs.length; i++){ const s = P.segs[i]; if (t < s.g) return P.pts[i]; t -= s.g; if (t < s.d) return P.pts[i] + (P.pts[i + 1] - P.pts[i]) * t / s.d; t -= s.d; } return P.pts[P.pts.length - 1]; };
+  /* the ball (or its pointer) along the plan: each leg an animation of its own from the leg's start */
+  function planPath(e, P, t0, now){ if (!P.segs.length) return e;
+    e.style.animation = P.segs.map((s, i) => "g-p" + (i + 1) + " " + s.d + "ms " + s.e + " " + (t0 + planAt(P, i) - now) + "ms " + (i ? "forwards" : "both")).join(",");
+    P.pts.forEach((p, i) => e.style.setProperty("--g" + i, p + "%")); return e; }
+  function planBall(fb, P, t0, now){ planPath(fb, P, t0, now); const sv = fb.firstChild, an = [];
+    P.segs.forEach((s, i) => { const at = t0 + planAt(P, i) - now;
+      if (s.h || s.r){ an.push("g-a" + (i + 1) + " " + s.d + "ms linear " + at + "ms forwards"); sv.style.setProperty("--h" + (i + 1), -(s.h || 0) + "px"); (s.r || [0, 0, 0]).forEach((r, j) => sv.style.setProperty("--r" + (i + 1) + j, r + "deg")); }
+      if (s.rock) an.push("g-rock 300ms ease-in-out " + at + "ms " + Math.max(1, Math.round(s.d / 150) / 2)); });
+    if (P.thud != null) an.push("g-thud 220ms ease-out " + (t0 + P.thud - now) + "ms forwards");
+    if (an.length) sv.style.animation = an.join(",");
+    if (P.shake != null && P.segs.length) fb.style.animation += ",g-shk 300ms linear " + (t0 + P.shake - now) + "ms forwards";
+    return fb; }
+  /* the trail keeps up with the ball, and stops at the goal line */
+  function planTrail(dv, P, ds, t0, now){ if (!P.segs.length) return dv; const c = v => Math.max(10, Math.min(90, v));
+    dv.style.animation = P.segs.map((s, i) => "g-w" + (i + 1) + " " + s.d + "ms " + s.e + " " + (t0 + planAt(P, i) - now) + "ms " + (i ? "forwards" : "both")).join(",");
+    P.pts.forEach((p, i) => { dv.style.setProperty("--l" + i, Math.min(ds, c(p)) + "%"); dv.style.setProperty("--w" + i, Math.abs(c(p) - ds) + "%"); }); return dv; }
+  /* a score (4; Score-1 of the animation lab): the number counts through every point, 80 ms each, and lands with a small pop, once per
+     total (ESPN takes a score back and posts it again: that afternoon a touchdown went up, came down for a penalty, and the drive
+     ended in a field goal, a total of its own), and only a change seen as it happens (the board's own flash rule) */
+  const SCT = {}, GSH = {};
+  function scoreTick(k){ if (SCT[k]) return; const step = () => { SCT[k] = 0; const a = SCM[k], e = document.querySelector('.xrow:not(.mghost) .xs[data-k="' + k + '"]'); if (!a || !a.t0 || !e) return;
+      const n = a.to - a.was, at = Math.max(0, Math.min(n, Math.floor((Date.now() - a.t0) / 80))); e.textContent = String(a.was + at); if (at < n) SCT[k] = setTimeout(step, Math.max(4, a.t0 + (at + 1) * 80 - Date.now() + 2)); };
+    SCT[k] = setTimeout(step, 30); }
   function scoreRoll(e, g, side, v){
     const k = g.id + side, a = SCM[k], now = Date.now();
     if (!a){ SCM[k] = { v, done: {}, was: v, to: v, t0: 0 }; e.textContent = String(v); return e; }
     if (v !== a.v){ if (v > a.v){ if (!a.done[v] && FLASH.has(k)){ a.was = a.v; a.to = v; a.t0 = now; } a.done[v] = 1; } a.v = v; }
-    if (mvLive() && a.t0 && now - a.t0 < 750 && v === a.to){ e.classList.add("g-roll"); e.style.setProperty("--gl", (a.t0 - now) + "ms"); e.appendChild(el("span", "g-ro", String(a.was))); e.appendChild(el("span", "g-rn", String(v))); }
+    const n = a.to - a.was, T = n * 80;
+    if (mvLive() && a.t0 && v === a.to && now - a.t0 < T + 380){ const at = Math.max(0, Math.min(n, Math.floor((now - a.t0) / 80))); e.textContent = String(a.was + at); e.classList.add("g-cnt"); e.dataset.k = k; e.style.setProperty("--gl", (a.t0 + T - now) + "ms"); if (at < n) scoreTick(k); }
     else e.textContent = String(v);
     return e;
   }
-  const capLit = (e, g, side, c) => { const a = SCM[g.id + side], now = Date.now(); if (a && a.t0 && a.v === a.to && mvLive() && now - a.t0 < 2400){ e.classList.add("g-lit"); e.style.setProperty("--pc", c); e.style.setProperty("--pi", lum(c) > 0.45 ? "#111" : "#fff"); e.style.setProperty("--gl", (a.t0 - now) + "ms"); } return e; };
-  /* the clock (2): ESPN posts it every 10 to 70 seconds, so it is never run on by the second here; the digits that changed roll in */
-  const clkRoll = (e, a, b, delay) => { e.textContent = ""; let run = ""; const put = () => { if (run){ e.appendChild(document.createTextNode(run)); run = ""; } };
-    for (let i = 0; i < b.length; i++){ if (b[i] === a[i] || b[i] === " ") run += b[i]; else { put(); const d = el("span", "g-dg", b[i]); d.style.setProperty("--gl", delay + "ms"); e.appendChild(d); } } put(); };
+  /* a score that comes in with its play waits for it: the number counts up, and a bet's tag turns over, as the touchdown's banner
+     comes in or the kick goes through the uprights. The strip is drawn after the card's head and says when (GSH); this is called once
+     the card is whole, and moves what the head has just started. A score that comes in on its own counts at once */
+  function scoreHold(c, g){
+    const h = GSH[g.id], now = Date.now(); if (!h || h.done || now - h.set > 300) return; h.done = 1;
+    ["home", "away"].forEach(sd => { const k = g.id + sd, a = SCM[k]; if (!a || !a.t0 || Math.abs(a.t0 - h.set) > 300 || a.to <= a.was) return; a.t0 = h.at;
+      const e = c.querySelector('.xs[data-k="' + k + '"]'); if (e){ e.textContent = String(a.was); e.style.setProperty("--gl", (a.t0 + (a.to - a.was) * 80 - now) + "ms"); } });
+    Object.keys(LGF).forEach(k => { const a = LGF[k]; if (k.indexOf(g.id + "|") === 0 && a.t0 && Math.abs(a.t0 - h.set) <= 300) a.th = h.at; });
+    c.querySelectorAll(".legtag.lflip").forEach(t => { const a = LGF[t.dataset.fk]; if (a && a.th === h.at) t.style.setProperty("--gl", (h.at - now) + "ms"); });
+  }
+  /* the clock (2; Clock-3 of the animation lab): ESPN posts a new time every 10 to 70 seconds; the clock runs through the seconds it
+     missed in under half a second and stops on ESPN's time. Only down the same period's clock: a new quarter, or a time that is not
+     minutes and seconds, is simply there */
+  const clkSec = v => { const m = /^(.*?)(\d+):(\d\d)$/.exec(v || ""); return m ? [m[1], +m[2] * 60 + +m[3]] : null; };
+  const clkNow = (a, now) => { const r = a.run, x = r ? (now - a.t0) / r.ms : 1; if (!r || x >= 1) return a.v; const n = r.from - Math.floor((r.from - r.to) * Math.max(0, x)); return r.p + Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0"); };
+  let clkT = 0;
+  function clkTick(id){ if (clkT) return; const step = () => { clkT = 0; const a = CLK[id], e = document.querySelector(".xrow:not(.mghost) .xst .xclk"); if (!a || !a.run || !e || S.open !== id) return; const now = Date.now(); e.textContent = clkNow(a, now); if (now - a.t0 < a.run.ms) clkT = setTimeout(step, 30); }; clkT = setTimeout(step, 30); }
   function clkDraw(e, id, v){
-    const a = CLK[id], now = Date.now(); if (!a){ CLK[id] = { v, was: v, t0: 0 }; e.textContent = v; return e; }
-    if (a.v !== v){ a.was = a.v; a.v = v; a.t0 = now; }
-    if (mvLive() && now - a.t0 < 300 && a.was.length === v.length) clkRoll(e, a.was, v, a.t0 - now); else e.textContent = v;
+    const a = CLK[id], now = Date.now(); if (!a){ CLK[id] = { v, was: v, t0: 0, run: null }; e.textContent = v; return e; }
+    if (a.v !== v){ const o = clkSec(a.v), n = clkSec(v); a.was = a.v; a.v = v; a.t0 = now; a.run = mvLive() && o && n && o[0] === n[0] && o[1] > n[1] ? { p: n[0], from: o[1], to: n[1], ms: Math.min(480, (o[1] - n[1]) * 30) } : null; }
+    e.textContent = clkNow(a, now); if (a.run && now - a.t0 < a.run.ms) clkTick(id);
     return e;
   }
   function gcMeter(g, cur, st, d){
@@ -2136,8 +2281,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
       const now = Date.now(), fx = playFx(g, s), fresh = !!fx.fresh; fx.fresh = false;
       const tr = el("div", "g-tr"), tk = el("div", "g-tk" + (on ? (home ? " g-rt" : " g-lt") : ""));
       const cap = (cls, t, c) => { const e = el("i", "g-cap " + cls + (t.ab.length > 4 ? " g-long" : ""), t.ab); e.style.background = c; e.style.color = lum(c) > 0.45 ? "#111" : "#fff"; return e; };   /* an end zone: its team's color and name, the plate's ink */
-      tk.appendChild(capLit(cap("g-capL", g.home, ch), g, "away", ca)); tk.appendChild(capLit(cap("g-capR", g.away, ca), g, "home", ch));   /* a side scores in the other's end zone */
-      const red = on && !!(st.rz || s.rz || td);
+      tk.appendChild(cap("g-capL", g.home, ch)); tk.appendChild(cap("g-capR", g.away, ca));   /* a touchdown is a banner across the strip now, not a light in the end zone (1/1/2027) */      const red = on && !!(st.rz || s.rz || td);
       if (red){ const z = el("i", "g-rzz"); z.style.left = (home ? 74 : 10) + "%"; tk.appendChild(ticked(z, g.id, "rz", fs)); } else ticked(el("i"), g.id, "rz", "");   /* in the red zone: the 20 yards before the end zone being attacked */
       for (let y = 10; y < 100; y += 10){ const k = el("i", "g-tick" + (y === 50 ? " g-mid" : "")); k.style.left = pos(y) + "%"; tk.appendChild(k); }
       if (on){
@@ -2147,19 +2291,23 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
         const shown = contrast(col, ground) >= 2.2 ? col : mixHex(col, lum(ground) < 0.2 ? "#ffffff" : "#000000", 0.45);   /* a team color the card swallows (Iowa's black on the dark card): pulled toward the ink */
         const toGo = home ? 100 - s.yl : s.yl;   /* the yards to the end zone being attacked */
         const ds = own && own.x0 != null && !kick ? pos(own.x0) : null, end = td ? pos(home ? 100 : 0) : ball;   /* a touchdown's trail stops at the goal line */
-        const b0 = GMV[g.id] && GMV[g.id].t.ball, tee = fresh && fx.k === "ko" && fx.y0 != null && mvLive();
-        if (tee) GMV[g.id] = { side: fs, t: { ball: { from: pos(fx.y0), to: pos(fx.y0), t0: now, dur: 0 } } };   /* a kickoff flies from the tee */
-        const fly = fresh && mvLive() ? flyOf(fx, Math.abs((tee ? pos(fx.y0) : b0 ? mvAt(b0, now) : ball) - ball) / 0.8) : null;
-        const mv = stripMove(g.id, fs, { ball, ltg, dv: ds == null ? null : [Math.min(ds, end), Math.abs(end - ds)] }, fly);
-        if (fresh){ const b1 = GMV[g.id].t.ball; fx.moved = !!b1 && b1 !== b0 && b1.dur > 0; fx.a = fx.moved ? b1.from : ball; fx.b = ball; fx.dur = fx.moved ? b1.dur : 0; if (fx.moved) fx.t0 = b1.t0; fx.fly = fx.moved && !!b1.fly; fx.h = fly ? fly.h : 0; }
-        if (ds != null){ const dv = el("i", "g-dv"); dv.style.left = Math.min(ds, end) + "%"; dv.style.width = Math.abs(end - ds) + "%"; dv.style.background = shown; tk.appendChild(slid(dv, mv.dv)); }
+        const b0 = GMV[g.id] && GMV[g.id].t.ball, p0 = GPL[g.id], was = p0 && now - p0.t0 < p0.P.rest ? planNow(p0.P, p0.t0, now) : b0 ? mvAt(b0, now) : null;
+        /* the play that has just come in is drawn the way Phil picked it (playPlan, 1/1/2027): the ball, its pointer and, while the side
+           that ran it still has the ball, the trail go the plan's way from where the play began; the strip's own slide stands down */
+        if (fresh){ const a = fx.y0 != null ? pos(fx.y0) : was != null ? was : ball; fx.t0 = now; fx.keep = fx.st === g[fs].id;
+          fx.plan = mvLive() ? playPlan(g, { k: fx.k, type: s.lt, text: s.last, a, b: ball, y0: fx.y0, dir: fx.k === "ko" && !fx.st ? (fs === "home" ? -1 : 1) : fx.dir, td: td ? g[td] : null, tdc: td ? (td === "home" ? ch : ca) : "" }) : null;
+          if (fx.plan && !fx.plan.kick && fx.plan.segs.length) GPL[g.id] = { P: fx.plan, t0: now }; else delete GPL[g.id];
+          if (fx.plan && fx.plan.score != null) GSH[g.id] = { set: now, at: now + fx.plan.score }; }
+        const mv = stripMove(g.id, fs, { ball, ltg, dv: ds == null ? null : [Math.min(ds, end), Math.abs(end - ds)] }, null), pl = fx.plan && mvLive() && now - fx.t0 < fx.plan.total ? fx.plan : null, byPlan = !!pl && !pl.kick;
+        if (fresh && fx.plan && !fx.plan.kick){ const t = GMV[g.id].t; t.ball = { from: ball, to: ball, t0: now, dur: 0 }; if (t.dv) t.dv = { from: t.dv.to, to: t.dv.to, t0: now, dur: 0 }; }
+        const late = (e, ms) => { e.classList.add("g-late"); e.style.setProperty("--gl", (fx.t0 + ms - now) + "ms"); return e; }, held = e => pl && pl.kick ? late(e, 1440) : e;   /* after a missed kick the other side's ball waits for the kick to come down */
+        if (ds != null){ const dv = el("i", "g-dv"); dv.style.left = Math.min(ds, end) + "%"; dv.style.width = Math.abs(end - ds) + "%"; dv.style.background = shown; tk.appendChild(byPlan ? (fx.keep ? planTrail(dv, pl, ds, fx.t0, now) : dv) : slid(dv, mv.dv)); }
         if (ltg != null){ const l = el("i", "g-ltg"); l.style.left = ltg + "%"; tk.appendChild(slid(l, mv.ltg)); }
-        if (!kick && !td && toGo >= 8){ const a = el("i", "g-dir"); a.style.left = ball + "%"; a.innerHTML = GC_DIR; tk.appendChild(slid(a, mv.ball)); }   /* the way the offense is going; inside the 8 it would run over the end zone's name */
-        const fb = el("i", "g-fb"); fb.style.left = ball + "%"; fb.innerHTML = GC_BALL; tk.appendChild(slid(fb, mv.ball));
-        if (mv.ball && mv.ball.fly){ fb.classList.add("g-fly"); fb.style.setProperty("--gh", -mv.ball.fly.h + "px"); }
+        if (!kick && !td && toGo >= 8){ const a = el("i", "g-dir"); a.style.left = ball + "%"; a.innerHTML = GC_DIR; tk.appendChild(byPlan ? (fx.keep ? planPath(a, pl, fx.t0, now) : late(a, pl.rest)) : held(slid(a, mv.ball))); }   /* the way the offense is going; inside the 8 it would run over the end zone's name */
+        const fb = el("i", "g-fb"); fb.style.left = ball + "%"; fb.innerHTML = GC_BALL; tk.appendChild(byPlan ? planBall(fb, pl, fx.t0, now) : held(slid(fb, mv.ball)));
       }
-      if (fresh && (fx.k === "fg" || fx.k === "fgx") && fx.y0 != null){ const hm = fx.st === g.home.id; fx.kick = true; fx.a = pos(fx.y0); fx.b = fx.k === "fg" ? (hm ? 95 : 5) : pos(hm ? 100 : 0); fx.t0 = now; fx.fly = false; }   /* a field goal: from the spot of the kick into the end zone attacked; a miss ends at the goal line */
-      fxDraw(tk, fx, now);
+      if (fresh && !on && mvLive() && (fx.k === "fg" || fx.k === "fgx") && fx.y0 != null){ fx.t0 = now; fx.plan = playPlan(g, { k: fx.k, type: s.lt, text: s.last, a: pos(fx.y0), b: pos(fx.y0), y0: fx.y0, dir: fx.st === g.home.id ? 1 : -1 }); if (fx.plan && fx.plan.score != null) GSH[g.id] = { set: now, at: now + fx.plan.score }; }   /* a field goal that leaves nobody on the ball */
+      if (fx.plan && mvLive() && now - fx.t0 < fx.plan.total) fx.plan.draw(tk, fx.t0, now);
       if (sel && sel.y0 != null){ const a = pos(sel.y0), b = sel.y1 != null && (/^(run|pass|sack)$/.test(sel.k) || (sel.k === "td" && (sel.y1 === 0 || sel.y1 === 100))) ? pos(sel.y1) : a, pt = Math.abs(b - a) < 0.5, m = el("i", "g-selp" + (pt ? " g-pt" : "")); m.style.left = (pt ? a : Math.min(a, b)) + "%"; if (!pt) m.style.width = Math.abs(b - a) + "%"; tk.appendChild(m); }   /* a tapped chip's play, where it went */
       tr.appendChild(tk); one.appendChild(tr);
     }
@@ -2243,7 +2391,7 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     const endOf = c => c.k === "td" ? (home ? 100 : 0) : /^(fg|fgx|punt|int|fum)$/.test(c.k) || c.y1 == null ? c.y0 : c.y1;   /* a kick or a turnover ends the drive where it was snapped */
     const a0 = dr.x0 != null ? dr.x0 : cs[0].y0, b0 = endOf(last);
     if (a0 != null && b0 != null){ const dv = el("i", "g-dv"); dv.style.left = Math.min(pos(a0), pos(b0)) + "%"; dv.style.width = Math.abs(pos(b0) - pos(a0)) + "%"; dv.style.background = shownCol(home ? ch : ca); tk.appendChild(dv); }
-    if (sel && sel.y0 != null) playOn(tk, sel, home, pos, now, T.pickT); else if (b0 != null){ const e = el("i", "g-end"); e.style.left = pos(b0) + "%"; tk.appendChild(e); }
+    if (sel && sel.y0 != null) playOn(g, tk, sel, home, pos, now, T.pickT); else if (b0 != null){ const e = el("i", "g-end"); e.style.left = pos(b0) + "%"; tk.appendChild(e); }
     tr.appendChild(tk); box.appendChild(tr);
     const row = el("div", "g-chips"); row.setAttribute("role", "group"); row.setAttribute("aria-label", "This drive, play by play");
     cs.forEach(c => { const on = !!sel && sel.id === c.id, b = el("button", chipCls(c) + (on ? " on" : ""), chipText(c)); b.type = "button"; b.setAttribute("aria-pressed", String(on)); b.title = (KINDW[c.k] || "Play") + (c.fd ? ", first down" : "") + ". Tap to see the play.";
@@ -2252,19 +2400,20 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
     if (sel){ const r = playLine(sel, rowCols(g)[dr.team], true); r.addEventListener("click", e => { e.stopPropagation(); T.pick = ""; tabTap(g); }); box.appendChild(r); }
     return box;
   }
-  /* a tapped chip's play on its drive's field, from the tap (t0): its ground marked, and the ball from where the play began to where it
-     ended the way the live card draws it (fxDraw: a pass, a punt and a field goal fly, a sack shows its loss, an incompletion an arc
-     and an x). With Reduce Motion the ball is at the play's end and nothing moves */
-  function playOn(tk, c, home, pos, now, t0){
-    const a = pos(c.y0), kick = c.k === "fg" || c.k === "fgx", pass = c.k === "pass" || c.k === "int" || (c.k === "td" && /passing/i.test(c.type || ""));
-    const b = c.k === "td" || c.k === "fg" ? (home ? 95 : 5) : c.k === "fgx" ? pos(home ? 100 : 0) : c.k === "inc" || c.y1 == null ? a : pos(c.y1), yards = Math.abs(b - a) / 0.8, moved = Math.abs(b - a) > 0.05;
-    const fly = c.k === "punt" ? { h: 12, base: 1000, per: 6 } : pass && yards >= 2 ? { h: Math.round(Math.min(11, 4 + yards * 0.35)), base: 520, per: 15 } : null;   /* the live card's flights and times (flyOf, stripMove) */
-    const dur = kick ? 1000 : fly ? Math.round(Math.min(1600, fly.base + fly.per * yards)) : Math.round(Math.min(1100, 380 + 14 * yards));
+  /* a tapped chip's play on its drive's field, from the tap (t0): its ground marked, and the play drawn from the same plan as on the
+     live card (playPlan). A touchdown's banner is in the color of the side that scored: the drive's, or the other side's on a
+     return. With Reduce Motion the ball is at the play's end and nothing moves */
+  function playOn(g, tk, c, home, pos, now, t0){
+    const a = pos(c.y0), kick = c.k === "fg" || c.k === "fgx", tdo = /touchdown/i.test(c.type || ""), hs = c.k === "td" ? home : !home, [ca, ch] = colors(g);   /* hs: the home side scored */
+    let b = c.k === "td" || c.k === "fg" ? (home ? 95 : 5) : c.k === "fgx" ? pos(home ? 100 : 0) : c.k === "inc" || c.y1 == null ? a : pos(c.y1); if (tdo && c.k !== "td") b = hs ? 95 : 5;
+    const plan = mvLive() ? playPlan(g, { k: c.k, type: c.type, text: c.text, a, b, y0: c.y0, dir: home ? 1 : -1, td: tdo ? (hs ? g.home : g.away) : null, tdc: tdo ? (hs ? ch : ca) : "", free: true }) : null, live = !!plan && now - t0 < plan.total;
+    if (plan && !plan.kick && plan.pts.length > 1) b = plan.pts[plan.pts.length - 1];
     { const sb = c.k === "td" ? pos(home ? 100 : 0) : /^(run|pass|sack)$/.test(c.k) && c.y1 != null ? pos(c.y1) : a, pt = Math.abs(sb - a) < 0.5, m = el("i", "g-selp" + (pt ? " g-pt" : "")); m.style.left = (pt ? a : Math.min(a, sb)) + "%"; if (!pt) m.style.width = Math.abs(sb - a) + "%"; tk.appendChild(m); }
-    fxDraw(tk, { t0, k: c.k, fly: !!fly && moved, moved, a, b, h: fly ? fly.h : 0, dur, dir: home ? 1 : -1, deep: /\bdeep\b/i.test(c.text || "") ? 22 : /\bshort\b/i.test(c.text || "") ? 7 : 12, kick }, now);
+    if (live) plan.draw(tk, t0, now);
     if (kick) return;   /* the kick's own ball flies and is gone */
     const fb = el("i", "g-fb"); fb.style.left = b + "%"; fb.innerHTML = GC_BALL;
-    if (mvLive() && moved && now - t0 < dur){ fb.classList.add("g-mv"); fb.style.setProperty("--gf", a + "%"); fb.style.setProperty("--gd", dur + "ms"); fb.style.setProperty("--gl", (t0 - now) + "ms"); if (fly){ fb.classList.add("g-lin", "g-fly"); fb.style.setProperty("--gh", -fly.h + "px"); } }
+    if (live) planBall(fb, plan, t0, now);
+    else if (!plan && mvLive() && Math.abs(b - a) > 0.05){ const dur = slideMs(Math.abs(b - a) / 0.8); if (now - t0 < dur){ fb.classList.add("g-mv"); fb.style.setProperty("--gf", a + "%"); fb.style.setProperty("--gd", dur + "ms"); fb.style.setProperty("--gl", (t0 - now) + "ms"); } }   /* a play with no picture of its own slides */
     tk.appendChild(fb);
   }
   function gcBlock(g){
@@ -2840,22 +2989,19 @@ const NETLOGOS = {"ACCN":{"l":"https://a.espncdn.com/guid/8936b3f6-e2cb-3924-807
   }
   const LEGWORD = { pending: "not started", ahead: "covering", behind: "not covering", tied: "on the number", won: "won", lost: "lost", push: "push", untracked: "not tracked here" };
   const legWord = (g, l) => { const r = l.kind === "prop" ? propNow(g, l) : null; return r ? r.w + (r.line ? " (" + r.line + ")" : "") : LEGWORD[legStatus(g, l)]; };   /* a prop in its own words: needs 1 (Gibbs 1 + Gordon 0) */
-  /* his bet reacts (6; Phil, 1/1/2027): a leg pulses when its standing changes color or it is settled (its tag, its stripe on the bar,
-     its pill in the slip strip), for a change seen as it happens (it was drawn in the last minute); on the open card the words say what
-     changed for six seconds */
-  const LGF = {}, FLIPHUE = { ahead: "g", won: "g", behind: "r", lost: "r", tied: "y", push: "y" };
+  /* his bet reacts (6; Phil, 1/1/2027): when a leg's standing changes color or it is settled, its tag on the open card turns over from
+     the old color to the new (Bet Leg-1 of the animation lab, and no words beside it: "it doesn't need to say \"now ahead\""), its
+     stripe on the bar widens and its pill in the slip strip pulses, for a change seen as it happens (it was drawn in the last minute) */
+  const LGF = {}, FLIPHUE = { ahead: "g", won: "g", behind: "r", lost: "r", tied: "y", push: "y" }, FLIPCOL = { g: ["#1f8f5a", "#fff"], r: ["#c9382b", "#fff"], y: ["var(--accent)", "var(--accent-ink)"] };
   const flipKey = (g, l) => g.id + "|" + legText(l) + "|" + (l.mkt || "") + "|" + (l.per || "");
   function legFlip(t, g, l, st){
     const k = flipKey(g, l), a = LGF[k], now = Date.now(), done = x => /^(won|lost|push)$/.test(x);
-    if (!a){ LGF[k] = { st, t0: 0, seen: now }; return t; }
-    if (a.st !== st){ if (now - a.seen < 60000 && FLIPHUE[a.st] && FLIPHUE[st] && (FLIPHUE[a.st] !== FLIPHUE[st] || (done(st) && !done(a.st)))){ a.t0 = now; setTimeout(legsAgain, 6200); } a.st = st; }
-    a.seen = now;
-    if (a.t0 && mvLive() && now - a.t0 < 1500){ t.classList.add("lflip"); t.style.setProperty("--gl", (a.t0 - now) + "ms"); }
+    if (!a){ LGF[k] = { st, was: st, t0: 0, seen: now }; return t; }
+    if (a.st !== st){ if (now - a.seen < 60000 && FLIPHUE[a.st] && FLIPHUE[st] && (FLIPHUE[a.st] !== FLIPHUE[st] || (done(st) && !done(a.st)))){ a.t0 = now; a.th = 0; a.was = a.st; } a.st = st; }
+    a.seen = now; const tag = t.classList.contains("legtag"), t0 = tag && a.th > a.t0 ? a.th : a.t0;   /* the card's tag waits for the score's play (scoreHold); the bar's stripe and the slip's pill do not */
+    if (a.t0 && mvLive() && now - t0 < 1500){ const c = FLIPCOL[FLIPHUE[a.was]] || FLIPCOL.y; t.classList.add("lflip"); t.style.setProperty("--gl", (t0 - now) + "ms"); t.style.setProperty("--lo", c[0]); t.style.setProperty("--loi", c[1]); if (tag) t.dataset.fk = k; }
     return t;
   }
-  const legNews = (g, l) => { const a = LGF[flipKey(g, l)], now = Date.now(); if (!a || !a.t0 || now - a.t0 >= 6000) return null; const sp = l.kind === "spread";
-    return { st: a.st, delay: a.t0 - now, text: a.st === "ahead" ? (sp ? "now covering" : "now ahead") : a.st === "behind" ? (sp ? "not covering now" : "now behind") : a.st === "tied" ? (l.kind === "ml" ? "now tied" : "on the number") : a.st }; };
-  function legsAgain(){ const g = S.open && gcGame(S.open), old = document.querySelector(".xrow:not(.mghost) .xlegs"); if (!g || !old) return; const n = xLegs(g); if (n) old.replaceWith(n); }
   const legTag = (g, l) => { const st = legStatus(g, l), t = el("span", "legtag " + st, legText(l)); t.title = (l.mkt ? l.mkt + ": " : "") + legWord(g, l); return legFlip(t, g, l, st); };
   const legWhere = (g, l) => { const m = g.away.ab + " at " + g.home.ab; return l.kind === "prop" ? (l.who ? l.who + " (" + m + ")" : m) : l.kind === "total" || !g[l.side] ? m : g[l.side].name + (l.kind === "tt" ? " team total" : "") + " (" + m + ")"; };
 
