@@ -1,4 +1,4 @@
-College Football Bowls (17 games, pulled Fri 1/1, 5:12 PM ET, lines DraftKings via ESPN)
+College Football Bowls (17 games, pulled Fri 1/1, 7:08 PM ET, lines DraftKings via ESPN)
   weekly file written to cfb-slate-week1.html
   cfb/ forwards to the one page
   Tue 12/29: 3 on TV, 0 not
@@ -16,12 +16,12 @@ College Football Bowls (17 games, pulled Fri 1/1, 5:12 PM ET, lines DraftKings v
     Thu 15:45 ET  #12 USC vs #21 Ole Miss  [ESPN]  MISS -6.0, o/u 69.5
     Fri 12:00 ET  #11 Iowa vs #3 Notre Dame  [TNT]  ND -10.5, o/u 44.5
     Fri 16:00 ET  #8 BYU vs #1 Georgia  [ABC]  UGA -18.5, o/u 48.5
-    Sat 12:00 ET  #14 Oklahoma vs #25 Wisconsin  [ABC]  OU -1.5, o/u 37.5
+    Sat 12:00 ET  #14 Oklahoma vs #25 Wisconsin  [ABC]  OU -1.5, o/u 38.5
     Sat 16:00 ET  #5 Texas vs #4 Wake Forest  [ABC]  TEX -3.5, o/u 49.5
   TV games without a line: 0
   time TBD: 0
 
-NFL Week 17 (16 games, pulled Fri 1/1, 5:12 PM ET, lines DraftKings via ESPN)
+NFL Week 17 (16 games, pulled Fri 1/1, 7:08 PM ET, lines DraftKings via ESPN)
   weekly file written to nfl-slate-week17.html
   nfl/ forwards to the one page
   Thu 12/31: 0 on TV, 1 not
